@@ -258,7 +258,7 @@ def MFE_RNA_RNA_hybridization(sequence1,sequence2):
         MFE_hybridization_fasta.write(">s1\n"+sequence1+"\n>s2\n"+sequence2+"\n")
     hybridization_file=open(output_file_name + '/hybridization.txt',"w")
     hybridization_fasta=open(output_file_name+"/MFE_hybridization.fasta",'r')
-    subprocess.run(["RNAduplex2.4.14"],stdin=hybridization_fasta,stdout=hybridization_file)
+    subprocess.run(["RNAduplex"], stdin=hybridization_fasta, stdout=hybridization_file)
     for line in open(output_file_name + '/hybridization.txt'):
         if ":" in line:
             MFE=line.split(":")[1].split("(")[1].split(")")[0]  
@@ -270,7 +270,7 @@ def MFE_RNA_DNA_hybridization(sequence1,sequence2):
         MFE_hybridization_fasta.write(">s1_RNA\n"+sequence1+"\n>s2_DNA\n"+sequence2+"\n")  # first RNA and then DNA
     hybridization_file=open(output_file_name + '/hybridization.txt',"w")
     hybridization_fasta=open(output_file_name+"/MFE_hybridization_DNA.fasta",'r')
-    subprocess.run(["RNAduplex2.1.9h"],stdin=hybridization_fasta,stdout=hybridization_file)
+    subprocess.run(["RNAduplex"], stdin=hybridization_fasta, stdout=hybridization_file)
     for line in open(output_file_name + '/hybridization.txt'):
         if ":" in line:
             MFE=line.split(":")[1].split("(")[1].split(")")[0]  
@@ -281,7 +281,7 @@ def MFE_folding(sequence):
     with open(output_file_name+"/MFE_folding.fasta","w") as MFE_folding_fasta:
         MFE_folding_fasta.write(">s\n"+sequence+"\n")
     folding_file=open(output_file_name + '/folding.txt',"w")
-    subprocess.run(["RNAfold2.4.14","--noPS","-i",output_file_name+"/MFE_folding.fasta"],stdout=folding_file)
+    subprocess.run(["RNAfold","--noPS","-i",output_file_name+"/MFE_folding.fasta"],stdout=folding_file)
     for line in open(output_file_name + '/folding.txt'):
         if "-" in line or "+" in line or "0.00" in line:
             MFE=line.split("(")[-1].split(")")[0]
@@ -312,12 +312,21 @@ def MachineLearning(guides):
     return guides_df
 
 def MachineLearning_ModelTraining():
-    
-    global estimator,headers
+    global estimator, headers
     model_path = '/'.join(os.path.abspath(__file__).split('/')[:-1])+'/saved_model/CRISPRi_model.sav'
-    headers=pickle.load(open(model_path, 'rb'))
     print(f"Loading model from: {model_path}")
-    estimator=pickle.load(open(model_path, 'rb'))
+
+    with open(model_path, 'rb') as f:
+        data = pickle.load(f)
+    
+    if isinstance(data, tuple):  # Check if the pickle file contains headers and model separately
+        headers, estimator = data
+    else:
+        estimator = data
+        headers = []  # If headers are missing, initialize an empty list
+
+    print("Headers value:", headers, type(headers))
+
 
     
 def MachineLearning_Transform(library):
@@ -329,7 +338,10 @@ def MachineLearning_Transform(library):
     if len(guides)==0:
         print("Error: No gRNA was found")
         sys.exit()
+        
+    print("Headers value:", headers, type(headers))  # Debugging line
     column=["gRNA_ID","SequenceID","start","end","gene_strand","length","genome_pos","seq_20nt","seq_full_length","PAM","Warning","coding_strand"]+headers
+
     guides_df=pandas.DataFrame(index=index,columns=column)
     for k in range(len(guides)):
         guide=guides[k]
