@@ -1,0 +1,2 @@
+spearman_rho,spearman_p_value,pearson_rho,pearson_p_value,r2_score,explained_variance_score,mean_absolute_error
+0.9804748024061591,0.0,0.9900764112554485,0.0,0.9749347378648684,0.9749347378718317,0.3676795869335742

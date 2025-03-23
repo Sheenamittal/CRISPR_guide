@@ -1,0 +1,2 @@
+n_estimators,max_depth,min_child_weight,learning_rate,subsample,colsample_bylevel,colsample_bytree,reg_alpha,reg_lambda,model_name
+3115,5,1.5011471090204962,0.020601067197522152,0.9185661883433475,0.7048917629392613,0.6070769181404714,0.26916636328170923,0.0009765625,XGBoostLimitDepthEstimator

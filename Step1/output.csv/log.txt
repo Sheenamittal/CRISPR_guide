@@ -1,0 +1,18 @@
+Python script: feature_engineering.py
+Parsed arguments: ['test.csv', '-o', 'output.csv']
+
+Python script: feature_engineering.py
+Parsed arguments: ['test.csv', '-o', 'output.csv']
+
+Python script: feature_engineering.py
+Parsed arguments: ['test.csv', '-o', 'output.csv']
+
+Python script: feature_engineering.py
+Parsed arguments: ['test.csv', '-o', 'output.csv']
+
+Python script: feature_engineering.py
+Parsed arguments: ['test.csv', '-o', 'output.csv']
+
+Python script: feature_engineering.py
+Parsed arguments: ['test.csv', '-o', 'output.csv']
+
