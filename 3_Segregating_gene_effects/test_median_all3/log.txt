@@ -1,0 +1,64 @@
+Sat Mar 29 22:31:24 2025Python script: median_subtracting_model.py
+Parsed arguments: Namespace(choice='pasteur', feature_set='pasteur', folds=10, output='test', random_seed=111, split='gene', test_size=0.2, training='0,1,2')
+
+Total number of guides in dataset ../0_Datasets/E75_Rousset.csv: 59246
+Total number of guides in dataset ../0_Datasets/E18_Cui.csv: 59246
+Total number of guides in dataset ../0_Datasets/Wang_dataset.csv: 52104
+Training dataset: all 3 datasets
+Number of guides for essential genes: 8099 
+Number of guides after filtering: 8099 
+Number of features: 92
+Features: sequence_15_A,sequence_16_A,sequence_17_A,sequence_18_A,sequence_19_A,sequence_20_A,PAM_1_A,plus_1_A,plus_2_A,plus_3_A,plus_4_A,plus_5_A,plus_6_A,plus_7_A,plus_8_A,plus_9_A,plus_10_A,plus_11_A,plus_12_A,plus_13_A,plus_14_A,plus_15_A,plus_16_A,sequence_15_T,sequence_16_T,sequence_17_T,sequence_18_T,sequence_19_T,sequence_20_T,PAM_1_T,plus_1_T,plus_2_T,plus_3_T,plus_4_T,plus_5_T,plus_6_T,plus_7_T,plus_8_T,plus_9_T,plus_10_T,plus_11_T,plus_12_T,plus_13_T,plus_14_T,plus_15_T,plus_16_T,sequence_15_G,sequence_16_G,sequence_17_G,sequence_18_G,sequence_19_G,sequence_20_G,PAM_1_G,plus_1_G,plus_2_G,plus_3_G,plus_4_G,plus_5_G,plus_6_G,plus_7_G,plus_8_G,plus_9_G,plus_10_G,plus_11_G,plus_12_G,plus_13_G,plus_14_G,plus_15_G,plus_16_G,sequence_15_C,sequence_16_C,sequence_17_C,sequence_18_C,sequence_19_C,sequence_20_C,PAM_1_C,plus_1_C,plus_2_C,plus_3_C,plus_4_C,plus_5_C,plus_6_C,plus_7_C,plus_8_C,plus_9_C,plus_10_C,plus_11_C,plus_12_C,plus_13_C,plus_14_C,plus_15_C,plus_16_C
+Data input Time: 1.98 seconds
+
+Estimator:Lasso(alpha=0.00573610820516602, fit_intercept=False)
+Number of guides in E75 Rousset/E18 Cui: 1777 
+Number of guides in Wang: 3773 
+Number of overlapping guides between Wang and Rousset/Cui: 472 
+Slope and intercept of the regression line between logFC of Wang and averaged logFC of Rousset and Cui: 0.745706 , -1.146752 
+Number of guides in E75 Rousset/E18 Cui: 1778 
+Number of guides in Wang: 3779 
+Number of overlapping guides between Wang and Rousset/Cui: 484 
+Slope and intercept of the regression line between logFC of Wang and averaged logFC of Rousset and Cui: 0.756598 , -1.083314 
+Number of guides in E75 Rousset/E18 Cui: 1730 
+Number of guides in Wang: 3787 
+Number of overlapping guides between Wang and Rousset/Cui: 468 
+Slope and intercept of the regression line between logFC of Wang and averaged logFC of Rousset and Cui: 0.768768 , -1.011721 
+Number of guides in E75 Rousset/E18 Cui: 1794 
+Number of guides in Wang: 3800 
+Number of overlapping guides between Wang and Rousset/Cui: 481 
+Slope and intercept of the regression line between logFC of Wang and averaged logFC of Rousset and Cui: 0.754924 , -1.097379 
+Number of guides in E75 Rousset/E18 Cui: 1723 
+Number of guides in Wang: 3757 
+Number of overlapping guides between Wang and Rousset/Cui: 476 
+Slope and intercept of the regression line between logFC of Wang and averaged logFC of Rousset and Cui: 0.772428 , -1.096844 
+Number of guides in E75 Rousset/E18 Cui: 1730 
+Number of guides in Wang: 3757 
+Number of overlapping guides between Wang and Rousset/Cui: 471 
+Slope and intercept of the regression line between logFC of Wang and averaged logFC of Rousset and Cui: 0.753773 , -1.100075 
+Number of guides in E75 Rousset/E18 Cui: 1811 
+Number of guides in Wang: 3781 
+Number of overlapping guides between Wang and Rousset/Cui: 476 
+Slope and intercept of the regression line between logFC of Wang and averaged logFC of Rousset and Cui: 0.767163 , -1.033101 
+Number of guides in E75 Rousset/E18 Cui: 1772 
+Number of guides in Wang: 3809 
+Number of overlapping guides between Wang and Rousset/Cui: 482 
+Slope and intercept of the regression line between logFC of Wang and averaged logFC of Rousset and Cui: 0.768358 , -1.043336 
+Number of guides in E75 Rousset/E18 Cui: 1713 
+Number of guides in Wang: 3777 
+Number of overlapping guides between Wang and Rousset/Cui: 474 
+Slope and intercept of the regression line between logFC of Wang and averaged logFC of Rousset and Cui: 0.76309 , -1.133131 
+Number of guides in E75 Rousset/E18 Cui: 1731 
+Number of guides in Wang: 3753 
+Number of overlapping guides between Wang and Rousset/Cui: 468 
+Slope and intercept of the regression line between logFC of Wang and averaged logFC of Rousset and Cui: 0.77004 , -1.071302 
+Number of guides in E75 Rousset/E18 Cui: 1951 
+Number of guides in Wang: 4197 
+Number of overlapping guides between Wang and Rousset/Cui: 528 
+Slope and intercept of the regression line between logFC of Wang and averaged logFC of Rousset and Cui: 0.762103 , -1.08154 
+Median Spearman correlation for all gRNAs of each gene: 
+E75 Rousset (median/mean): 0.42156862745098034 / 0.3104424825072322 
+E18 Cui (median/mean): 0.4038847117794486 / 0.2836898787339256 
+Wang (median/mean): 0.31648351648351647 / 0.282702803503117 
+Mixed 3 datasets (median/mean): 0.3845238095238095 / 0.2918523083648258 
+Execution Time: 19.42 seconds
