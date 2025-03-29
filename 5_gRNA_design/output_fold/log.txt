@@ -1,6 +1,7 @@
-2025-03-24 00:29:56,672 - Python script: CRISPRi_design_MERF.py
+2025-03-29 19:33:17,367 - Python script: CRISPRi_design_MERF.py
 
-2025-03-24 00:29:56,672 - Parsed arguments: Namespace(PAM='NGG', biotype='all', fasta='NC_000913.3.fasta', gff='NC_000913.3.gff3', if_promoter=None, length=20, maxgc=85, mingc=30, output='output_fold', shap='no', targeting_genes='purA,b1131')
+2025-03-29 19:33:17,368 - Parsed arguments: Namespace(PAM='NGG', biotype='all', fasta='NC_000913.3.fasta', gff='NC_000913.3.gff3', if_promoter=None, length=20, maxgc=85, mingc=30, output='output_fold', shap='no', targeting_genes='purA,b1131')
 
-2025-03-24 00:29:56,842 - The number of gRNAs for purA: 66
-2025-03-24 00:29:56,844 - The number of gRNAs for purB: 92
+2025-03-29 19:33:17,460 - The number of gRNAs for purA: 66
+2025-03-29 19:33:17,461 - The number of gRNAs for purB: 92
+2025-03-29 19:33:25,958 - Execution Time: 8.59 seconds

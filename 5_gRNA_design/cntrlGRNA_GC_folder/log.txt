@@ -1,0 +1,7 @@
+2025-03-29 19:38:13,676 - Python script: CRISPRi_design_MERF.py
+
+2025-03-29 19:38:13,677 - Parsed arguments: Namespace(PAM='NGG', biotype='all', fasta='test.fasta', gff=None, if_promoter=None, length=20, maxgc=80.0, mingc=40.0, output='test_results', shap='no', targeting_genes=None)
+
+2025-03-29 19:38:13,696 - The number of gRNAs for test: 15
+2025-03-29 19:38:13,697 - The number of gRNAs for test2: 39
+2025-03-29 19:38:16,586 - Execution Time: 49.76 seconds

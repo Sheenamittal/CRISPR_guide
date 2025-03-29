@@ -258,7 +258,7 @@ def MFE_RNA_RNA_hybridization(sequence1,sequence2):
         MFE_hybridization_fasta.write(">s1\n"+sequence1+"\n>s2\n"+sequence2+"\n")
     hybridization_file=open(output_file_name + '/hybridization.txt',"w")
     hybridization_fasta=open(output_file_name+"/MFE_hybridization.fasta",'r')
-    subprocess.run(["RNAduplex"], stdin=hybridization_fasta, stdout=hybridization_file)
+    subprocess.run(["RNAduplex"],stdin=hybridization_fasta,stdout=hybridization_file)
     for line in open(output_file_name + '/hybridization.txt'):
         if ":" in line:
             MFE=line.split(":")[1].split("(")[1].split(")")[0]  
@@ -270,7 +270,7 @@ def MFE_RNA_DNA_hybridization(sequence1,sequence2):
         MFE_hybridization_fasta.write(">s1_RNA\n"+sequence1+"\n>s2_DNA\n"+sequence2+"\n")  # first RNA and then DNA
     hybridization_file=open(output_file_name + '/hybridization.txt',"w")
     hybridization_fasta=open(output_file_name+"/MFE_hybridization_DNA.fasta",'r')
-    subprocess.run(["RNAduplex"], stdin=hybridization_fasta, stdout=hybridization_file)
+    subprocess.run(["RNAduplex"],stdin=hybridization_fasta,stdout=hybridization_file)
     for line in open(output_file_name + '/hybridization.txt'):
         if ":" in line:
             MFE=line.split(":")[1].split("(")[1].split(")")[0]  
@@ -312,21 +312,10 @@ def MachineLearning(guides):
     return guides_df
 
 def MachineLearning_ModelTraining():
-    global estimator, headers
-    model_path = '/'.join(os.path.abspath(__file__).split('/')[:-1])+'/saved_model/CRISPRi_model.sav'
-    print(f"Loading model from: {model_path}")
-
-    with open(model_path, 'rb') as f:
-        data = pickle.load(f)
     
-    if isinstance(data, tuple):  # Check if the pickle file contains headers and model separately
-        headers, estimator = data
-    else:
-        estimator = data
-        headers = []  # If headers are missing, initialize an empty list
-
-    print("Headers value:", headers, type(headers))
-
+    global estimator,headers
+    headers=pickle.load(open('/'.join(os.path.abspath(__file__).split('/')[:-1])+'/saved_model/CRISPRi_headers.sav','rb'))
+    estimator=pickle.load(open('/'.join(os.path.abspath(__file__).split('/')[:-1])+'/saved_model/CRISPRi_model.sav','rb'))
 
     
 def MachineLearning_Transform(library):
@@ -338,10 +327,7 @@ def MachineLearning_Transform(library):
     if len(guides)==0:
         print("Error: No gRNA was found")
         sys.exit()
-        
-    print("Headers value:", headers, type(headers))  # Debugging line
     column=["gRNA_ID","SequenceID","start","end","gene_strand","length","genome_pos","seq_20nt","seq_full_length","PAM","Warning","coding_strand"]+headers
-
     guides_df=pandas.DataFrame(index=index,columns=column)
     for k in range(len(guides)):
         guide=guides[k]
