@@ -1,8 +1,3 @@
-"""
-Created on Thu Sep 17 17:35:49 2020
-
-@author: yanying
-"""
 import pandas
 from merf import MERF
 import sklearn.model_selection
@@ -259,8 +254,6 @@ def DataFrame_input(df):
     
     return X_gene,X_guide, y, gene_features,guide_features,guideids,clusters,medians,dataset_col
 
-
-
 #data fusion
 labels= ['E75 Rousset','E18 Cui','Wang'] #
 rousset=pandas.read_csv(datasets[0],sep="\t")
@@ -323,8 +316,6 @@ if saved_cv_models != None:
     except:
         training=True
 if training:
-    
-    
     if model=='hyperopt':
         from hyperopt import hp, tpe, Trials
         import hyperopt
@@ -363,10 +354,6 @@ if training:
                 X_val=val[guide_features]
                 Z_val=val[gene_features]
                 clusters_val=val['clusters']
-                
-                
-                # Z_train=scaler.fit_transform(Z_train)
-                # Z_val=scaler.transform(Z_val)
                 if len(numeric_gene_features)>0:
                     scaler=StandardScaler()
                     Z_train=np.c_[scaler.fit_transform(Z_train[numeric_gene_features]),np.array(Z_train[categorical_gene_feature])]
@@ -394,7 +381,6 @@ if training:
                         D_gene=D_dataset[D_dataset['clusters']==j]
                         sr,_=spearmanr(D_gene['log2FC'],D_gene['pred']) 
                         scores.append(-sr)
-                # scores.append(-spearmanr(y_test,mrf_lgbm.predict(X_test, Z_test, clusters_test))[0])
             score=np.median(scores)
             result = {"loss": score, "params": params, 'status': hyperopt.STATUS_OK}
             return result
@@ -441,8 +427,6 @@ if training:
     
     if os.path.isdir(output_file_name+'/saved_model')==False:  
         os.mkdir(output_file_name+'/saved_model')
-    
-    
     print(time.asctime(),'Start saving model...')    
     #save model trained with all guides
     filename = output_file_name+'/saved_model/CRISPRi_headers.sav'
@@ -640,120 +624,6 @@ if training:
         shap.dependence_plot("distance_start_codon", shap_values, X_all,feature_names=X_all.columns.values.tolist(),show=False,interaction_index="if_promoter",ax=ax,alpha=0.3)
         plt.savefig(output_file_name+"/distance_start_codon_promoter.svg",dpi=400)
         plt.close()
-    '''
-    ###The SHAP interaction values takes a fairly long time and more RAM to run
-    
-    print(time.asctime(),'Start calculating interaction values.') 
-    #SHAP interaction values
-    shap_values = treexplainer.shap_values(X_all.iloc[:1000,:],check_additivity=False)
-    shap_interaction_values=treexplainer.shap_interaction_values(X_all.iloc[:1000,:])
-    pickle.dump(shap_interaction_values, open(output_file_name+"/shap_interaction_values_1000.pkl", 'wb'))
-    open(output_file_name + '/log.txt','a').write("Done calculating SHAP interaction values: %s s\n\n"%round(time.time()-start,3))
-    #mean absolute values
-    tmp = np.abs(shap_interaction_values).mean(0)
-    tmp_1d=defaultdict(list)
-    for i in range(len(guide_features)):
-        for j in range(i+1,len(guide_features)):
-            tmp_1d['feature1'].append(guide_features[i])
-            tmp_1d['feature2'].append(guide_features[j])
-            tmp_1d['mean_absolute_interaction_value'].append(tmp[i,j])
-    tmp_1d=pandas.DataFrame.from_dict(tmp_1d)
-    tmp_1d=tmp_1d.sort_values(by='mean_absolute_interaction_value',ascending=False).reset_index(drop=True)
-    tmp_1d=tmp_1d.astype({'mean_absolute_interaction_value':float})
-    numeric_features=['distance_start_codon','distance_start_codon_perc','homopolymers','guide_GC_content',
-                       'MFE_hybrid_full', 'MFE_hybrid_seed', 'MFE_homodimer_guide', 'MFE_monomer_guide']
-    p=defaultdict(list)
-    X_index=X_all.iloc[:1000,:].reset_index(drop=True) #use the same index as SHAP values
-    coms=[[0,0],[1,0],[0,1],[1,1]] # 4 different types of feature combinations, 0 for -, 1 for +
-    marker=['-','+']
-    tmp_1d['global interaction rank']=tmp_1d.index+1
-    for rank in tmp_1d.index[:5000]: #calculate the combination SHAP values for the top 5000 interaction pairs
-        pair=[tmp_1d['feature1'][rank],tmp_1d['feature2'][rank]]
-        for i in coms:
-            # for sequence features, 0 and 1 means absent or present of the nucleotide of corresponding positions
-            # for numeric features, 0 means values in the lower 0.5 quantile, and 1 means values in the upper 0.5 quantile.
-            if pair[0] not in numeric_features and  pair[1] not in numeric_features:
-                sample_df=X_index[(X_index[pair[0]]==i[0])&(X_index[pair[1]]==i[1])]     
-            elif pair[0] in numeric_features and pair[1] not in numeric_features:
-                if i[0]==1:
-                    sample_df=X_index[(X_index[pair[0]]>=np.quantile(X_index[pair[0]],0.5))&(X_index[pair[1]]==i[1])]    
-                elif i[0]==0:
-                    sample_df=X_index[(X_index[pair[0]]<np.quantile(X_index[pair[0]],0.5))&(X_index[pair[1]]==i[1])]    
-            elif pair[0] not in numeric_features and pair[1] in numeric_features:
-                if i[1]==1:
-                    sample_df=X_index[(X_index[pair[1]]>=np.quantile(X_index[pair[1]],0.5))&(X_index[pair[0]]==i[0])]    
-                elif i[1]==0:
-                    sample_df=X_index[(X_index[pair[1]]<np.quantile(X_index[pair[1]],0.5))&(X_index[pair[0]]==i[0])]    
-            elif pair[0] in numeric_features and pair[1] in numeric_features:
-                if i[0]==1 and i[1]==1:
-                    sample_df=X_index[(X_index[pair[0]]>=np.quantile(X_index[pair[0]],0.5))&(X_index[pair[1]]>=np.quantile(X_index[pair[1]],0.5))]    
-                elif i[0]==0 and i[1]==1:
-                    sample_df=X_index[(X_index[pair[0]]<np.quantile(X_index[pair[0]],0.5))&(X_index[pair[1]]>=np.quantile(X_index[pair[1]],0.5))]    
-                elif i[0]==1 and i[1]==0:
-                    sample_df=X_index[(X_index[pair[0]]>=np.quantile(X_index[pair[0]],0.5))&(X_index[pair[1]]<np.quantile(X_index[pair[1]],0.5))]    
-                elif i[0]==0 and i[1]==0:
-                    sample_df=X_index[(X_index[pair[0]]<np.quantile(X_index[pair[0]],0.5))&(X_index[pair[1]]<np.quantile(X_index[pair[1]],0.5))]    
-            if coms.index(i)==1:
-                f1=np.median(shap_values[sample_df.index,guide_features.index(pair[0])])
-                f2_m=np.median(shap_values[sample_df.index,guide_features.index(pair[1])])
-            if coms.index(i)==2:
-                f2=np.median(shap_values[sample_df.index,guide_features.index(pair[1])])
-                f1_m=np.median(shap_values[sample_df.index,guide_features.index(pair[0])])
-       
-            tmp_1d.at[rank,marker[i[0]]+" / "+marker[i[1]]]=np.median(shap_values[sample_df.index,guide_features.index(pair[0])]+shap_values[sample_df.index,guide_features.index(pair[1])])
-        tmp_1d.at[rank,'expected_+/+']=f1+f2
-        tmp_1d.at[rank,'expected_-/-']=f1_m+f2_m
-    tmp_1d.to_csv(output_file_name+"/interaction_pair_sumSHAPvalues.csv",index=False,sep='\t')
-    
-    pickle.dump(shap_values, open(output_file_name+"/shap_values_1000.pkl", 'wb'))
-    pickle.dump(X_index, open(output_file_name+"/X_index.pkl", 'wb'))
-    
-    # plots for the reported pairs 
-    marker=['-','+']
-    pairs=[['sequence_23_G','sequence_24_C'],['sequence_23_C','sequence_25_C'], ['sequence_24_G','sequence_28_C'],['sequence_24_A','sequence_25_C']]
-    labels={'sequence_28_C':'+1 C','sequence_24_G':'20 G','sequence_24_C':'20 C','sequence_28_G':'+1 G','sequence_28_A':'+1 G','sequence_25_T':'P1 T',
-        'sequence_24_A':'20 A','sequence_25_C':'P1 C','sequence_23_C':'19 C','sequence_23_G':'19 G','sequence_25_A':'P1 A'}
-    sns.set_style('whitegrid')
-    coms=[[0,0],[1,0],[0,1],[1,1]]
-    for pair in pairs:
-        p=defaultdict(list)
-        for i in coms:
-            sample_df=X_index[(X_index[pair[0]]==i[0])&(X_index[pair[1]]==i[1])] 
-            if coms.index(i)==1:
-                f1=np.median(shap_values[sample_df.index,guide_features.index(pair[0])])
-            if coms.index(i)==2:
-                f2=np.median(shap_values[sample_df.index,guide_features.index(pair[1])])
-            sample_df=X_index[(X_index[pair[0]]==i[0])&(X_index[pair[1]]==i[1])] 
-            p['pattern']+=[marker[i[0]]+" / "+marker[i[1]]]*sample_df.shape[0]
-            p['value']+=list(shap_values[sample_df.index,guide_features.index(pair[0])]+shap_values[sample_df.index,guide_features.index(pair[1])])
-        p=pandas.DataFrame.from_dict(p)
-        plot=p.dropna()
-        plot=p[p['pattern']!='- / -']
-        plt.figure(figsize=(5,4))
-        ax=sns.boxplot(data=plot,x='pattern',y='value',order=['+ / -','- / +','+ / +'],color='lightgrey')
-        ax.axhline(f1+f2,color='r',xmin=0.7,xmax=0.98)
-        plt.xticks(rotation=0,fontsize='large')
-        plt.xlabel("")
-        plt.title(labels[pair[0]]+' / '+labels[pair[1]],fontsize='large')
-        plt.ylabel("sum SHAP value",fontsize='large')
-        plt.subplots_adjust(left=0.2)
-        plt.savefig(output_file_name+"/shap_dependence_plot_%s_%s.svg"%(pair[0],pair[1]),dpi=400)
-        plt.close()    
-    
-    '''
-    
-
-
-    
-#SHAP interaction values for all samples
-# shap_values = treexplainer.shap_values(X_all,check_additivity=False)
-# shap_interaction_values=treexplainer.shap_interaction_values(X_all)
-# pickle.dump(shap_interaction_values, open(output_file_name+"/shap_interaction_values_all.pkl", 'wb'))
-####
-# Nested cross-validation to evaluate the models
-# The model hyperparameters are tuned in the inner 5-CV
-# And training on the outer train and tested on the outer test
-###
 
 print(time.asctime(),'Start 10-fold CV...')    
 iteration_predictions=defaultdict(list)
@@ -986,13 +856,3 @@ open(output_file_name + '/log.txt','a').write("Mixed 3 datasets (median/mean): %
 
 print(time.asctime(),'Done.')     
 open(output_file_name + '/log.txt','a').write("Execution Time: %s seconds\n" %('{:.2f}'.format(time.time()-start)))    
-
-
-
-
-
-
-
-
-
-

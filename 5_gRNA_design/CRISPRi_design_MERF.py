@@ -1,10 +1,3 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-"""
-Created on Tue Sep 24 17:45:36 2019
-
-@author: yanying
-"""
 
 import matplotlib.pyplot as plt
 import numpy as np

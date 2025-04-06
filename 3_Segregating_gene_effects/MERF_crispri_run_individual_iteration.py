@@ -1,9 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-Created on Thu Sep 17 17:35:49 2020
-
-@author: yanying
-"""
 import pandas
 from merf import MERF
 import sklearn.model_selection
