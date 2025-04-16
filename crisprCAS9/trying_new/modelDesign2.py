@@ -441,7 +441,7 @@ if saved_cv_models is not None:
 if training:
     if model == 'hyperopt':
         from hyperopt import hp, tpe, Trials, fmin, STATUS_OK
-        from hyperopt.early_stop import no_progress_loss
+        # from hyperopt.early_stop import no_progress_loss
         
         # Define search space
         space = {
@@ -492,6 +492,7 @@ if training:
                 clusters_val = val['clusters']
                 
                 # Check for non-numeric columns
+                import pandas as pd
                 for col in X_train.columns:
                     if X_train[col].dtype == 'object':
                         logging.warning(f"Non-numeric column found in X_train: {col}")
@@ -549,14 +550,43 @@ if training:
         # Run optimization
         n_trials = 100
         trials = Trials()
+        # def patched_fmin(fn, space, algo, max_evals, trials, early_stop_fn, rstate):
+        #     from hyperopt import fmin as real_fmin
+            
+        #     # Create a wrapper for rstate if needed
+        #     class RandomStateWrapper:
+        #         def __init__(self, rstate):
+        #             self.rstate = rstate
+                
+        #         def integers(self, *args, **kwargs):
+        #             return self.rstate.randint(*args, **kwargs)
+                
+        #         def __getattr__(self, name):
+        #             return getattr(self.rstate, name)
+            
+        #     wrapped_rstate = RandomStateWrapper(rstate)
+            
+        #     # Call fmin with explicit keyword arguments
+        #     return real_fmin(
+        #         fn=fn, 
+        #         space=space, 
+        #         algo=algo, 
+        #         max_evals=max_evals, 
+        #         trials=trials,
+        #         rstate=wrapped_rstate
+        #     )
+        # Use fmin directly without the patching approach
+        from hyperopt import fmin, tpe, Trials
+
+        # Solution 1: Use randint directly
+        rstate = np.random.RandomState(random_seed)
         best = fmin(
             fn=objective_sklearn,
             space=space,
             algo=tpe.suggest,
             max_evals=n_trials,
             trials=trials,
-            early_stop_fn=no_progress_loss(5),
-            rstate=np.random.RandomState(random_seed)
+            rstate=rstate
         )
         
         # Save and log results
@@ -587,7 +617,7 @@ if training:
         
         open(logging_file, 'a').write("Optimal hyperparameters: %s\n\n" % params)
     
-    open(logging_file, 'a').write("Final estimator: %s\n\n" % estimator)
+        open(logging_file, 'a').write("Final estimator: %s\n\n" % estimator)
     
     # Create directory for saved models
     if not os.path.isdir(output_file_name + '/saved_model'):
@@ -632,6 +662,10 @@ if training:
         Z_val_scaled = np.array(Z_val[categorical_gene_feature])
     
     # Train final model
+    estimator = RandomForestRegressor(
+    n_estimators=100, 
+    random_state=args.random_seed
+    )
     mrf_lgbm = MERF(estimator, max_iterations=10)
     mrf_lgbm.fit(X_train, Z_train_scaled, clusters_train, y_train, 
                 X_val, Z_val_scaled, clusters_val, y_val)
