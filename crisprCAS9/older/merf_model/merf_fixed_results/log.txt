@@ -1,0 +1,58 @@
+[2025-04-18 16:52:42] Script started: model.py
+[2025-04-18 16:52:42] Arguments: Namespace(datasets='all', output='merf_fixed_results', models='rf,merf', folds=5, test_size=0.2, epochs=50, batch_size=64, patience=10)
+[2025-04-18 16:52:46] Selected models: rf, merf
+[2025-04-18 16:52:46] Fold 1/5
+[2025-04-18 16:52:46]   Training Random Forest...
+[2025-04-18 16:53:55]     Random Forest - Fold 1 Results:
+[2025-04-18 16:53:55]       MSE: 0.0160, RMSE: 0.1263, R²: 0.1969
+[2025-04-18 16:53:55]       Pearson: 0.4490, Spearman: 0.2832
+[2025-04-18 16:53:56]   Training Mixed Effects RF...
+[2025-04-18 17:05:09]     Mixed Effects RF - Fold 1 Results:
+[2025-04-18 17:05:09]       MSE: 0.0126, RMSE: 0.1123, R²: 0.3653
+[2025-04-18 17:05:09]       Pearson: 0.6092, Spearman: 0.7494
+[2025-04-18 17:05:09] Fold 2/5
+[2025-04-18 17:05:10]   Training Random Forest...
+[2025-04-18 17:06:18]     Random Forest - Fold 2 Results:
+[2025-04-18 17:06:18]       MSE: 0.0161, RMSE: 0.1269, R²: 0.1904
+[2025-04-18 17:06:18]       Pearson: 0.4422, Spearman: 0.2860
+[2025-04-18 17:06:18]   Training Mixed Effects RF...
+[2025-04-18 17:17:49]     Mixed Effects RF - Fold 2 Results:
+[2025-04-18 17:17:49]       MSE: 0.0126, RMSE: 0.1123, R²: 0.3658
+[2025-04-18 17:17:49]       Pearson: 0.6099, Spearman: 0.7537
+[2025-04-18 17:17:49] Fold 3/5
+[2025-04-18 17:17:49]   Training Random Forest...
+[2025-04-18 17:18:57]     Random Forest - Fold 3 Results:
+[2025-04-18 17:18:57]       MSE: 0.0157, RMSE: 0.1254, R²: 0.1812
+[2025-04-18 17:18:57]       Pearson: 0.4333, Spearman: 0.2820
+[2025-04-18 17:18:57]   Training Mixed Effects RF...
+[2025-04-18 17:30:08]     Mixed Effects RF - Fold 3 Results:
+[2025-04-18 17:30:08]       MSE: 0.0123, RMSE: 0.1108, R²: 0.3616
+[2025-04-18 17:30:08]       Pearson: 0.6062, Spearman: 0.7531
+[2025-04-18 17:30:08] Fold 4/5
+[2025-04-18 17:30:09]   Training Random Forest...
+[2025-04-18 17:31:17]     Random Forest - Fold 4 Results:
+[2025-04-18 17:31:17]       MSE: 0.0160, RMSE: 0.1264, R²: 0.1915
+[2025-04-18 17:31:17]       Pearson: 0.4422, Spearman: 0.2884
+[2025-04-18 17:31:17]   Training Mixed Effects RF...
+[2025-04-18 17:42:38]     Mixed Effects RF - Fold 4 Results:
+[2025-04-18 17:42:38]       MSE: 0.0126, RMSE: 0.1123, R²: 0.3614
+[2025-04-18 17:42:38]       Pearson: 0.6062, Spearman: 0.7489
+[2025-04-18 17:42:38] Fold 5/5
+[2025-04-18 17:42:38]   Training Random Forest...
+[2025-04-18 17:43:50]     Random Forest - Fold 5 Results:
+[2025-04-18 17:43:50]       MSE: 0.0159, RMSE: 0.1260, R²: 0.1880
+[2025-04-18 17:43:50]       Pearson: 0.4400, Spearman: 0.2896
+[2025-04-18 17:43:50]   Training Mixed Effects RF...
+[2025-04-18 17:55:49]     Mixed Effects RF - Fold 5 Results:
+[2025-04-18 17:55:49]       MSE: 0.0124, RMSE: 0.1116, R²: 0.3640
+[2025-04-18 17:55:49]       Pearson: 0.6081, Spearman: 0.7530
+[2025-04-18 17:55:49] 
+Model Comparison - Average Performance:
+[2025-04-18 17:55:49] Mixed Effects RF:
+[2025-04-18 17:55:49]   RMSE: 0.1118, R²: 0.3636
+[2025-04-18 17:55:49]   Pearson: 0.6079, Spearman: 0.7516
+[2025-04-18 17:55:49] Random Forest:
+[2025-04-18 17:55:49]   RMSE: 0.1262, R²: 0.1896
+[2025-04-18 17:55:49]   Pearson: 0.4413, Spearman: 0.2858
+[2025-04-18 17:55:49] 
+Script execution completed in 3786.73 seconds (63.11 minutes)
