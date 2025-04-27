@@ -1,0 +1,3 @@
+2025-04-27 15:15:12,936 - Started gRNA design pipeline
+2025-04-27 15:15:12,936 - Arguments: Namespace(fasta='NC_000913.3.fasta', gff='NC_000913.3.gff3', model='merf_fold4.pkl', output='final_output/gRNA_results', length=20, pam='NGG', num=3, min_score=0.4, max_gc=85, min_gc=30, scaler=None, target_genes=None, shap='no')
+2025-04-27 15:15:52,149 - Pipeline completed in 39.21 seconds
