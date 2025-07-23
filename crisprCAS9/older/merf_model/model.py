@@ -18,6 +18,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import KFold, train_test_split
 from sklearn.metrics import mean_squared_error, r2_score
 from scipy.stats import spearmanr, pearsonr
+from merf import MERF
 
 # ML models
 from sklearn.ensemble import RandomForestRegressor

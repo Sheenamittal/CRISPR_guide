@@ -1,9 +1,0 @@
-Fri Apr 11 02:43:11 2025
-Python script: design_model.py
-Parsed arguments: Namespace(training='0', output='cas9_predictions', choice='', split='gene', feature_set='all', folds=10, test_size=0.2, random_seed=42, model='hyperopt', saved_cv_models=None)
-
-Guides in Cui: 59246
-Guides in Rousset: 59246
-Guides in Wang: 52104
-Training on: Cui
-2025-04-11 02:43:12,167 - Initial guides: 170596
