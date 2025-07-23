@@ -1,0 +1,75 @@
+.gitignore for DualCRISP Project
+--- General Python ---
+Byte-compiled / optimized / C extensions
+pycache/
+*.py[cod]
+*$py.class
+
+--- Virtual Environments ---
+It's standard practice to not commit virtual environment folders
+/venv/
+/env/
+/.venv/
+/ENV/
+/env.bak/
+/venv.bak/
+
+--- Jupyter Notebooks ---
+Ignore notebook checkpoints and other runtime files
+.ipynb_checkpoints
+.jupyter/
+
+--- Project-Specific Outputs ---
+Ignore directories created by your scripts to store results
+/results/
+/test/
+/purs/
+/output/
+/output.csv/
+
+Ignore specific output files
+*.log
+log.txt
+/iteration_predictions.csv
+/coef.csv
+/shap_values.pkl
+/trained_model.pkl
+
+Ignore generated plots and figures
+*.png
+*.jpg
+*.svg
+*.pdf
+
+--- Data Files ---
+It's generally a bad idea to commit large data files to Git.
+Only commit small, essential data files.
+Consider using Git LFS (Large File Storage) for larger datasets.
+Ignore all CSV and FASTA files within the 'data' or 'Dataset' directory.
+If you need to track some, you can "un-ignore" them with ! e.g., !data/essential_data.csv
+/data/.csv
+/data/.fasta
+/Dataset/.csv
+/Dataset/.fasta
+/Dataset/*.gff3
+
+--- Report/Documentation ---
+Ignore compiled documents like Word or PDF files. Keep the source (e.g., Markdown).
+*.docx
+*.pdf
+
+--- Editor & OS Files ---
+Ignore OS-generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+Ignore editor-specific files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
