@@ -1,0 +1,59 @@
+# requirements.txt for DualCRISP Project
+
+# --- Core Data Science & Plotting ---
+# For data manipulation and numerical operations
+pandas>=1.5.0
+numpy>=1.23.0
+
+# For scientific and statistical computations
+scipy>=1.9.0
+
+# For plotting and data visualization
+matplotlib>=3.6.0
+seaborn>=0.12.0
+
+# --- Machine Learning ---
+# The primary machine learning framework
+scikit-learn>=1.2.0
+
+# For Mixed-Effects Random Forest models
+merf>=0.4
+
+# For gradient boosting and other advanced models
+xgboost>=1.7.0
+
+# For hyperparameter optimization
+hyperopt>=0.2.7
+
+# For model explainability (SHAP values)
+shap>=0.41.0
+
+# --- Deep Learning ---
+# For building and training neural network models
+# Use this if your DL models are based on TensorFlow
+tensorflow>=2.11.0
+#
+# OR
+#
+# Use this if your DL models are based on PyTorch
+# torch>=1.13.0
+# torchvision>=0.14.0
+
+# --- Jupyter Environment ---
+# For running the .ipynb notebooks
+notebook>=6.5.0
+jupyterlab>=3.5.0
+
+# --- Bioinformatics ---
+# For RNA secondary structure prediction and analysis
+# Note: This is the Python wrapper. The ViennaRNA package itself
+# might need to be installed separately via a package manager like Conda.
+viennarna>=2.5.0
+
+# --- Utilities ---
+# For reading progress bars in scripts and notebooks
+tqdm>=4.64.0
+
+lightgbm
+torch
+biopython

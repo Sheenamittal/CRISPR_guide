@@ -24,12 +24,12 @@
 			"com.tldraw.shape.note": 9,
 			"com.tldraw.shape.line": 5,
 			"com.tldraw.shape.frame": 1,
-			"com.tldraw.shape.arrow": 5,
+			"com.tldraw.shape.arrow": 6,
 			"com.tldraw.shape.highlight": 1,
 			"com.tldraw.shape.embed": 4,
 			"com.tldraw.shape.image": 5,
-			"com.tldraw.shape.video": 3,
-			"com.tldraw.binding.arrow": 0
+			"com.tldraw.shape.video": 4,
+			"com.tldraw.binding.arrow": 1
 		}
 	},
 	"records": [
@@ -137,9 +137,9 @@
 		{
 			"id": "pointer:pointer",
 			"typeName": "pointer",
-			"x": -6446.858207720175,
-			"y": 8661.117947387604,
-			"lastActivityTimestamp": 1745847764878,
+			"x": -14072.951957720175,
+			"y": 3286.742947387604,
+			"lastActivityTimestamp": 0,
 			"meta": {}
 		},
 		{
@@ -2787,8 +2787,8 @@
 			"typeName": "shape"
 		},
 		{
-			"x": 14622.951957720175,
-			"y": -956.7429473876045,
+			"x": 14072.951957720175,
+			"y": -3286.742947387604,
 			"z": 0.05,
 			"meta": {},
 			"id": "camera:page:page",
@@ -12598,8 +12598,8 @@
 			"screenBounds": {
 				"x": 0,
 				"y": 0,
-				"w": 1492,
-				"h": 766
+				"w": 1437,
+				"h": 533
 			},
 			"insets": [
 				false,

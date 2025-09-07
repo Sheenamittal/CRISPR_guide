@@ -60,7 +60,7 @@ Ignore compiled documents like Word or PDF files. Keep the source (e.g., Markdow
 
 --- Editor & OS Files ---
 Ignore OS-generated files
-.DS_Store
+*.DS_Store
 .DS_Store?
 ._*
 .Spotlight-V100
@@ -73,3 +73,40 @@ Ignore editor-specific files
 .idea/
 *.sublime-project
 *.sublime-workspace
+
+crispr/
+0_Datasets/
+
+
+saved_models.zip/
+
+*.pkl
+*.pickle
+*.h5
+*.ckpt
+*.joblib
+*.save
+*.data
+*.npy
+*.npz
+*.tsv
+*.tsv.gz
+*.gz
+*.rds
+*.RData
+
+result_median/
+result_run_individual_iteration/
+result_all_iterations/
+*.fasta
+*.gff3
+
+older/ml_comparison_results_18April/
+*.csv
+
+results/
+merf_tuning_run/
+
+
+
+

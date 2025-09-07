@@ -35,6 +35,11 @@ from pytorch_lightning.callbacks.early_stopping import EarlyStopping
 from pytorch_lightning.callbacks import ModelCheckpoint
 from pytorch_lightning.loggers import TensorBoardLogger
 
+# Joblib and JSON for model saving
+import joblib
+import json
+from datetime import datetime
+
 # Set seeds for reproducibility
 np.random.seed(42)
 torch.manual_seed(42)
@@ -54,6 +59,47 @@ def setup_logger(output_dir):
         log_file.flush()
     
     return log, log_file
+
+
+# New helper: save a model bundle (estimator + scaler + headers + metadata)
+def save_model_bundle(output_dir, estimator=None, scaler=None, headers=None, meta=None):
+    os.makedirs(output_dir, exist_ok=True)
+    meta = meta or {}
+    meta.setdefault("saved_at", datetime.utcnow().isoformat() + "Z")
+
+    # Save estimator (joblib for sklearn-like models)
+    if estimator is not None:
+        try:
+            joblib.dump(estimator, os.path.join(output_dir, "estimator.joblib"))
+            meta["estimator_saved"] = "estimator.joblib"
+        except Exception:
+            # fallback to pickle
+            with open(os.path.join(output_dir, "estimator.pkl"), 'wb') as f:
+                pickle.dump(estimator, f)
+            meta["estimator_saved"] = "estimator.pkl"
+
+    # Save scaler
+    if scaler is not None:
+        try:
+            joblib.dump(scaler, os.path.join(output_dir, "scaler.joblib"))
+            meta["scaler_saved"] = "scaler.joblib"
+        except Exception:
+            with open(os.path.join(output_dir, "scaler.pkl"), 'wb') as f:
+                pickle.dump(scaler, f)
+            meta["scaler_saved"] = "scaler.pkl"
+
+    # Save headers
+    if headers is not None:
+        with open(os.path.join(output_dir, "headers.json"), 'w') as fh:
+            json.dump(list(headers), fh)
+        meta["headers"] = True
+
+    # Write metadata
+    with open(os.path.join(output_dir, "metadata.json"), 'w') as fh:
+        json.dump(meta, fh, indent=2)
+
+    return output_dir
+
 
 # Dataset class for PyTorch
 class CRISPRDataset(Dataset):
@@ -633,7 +679,10 @@ def train_and_evaluate_models(X, y, metadata, args, log):
         X_test_scaled = scaler.transform(X_test)
         X_train_inner_scaled = scaler.transform(X_train_inner)
         X_val_scaled = scaler.transform(X_val)
-        
+
+        # create simple headers so bundle remains self-describing
+        headers = [f"feature_{i}" for i in range(X_train_scaled.shape[1])]
+    
         # Train and evaluate each model
         for model_name in selected_models:
             model_label, model_constructor = all_models[model_name]
@@ -646,10 +695,13 @@ def train_and_evaluate_models(X, y, metadata, args, log):
                     model.fit(X_train_scaled, y_train)
                     y_pred = model.predict(X_test_scaled)
                     
-                    # Save model
+                    # Save model (old behaviour)
                     model_file = os.path.join(args.output, f"{model_name}_fold{fold}.pkl")
                     with open(model_file, 'wb') as f:
                         pickle.dump(model, f)
+
+                    # Save model bundle (new)
+                    save_model_bundle(os.path.join(args.output, 'models', f"{model_name}_fold{fold}"), estimator=model, scaler=scaler, headers=headers, meta={"model_file": model_file, "model_type": model_name})
                     
                     # Plot feature importance for the first fold
                     if fold == 0 and hasattr(model, 'feature_importances_'):
@@ -666,15 +718,18 @@ def train_and_evaluate_models(X, y, metadata, args, log):
                     # Get dataset labels as groups
                     train_groups = metadata.iloc[train_idx]['dataset'].values
                     test_groups = metadata.iloc[test_idx]['dataset'].values
-                        
+                    
                     model = model_constructor()
                     model.fit(X_train_scaled, y_train, groups=train_groups)
                     y_pred = model.predict(X_test_scaled, groups=test_groups)
-                        
-                    # Save model
+                    
+                    # Save model (old behaviour)
                     model_file = os.path.join(args.output, f"{model_name}_fold{fold}.pkl")
                     with open(model_file, 'wb') as f:
                         pickle.dump(model, f)
+
+                    # Save model bundle (new)
+                    save_model_bundle(os.path.join(args.output, 'models', f"{model_name}_fold{fold}"), estimator=model, scaler=scaler, headers=headers, meta={"model_file": model_file, "model_type": model_name})
                 
                 else:  # DL models
                     # Prepare PyTorch datasets
@@ -739,7 +794,14 @@ def train_and_evaluate_models(X, y, metadata, args, log):
                             y_batch_pred = model(X_batch).cpu().numpy()
                             y_pred.extend(y_batch_pred)
                     y_pred = np.array(y_pred)
-                
+
+                    # Save model checkpoint path as metadata bundle (DL)
+                    dl_bundle_dir = os.path.join(args.output, 'models', f"{model_name}_fold{fold}")
+                    os.makedirs(dl_bundle_dir, exist_ok=True)
+                    meta = {"model_type": model_name, "checkpoint": best_model_path}
+                    with open(os.path.join(dl_bundle_dir, 'metadata.json'), 'w') as fh:
+                        json.dump(meta, fh, indent=2)
+
                 # Calculate metrics
                 mse = mean_squared_error(y_test, y_pred)
                 rmse = np.sqrt(mse)

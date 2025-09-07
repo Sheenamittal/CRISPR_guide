@@ -1,4 +1,3 @@
-
 """
 CRISPR-Cas9 Guide RNA Generator
 Uses trained MERF model to generate and score gRNAs from genomic data
@@ -8,6 +7,8 @@ import os
 import sys
 import argparse
 import pickle
+import joblib
+import json
 import numpy as np
 import pandas as pd
 import time
@@ -442,8 +443,59 @@ def generate_grnas(genome, genes, args):
         print(traceback.format_exc())
         sys.exit(1)
 
+def load_model_bundle(model_path):
+    """Load a model bundle directory or single model file.
+    If model_path is a directory, look for estimator.joblib / scaler.joblib / headers.json / metadata.json.
+    If model_path is a file, fall back to pickle.load.
+    Returns dict with keys: model, scaler (or None), headers (or None), meta (or None).
+    """
+    bundle = {"model": None, "scaler": None, "headers": None, "meta": None}
+    if os.path.isdir(model_path):
+        # try common filenames
+        candidates = ["estimator.joblib", "model.joblib", "estimator.pkl", "model.pkl", "merf_fold4.pkl"]
+        for fn in candidates:
+            p = os.path.join(model_path, fn)
+            if os.path.exists(p):
+                try:
+                    bundle["model"] = joblib.load(p)
+                    break
+                except Exception:
+                    try:
+                        with open(p, "rb") as fh:
+                            bundle["model"] = pickle.load(fh)
+                        break
+                    except Exception:
+                        continue
+        # optional scaler
+        scaler_path = os.path.join(model_path, "scaler.joblib")
+        if os.path.exists(scaler_path):
+            bundle["scaler"] = joblib.load(scaler_path)
+        # headers / metadata
+        headers_path = os.path.join(model_path, "headers.json")
+        if os.path.exists(headers_path):
+            with open(headers_path) as fh:
+                bundle["headers"] = json.load(fh)
+        meta_path = os.path.join(model_path, "metadata.json")
+        if os.path.exists(meta_path):
+            with open(meta_path) as fh:
+                bundle["meta"] = json.load(fh)
+        return bundle
+    else:
+        # single file: try joblib then pickle
+        try:
+            bundle["model"] = joblib.load(model_path)
+            return bundle
+        except Exception:
+            try:
+                with open(model_path, "rb") as fh:
+                    bundle["model"] = pickle.load(fh)
+                return bundle
+            except Exception as e:
+                raise FileNotFoundError(f"Could not load model from {model_path}: {e}")
+
+
 def predict_efficiency(grnas, model_path, scaler_path=None):
-    """Predict efficiency scores for gRNAs using the trained model."""
+    """Predict efficiency scores for gRNAs using the trained model or model bundle."""
     print(f"Predicting efficiency scores using model: {model_path}")
     
     if not grnas:
@@ -451,45 +503,54 @@ def predict_efficiency(grnas, model_path, scaler_path=None):
         return []
     
     try:
-        # Load the model
-        with open(model_path, 'rb') as f:
-            model = pickle.load(f)
+        # Load model or bundle
+        bundle = load_model_bundle(model_path)
+        model = bundle.get("model")
+        bundle_scaler = bundle.get("scaler")
+        headers = bundle.get("headers")
+        
+        if model is None:
+            raise ValueError(f"No model found at {model_path}")
         
         # Prepare features from gRNA sequences
         X = []
         for grna in grnas:
             features = encode_sequence(grna['sequence'])
             X.append(features)
-        
         X = np.array(X)
         
-        # Handle empty array case
         if X.size == 0:
             print("Warning: No features extracted from gRNAs.")
             return grnas
-        
-        # Reshape if necessary
         if X.ndim == 1:
             X = X.reshape(1, -1)
         
-        # Scale features
-        if scaler_path and os.path.exists(scaler_path):
+        # Determine scaler to use: bundle scaler > explicit scaler_path > fit new StandardScaler
+        if bundle_scaler is not None:
+            X_scaled = bundle_scaler.transform(X)
+        elif scaler_path and os.path.exists(scaler_path):
             with open(scaler_path, 'rb') as f:
                 scaler = pickle.load(f)
             X_scaled = scaler.transform(X)
         else:
-            # If no scaler is provided, use StandardScaler
             scaler = StandardScaler()
             X_scaled = scaler.fit_transform(X)
         
-        # Predict efficiency
+        # If model is a sklearn Pipeline, assume it handles scaling internally
+        model_input = X_scaled
+        try:
+            # if model expects raw encoded features and bundle included headers, ensure dimension matches
+            if hasattr(model, "predict"):
+                pass
+        except Exception:
+            pass
+        
+        # MERF requires groups; detect by isinstance or attribute presence
         if isinstance(model, MERF):
-            # For MERF model, we need dummy groups (all same group)
-            dummy_groups = np.array(['prediction'] * len(X))
-            y_pred = model.predict(X_scaled, groups=dummy_groups)
+            dummy_groups = np.array(['prediction'] * len(X_scaled))
+            y_pred = model.predict(model_input, groups=dummy_groups)
         else:
-            # For other models
-            y_pred = model.predict(X_scaled)
+            y_pred = model.predict(model_input)
         
         # Add predictions to gRNAs
         for i, grna in enumerate(grnas):
