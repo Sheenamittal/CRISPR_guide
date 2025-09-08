@@ -1,0 +1,7 @@
+# CRISPR-Cas9 Guide RNA Report
+Generated on: 2025-09-08 18:41:35
+Input FASTA: crisprCas9/NC_000913.3.fasta
+Input GFF: crisprCas9/NC_000913.3.gff3
+Model: merf_feature_tuning_run/final_best_merf_bundle_with_features
+Total gRNAs selected: 26278
+
