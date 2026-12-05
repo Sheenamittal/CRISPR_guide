@@ -1,0 +1,67 @@
+GENE FEATURES (Random Effects):
+==================================================
+  gene_GC_content
+  gene_length
+  gene_expression_min
+  gene_expression_max
+  distance_operon
+  distance_operon_perc
+  operon_downstream_genes
+  ess_gene_operon
+  dataset_1
+  dataset_2
+
+
+GUIDE FEATURES (Fixed Effects):
+==================================================
+  GC_content
+  GC_5prime
+  GC_3prime
+  GC_middle
+  dinuc_AA
+  dinuc_AT
+  dinuc_AC
+  dinuc_AG
+  dinuc_TA
+  dinuc_TT
+  dinuc_TC
+  dinuc_TG
+  dinuc_CA
+  dinuc_CT
+  dinuc_CC
+  dinuc_CG
+  dinuc_GA
+  dinuc_GT
+  dinuc_GC
+  dinuc_GG
+  distance_start_codon
+  distance_start_codon_perc
+  MFE_hybrid_seed
+  MFE_homodimer_guide
+  MFE_hybrid_full
+  MFE_monomer_guide
+  sequence_1_A
+  sequence_1_T
+  sequence_1_C
+  sequence_1_G
+  sequence_2_A
+  sequence_2_T
+  sequence_2_C
+  sequence_2_G
+  sequence_3_A
+  sequence_3_T
+  sequence_3_C
+  sequence_3_G
+  sequence_4_A
+  sequence_4_T
+  sequence_4_C
+  sequence_4_G
+  sequence_5_A
+  sequence_5_T
+  sequence_5_C
+  sequence_5_G
+  sequence_6_A
+  sequence_6_T
+  sequence_6_C
+  sequence_6_G
+  ... and 96 more

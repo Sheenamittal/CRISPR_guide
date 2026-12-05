@@ -1,0 +1,127 @@
+============================================================
+STEP 2: FEATURE ENGINEERING STATISTICS
+============================================================
+
+
+guide_gc_content:
+  Count: 170596
+  Mean: 52.3843
+  Std: 11.2769
+  Min: 15.0000
+  25%: 45.0000
+  50%: 50.0000
+  75%: 60.0000
+  Max: 95.0000
+  Missing: 0
+
+MFE_hybrid_full:
+  Count: 170596
+  Mean: 51.3805
+  Std: 4.6235
+  Min: 36.0529
+  25%: 48.3529
+  50%: 50.4029
+  75%: 54.5029
+  Max: 68.8529
+  Missing: 0
+
+distance_start_codon:
+  Count: 170596
+  Mean: 562.8985
+  Std: 629.2750
+  Min: -12601.0000
+  25%: 164.0000
+  50%: 425.0000
+  75%: 807.0000
+  Max: 7021.0000
+  Missing: 0
+
+distance_start_codon_perc:
+  Count: 170596
+  Mean: 42.4451
+  Std: 63.2631
+  Min: -3846.6667
+  25%: 19.2685
+  50%: 45.4545
+  75%: 71.2511
+  Max: 104.0698
+  Missing: 0
+
+A_content:
+  Count: 170596
+  Mean: 23.4552
+  Std: 9.9158
+  Min: 0.0000
+  25%: 15.0000
+  50%: 25.0000
+  75%: 30.0000
+  Max: 70.0000
+  Missing: 0
+
+T_content:
+  Count: 170596
+  Mean: 24.1604
+  Std: 10.3792
+  Min: 0.0000
+  25%: 15.0000
+  50%: 25.0000
+  75%: 30.0000
+  Max: 75.0000
+  Missing: 0
+
+G_content:
+  Count: 170596
+  Mean: 25.6982
+  Std: 9.6051
+  Min: 0.0000
+  25%: 20.0000
+  50%: 25.0000
+  75%: 30.0000
+  Max: 70.0000
+  Missing: 0
+
+C_content:
+  Count: 170596
+  Mean: 26.6861
+  Std: 9.4594
+  Min: 0.0000
+  25%: 20.0000
+  50%: 25.0000
+  75%: 35.0000
+  Max: 65.0000
+  Missing: 0
+
+log2FC:
+  Count: 170596
+  Mean: -0.9203
+  Std: 1.6876
+  Min: -12.0289
+  25%: -0.9529
+  50%: -0.3978
+  75%: -0.0909
+  Max: 2.4449
+  Missing: 0
+
+normalized_log2FC:
+  Count: 170596
+  Mean: 0.7675
+  Std: 0.1166
+  Min: 0.0000
+  25%: 0.7652
+  50%: 0.8036
+  75%: 0.8248
+  Max: 1.0000
+  Missing: 0
+
+============================================================
+CORRELATION WITH log2FC:
+============================================================
+normalized_log2FC: 1.0000
+T_content: 0.0385
+A_content: 0.0251
+distance_start_codon_perc: -0.0012
+distance_start_codon: -0.0067
+C_content: -0.0121
+G_content: -0.0556
+guide_gc_content: -0.0576
+MFE_hybrid_full: -0.0576

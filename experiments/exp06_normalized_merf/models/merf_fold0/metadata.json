@@ -1,0 +1,8 @@
+{
+  "model_file": "crisprCAS9/results/merf_fold0.pkl",
+  "model_type": "merf",
+  "saved_at": "2025-09-06T22:28:02.324374Z",
+  "estimator_saved": "estimator.joblib",
+  "scaler_saved": "scaler.joblib",
+  "headers": true
+}

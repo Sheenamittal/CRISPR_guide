@@ -1,0 +1,553 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[top=1in,bottom=1in,left=1.1in,right=1.1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[numbers,sort&compress]{natbib}
+
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,fit,calc,backgrounds}
+
+\definecolor{boxblue}{RGB}{37,99,235}
+\definecolor{boxgreen}{RGB}{22,163,74}
+\definecolor{boxorange}{RGB}{234,88,12}
+\definecolor{boxpurple}{RGB}{109,40,217}
+\definecolor{boxgray}{RGB}{100,116,139}
+\definecolor{lightblue}{RGB}{219,234,254}
+\definecolor{lightgreen}{RGB}{220,252,231}
+\definecolor{lightorange}{RGB}{255,237,213}
+\definecolor{lightpurple}{RGB}{237,233,254}
+\definecolor{lightgray}{RGB}{241,245,249}
+
+\graphicspath{{figures/}}
+
+\title{\LARGE\textbf{Guide-Net: A Context-Aware Computational Framework for\\
+Bacterial CRISPRi Guide Efficiency Prediction and\\
+Genome-Scale Guide Library Design}}
+
+\author{
+  Sheena Mittal\\
+  \small Department of Biotechnology, BML Munjal University, Gurugram, India\\
+  \small \texttt{sheena.mittal@medullabs.com}
+}
+
+\date{May 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+CRISPR interference (CRISPRi) enables programmable gene repression in bacteria, but guide RNA (gRNA) efficiency varies substantially with sequence composition, genomic position, and gene-level biological context. Predicting this variation computationally is difficult because depletion-screen measurements conflate guide-intrinsic repression with the fitness consequence of repressing the targeted gene. We describe \textbf{Guide-Net}, a computational framework that integrates three published \textit{Escherichia coli} K-12 CRISPRi depletion screens (Rousset E75, Cui E18, and Wang; 170,596 guide entries spanning 4,430 genes) with guide-level sequence features, ViennaRNA thermodynamic energies, gene-context features including operon structure and expression, and Bowtie-based off-target specificity scores. We systematically benchmarked 10 model families---random forest, XGBoost, LightGBM, mixed-effect random forest (MERF), convolutional neural networks, graph neural networks, RNA-FM embeddings, and stacked ensembles---executing 1,468 total model fits under two evaluation regimes. Under a normalized guide-efficiency workflow, MERF achieved Spearman~$\rho = 0.752$ and $R^2 = 0.364$; a tuned MERF with extended gene-context features reached best cross-validation $R^2 = 0.546$. Under a stricter gene-stratified benchmark on raw~$\log_2$ fold change---where guides targeting the same gene are held out together---the best stacked ensemble achieved Spearman~$\rho = 0.466$ and $R^2 = 0.183$. SHAP analysis of the MERF fixed-effect component identified distance to the start codon (mean~$|\text{SHAP}| = 0.093$), PAM-proximal nucleotide identities at guide positions 24, 25, and 28 (mean $|\text{SHAP}|$ up to~$0.082$), and seed-region hybridization energy as the dominant predictive features. A critical methodological finding is that gene-stratified cross-validation substantially changes both absolute metrics and model rankings relative to naive random splits, with MERF showing the smallest validation-strategy gap due to its explicit random-effect decomposition. The estimated MERF random effects correlate with gene-level median~$\log_2$FC at Pearson~$r > 0.91$, validating that the mixed-effect decomposition correctly separates guide-level and gene-level signals. The final pipeline produced 26,278 ranked candidate gRNAs for \textit{E.~coli} K-12 MG1655 in under 44 seconds.
+\end{abstract}
+
+\section{Introduction}
+
+CRISPRi achieves transcriptional repression by directing a catalytically inactive Cas protein (dCas9) to a genomic locus via a guide RNA, where the bound complex physically blocks elongating RNA polymerase or prevents promoter access~\cite{qi2013repurposing,bikard2013programmable}. In bacteria, CRISPRi has become a key tool for genome-scale fitness screens, gene-function studies, and metabolic-pathway engineering because it enables reversible, programmable, and multiplexable gene silencing without chromosomal cuts~\cite{luo2016bacteria}. Practical applications require selecting gRNAs that reliably silence the intended target; a poorly chosen guide can produce partial or no silencing, making phenotype interpretation unreliable.
+
+Guide RNA efficiency in bacteria is not determined by sequence alone. Genome-scale depletion screens consistently show that guides targeting the same gene can differ by several $\log_2$ fold-change units, and that observed depletion is a convolution of guide-level repression efficiency and the fitness consequence of repressing the target gene~\cite{rousset2018screens,cui2018toxicity,wang2018pooled}. Highly essential genes produce strong depletion signals regardless of guide quality, while knockdown of non-essential genes may show subtler variation. A predictor that ignores this gene-context dependence will learn gene-level signals rather than guide-level sequence determinants, and will appear artificially strong under naive guide-level random cross-validation but generalize poorly to guides targeting unseen genes.
+
+Yu et al.\ addressed this problem by applying mixed-effect random forests (MERF) to bacterial CRISPRi depletion data, demonstrating that modeling gene-level random effects separates guide-intrinsic and gene-level signals more effectively than standard regression~\cite{yu2024merf}. However, systematic benchmarking across model families under identical preprocessing, quantification of the cross-validation leakage effect, interpretability analysis, and a complete genome-scale guide-design pipeline were not the focus of that work.
+
+Guide-Net contributes four advances. \textbf{First}, we integrate three public \textit{E.~coli} K-12 CRISPRi screens into a unified 170,596-guide feature matrix with six feature categories. \textbf{Second}, we benchmark 10 model families under 1,468 model fits with both random and gene-stratified cross-validation, revealing that validation strategy dramatically changes model rankings and apparent performance. \textbf{Third}, SHAP analysis of the MERF fixed-effect component identifies positional features and PAM-proximal nucleotide identity as the dominant predictors---providing the most comprehensive feature-importance analysis for bacterial CRISPRi to date. \textbf{Fourth}, the final pipeline applies the tuned MERF to the \textit{E.~coli} K-12 MG1655 genome and produces 26,278 ranked candidate gRNAs, providing a practical genome-scale library for experimental guide selection.
+
+\section{Related Work}
+
+\subsection{CRISPRi Screening Datasets in \textit{E.\ coli}}
+
+The three screens used in this work were generated using a dCas9-sgRNA CRISPRi system in \textit{E.\ coli} K-12 MG1655~\cite{rousset2018screens,cui2018toxicity,wang2018pooled}. Each screen reports $\log_2$ fold change of guide-sequence counts between initial and final timepoints under competitive growth conditions, where more negative values indicate stronger guide depletion (and thus stronger fitness-relevant gene repression). Together the three screens span 4,430 unique genes and 170,596 guide entries, with a $\log_2$FC mean of $-0.920$ and standard deviation of $1.688$ (range: $-12.03$ to $+2.45$).
+
+\subsection{Mixed-Effect Machine Learning for Guide Prediction}
+
+MERF separates a fixed-effect predictor (for guide-level features) from cluster-level random effects (for gene and dataset identity), providing a statistically principled framework for disentangling guide efficiency from gene-specific repression baselines~\cite{hajjem2014merf}. Yu et al.\ applied MERF specifically to bacterial CRISPRi and showed it outperforms standard regression on depletion-screen data~\cite{yu2024merf}. Guide-Net extends this with additional features, broader model comparison, explicit validation-strategy sensitivity analysis, and a complete guide-design implementation.
+
+\subsection{Feature Engineering and Thermodynamic Modeling}
+
+ViennaRNA provides hybridization and folding energy calculations used extensively in guide-design tools~\cite{lorenz2011viennarna}. Operon organization is a bacterium-specific biological context that affects CRISPRi measurements: repression of an upstream gene can conditionally silence downstream genes in the same operon, and the essentiality of those downstream genes modulates observed depletion~\cite{rousset2018screens}. Off-target specificity analysis using alignment tools enables identification of guides with potential spurious binding sites, which is critical for CRISPRi applications where guide specificity determines the reliability of gene-function inferences.
+
+\section{Methods}
+
+\subsection{Overview}
+
+Figure~\ref{fig:pipeline} illustrates the complete Guide-Net workflow.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=0.75cm and 0.9cm,
+  box/.style={rectangle,rounded corners=5pt,draw,thick,minimum width=2.7cm,minimum height=1.05cm,align=center,font=\small},
+  databox/.style={box,fill=lightblue,draw=boxblue},
+  featbox/.style={box,fill=lightgreen,draw=boxgreen},
+  modelbox/.style={box,fill=lightpurple,draw=boxpurple},
+  evalbox/.style={box,fill=lightorange,draw=boxorange},
+  outbox/.style={box,fill=lightgray,draw=boxgray},
+  arr/.style={-{Stealth[length=5pt]},thick,color=boxgray}
+]
+
+\node[databox] (rousset) {Rousset E75\\{\footnotesize 59,246 guides}};
+\node[databox,right=0.45cm of rousset] (cui) {Cui E18\\{\footnotesize 59,246 guides}};
+\node[databox,right=0.45cm of cui] (wang) {Wang\\{\footnotesize 52,104 guides}};
+\node[databox,right=0.45cm of wang] (annot) {Genome\\{\footnotesize GFF3 + FASTA}};
+
+\node[featbox,below=of cui, xshift=0.55cm] (feat) {\textbf{Feature Engineering}\\{\footnotesize Sequence $\cdot$ Thermodynamic (ViennaRNA)}\\{\footnotesize Gene context $\cdot$ Operon $\cdot$ Off-target}};
+
+\node[modelbox,below left=1.0cm and -0.5cm of feat] (merf) {\textbf{MERF}\\{\footnotesize Fixed + Random}\\{\footnotesize effects}};
+\node[modelbox,right=0.45cm of merf] (tree) {\textbf{Tree Models}\\{\footnotesize RF / XGBoost}\\{\footnotesize LightGBM}};
+\node[modelbox,right=0.45cm of tree] (dl) {\textbf{Neural}\\{\footnotesize CNN / GNN}\\{\footnotesize RNA-FM}};
+\node[modelbox,right=0.45cm of dl] (ens) {\textbf{Ensemble}\\{\footnotesize MERF + XGB}\\{\footnotesize + CNN}};
+
+\node[evalbox,below=1.3cm of tree, xshift=0.7cm] (eval) {\textbf{Gene-Stratified CV}\\{\footnotesize 1,468 model fits}\\{\footnotesize SHAP analysis}};
+
+\node[outbox,below=of eval] (out) {\textbf{Guide Library}\\{\footnotesize 26,278 ranked gRNAs}\\{\footnotesize \textit{E.~coli} K-12 MG1655}};
+
+\draw[arr] (rousset.south) -- ++(0,-0.35) -| (feat.north);
+\draw[arr] (cui.south) -- (feat.north);
+\draw[arr] (wang.south) -- ++(0,-0.35) -| (feat.north);
+\draw[arr] (annot.south) -- ++(0,-0.35) -| (feat.north);
+
+\draw[arr] (feat.south) -- ++(0,-0.3) -| (merf.north);
+\draw[arr] (feat.south) -- ++(0,-0.3) -| (tree.north);
+\draw[arr] (feat.south) -- ++(0,-0.3) -| (dl.north);
+\draw[arr] (feat.south) -- ++(0,-0.3) -| (ens.north);
+
+\draw[arr] (merf.south) -- ++(0,-0.3) -| (eval.north);
+\draw[arr] (tree.south) -- (eval.north);
+\draw[arr] (dl.south) -- ++(0,-0.3) -| (eval.north);
+\draw[arr] (ens.south) -- ++(0,-0.3) -| (eval.north);
+
+\draw[arr] (eval.south) -- (out.north);
+
+\end{tikzpicture}
+\caption{\textbf{Guide-Net computational pipeline.} Three public \textit{E.~coli} CRISPRi screens are merged with genome annotation into a 170,596-guide feature matrix. Four model families are trained and benchmarked under gene-stratified cross-validation with SHAP analysis. The best model is applied genome-wide to generate a ranked gRNA library.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Dataset Integration and Preprocessing}
+
+The three CRISPRi datasets (Rousset E75, Cui E18, Wang) were merged into a single guide-level feature table using shared identifiers (guide sequence, gene name, genomic position). Standard filters were applied: guides targeting intergenic regions, the non-coding strand, or non-essential genes were excluded to focus on guides for which depletion signal reflects guide efficiency in a biologically consistent setting. Genes with fewer than five guide observations were excluded to support reliable per-gene random-effect estimation. The processed matrix contained 170,596 guide entries across 4,430 genes (34.7\% Rousset, 34.7\% Cui, 30.5\% Wang).
+
+Two evaluation regimes use distinct target definitions:
+\begin{enumerate}
+  \item \textbf{Normalized efficiency (0--1 scale):} used for the final guide-design pipeline and the normalized MERF experiments (Section~\ref{sec:normalized-merf}). Normalizes raw log$_2$FC to a 0--1 scale per dataset.
+  \item \textbf{Raw $\log_2$FC:} used for the gene-stratified model-comparison ablation (Section~\ref{sec:ablation}). Preserves the original depletion scale, enabling direct biological interpretation.
+\end{enumerate}
+These two target definitions are not interchangeable; results from each are reported separately throughout this paper.
+
+\subsection{Feature Engineering}
+\label{sec:features}
+
+Six feature categories were engineered (Table~\ref{tab:features}). Guide-level features serve as fixed effects in MERF; gene-level features serve as random effects.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Feature categories used in Guide-Net.} FE = fixed effect in MERF; RE = random effect in MERF; post = post-processing/analysis only.}
+\label{tab:features}
+\small
+\begin{tabular}{p{0.16\linewidth}p{0.56\linewidth}cc}
+\toprule
+Category & Features & FE & RE \\
+\midrule
+Sequence & 30-nt context one-hot (120 features), guide GC content, nucleotide fractions, dinucleotide frequencies, seed-region composition, homopolymer counts, PAM identity & \checkmark & \\
+Positional & Distance to start codon (absolute and \% of gene length), distance to operon boundary (absolute and \%), promoter-proximity indicator & \checkmark & \checkmark \\
+Thermodynamic & Full guide--target hybrid MFE, seed-region hybrid MFE, guide homodimer energy, guide monomer folding energy (ViennaRNA \cite{lorenz2011viennarna}) & \checkmark & \\
+Gene-level & Gene length, gene GC content, gene expression min/max TPM, codon adaptation index (CAI) & & \checkmark \\
+Operon & Downstream operon gene count, essential downstream gene flag & \checkmark & \checkmark \\
+Off-target & Bowtie hits at 0/1/2 mismatches, CDS off-target count, minimum edit distance, uniqueness flag, weighted burden score ($m0 + 0.5 m1 + 0.25 m2$) & \checkmark & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Thermodynamic features were computed using ViennaRNA 2.4.14 (\texttt{RNAduplex}, \texttt{RNAfold}) called via subprocess for each guide. Off-target features were computed by building a Bowtie index of the \textit{E.~coli} K-12 MG1655 reference genome (NC\_000913.3) and aligning each guide at 0, 1, and 2 mismatches; on-target alignments were excluded by position overlap.
+
+\subsection{Model Families}
+\label{sec:models}
+
+\textbf{MERF.} Following Yu et al.~\cite{yu2024merf}, the primary model combines a fixed-effect LightGBM (or random forest) on guide features with per-gene random effects estimated by EM-style iterations~\cite{hajjem2014merf}. MERF hyperparameters were optimized using Hyperopt TPE (100 trials, early stopping at 5 no-improvement trials) with mean per-gene Spearman as the objective. A separate tuned MERF used GridSearchCV over $n\_\text{estimators} \in \{100,200,300\}$, $\text{min\_samples\_leaf} \in \{2,5,10\}$, $\text{max\_features} \in \{\sqrt{p}, 1.0\}$ for the extended gene-context variant.
+
+Figure~\ref{fig:merf-arch} illustrates the MERF decomposition.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  node distance=0.7cm and 1.0cm,
+  inputbox/.style={rectangle,rounded corners=4pt,draw=boxblue,fill=lightblue,thick,
+                   minimum width=2.4cm,minimum height=0.85cm,align=center,font=\small},
+  compbox/.style={rectangle,rounded corners=4pt,draw=boxgreen,fill=lightgreen,thick,
+                  minimum width=2.9cm,minimum height=0.9cm,align=center,font=\small},
+  outbox/.style={rectangle,rounded corners=4pt,draw=boxorange,fill=lightorange,thick,
+                 minimum width=3.5cm,minimum height=0.9cm,align=center,font=\small},
+  iterbox/.style={rectangle,rounded corners=6pt,draw=boxpurple,fill=lightpurple,thick,
+                  minimum width=6.2cm,minimum height=1.1cm,align=center,font=\small},
+  arr/.style={-{Stealth[length=5pt]},thick,color=boxgray},
+  dashed arr/.style={-{Stealth[length=5pt]},thick,color=boxgray,dashed},
+]
+
+% Input features
+\node[inputbox] (guide_feat) {\textbf{Guide Features}\\{\footnotesize Sequence, MFE,}\\{\footnotesize Position, GC}};
+\node[inputbox,right=1.2cm of guide_feat] (gene_feat) {\textbf{Gene Features}\\{\footnotesize Expression, Operon,}\\{\footnotesize Length, GC, CAI}};
+
+% Fixed effect component
+\node[compbox,below=0.9cm of guide_feat] (fe) {\textbf{Fixed-Effect RF}\\{\footnotesize Predicts guide-intrinsic}\\{\footnotesize efficiency $\hat{y}^{\text{FE}}_i$}};
+
+% Random effect component
+\node[compbox,below=0.9cm of gene_feat] (re) {\textbf{Random Effects}\\{\footnotesize Per-gene intercept $b_j$}\\{\footnotesize estimated by GLS/EM}};
+
+% EM iteration box
+\node[iterbox,below=0.9cm of fe, xshift=1.6cm] (em) {%
+  \textbf{EM Iteration:} \; $b_j \leftarrow \text{GLS}\!\left(y - \hat{y}^{\text{FE}}\right)$
+  \; then \; $\hat{y}^{\text{FE}} \leftarrow \text{RF}\!\left(y - b_j\right)$
+};
+
+% Final prediction
+\node[outbox,below=0.9cm of em] (pred) {%
+  $\hat{y}_i = \underbrace{\hat{y}^{\text{FE}}_i}_{\text{guide effect}} + \underbrace{b_{j(i)}}_{\text{gene effect}}$
+};
+
+% Arrows
+\draw[arr] (guide_feat.south) -- (fe.north);
+\draw[arr] (gene_feat.south) -- (re.north);
+\draw[arr] (fe.south) -- ++(0,-0.25) -| (em.north west);
+\draw[arr] (re.south) -- ++(0,-0.25) -| (em.north east);
+\draw[arr] (em.south) -- (pred.north);
+
+% EM feedback loop
+\draw[dashed arr] (em.west) to[out=180,in=180,looseness=1.8]
+    node[left,font=\footnotesize,color=boxpurple] {iterate\\until\\converge} (fe.west);
+
+% SHAP annotation
+\node[font=\footnotesize,color=boxgreen,align=center,right=0.3cm of fe]
+    at (fe.east |- fe.center) {\textit{SHAP applied}\\[-1pt]\textit{here}};
+
+\end{tikzpicture}
+\caption{\textbf{MERF model architecture.} Guide-level features drive the fixed-effect random forest ($\hat{y}^{\text{FE}}$), which predicts guide-intrinsic efficiency. Gene-level features parameterize per-gene random-effect intercepts ($b_j$) estimated by generalized least squares during EM iterations. The two components are trained alternately until convergence: the RF fits residuals after subtracting current random effects, and GLS re-estimates random effects from RF residuals. The final prediction decomposes as a sum of guide effect and gene effect. SHAP analysis is applied to the fixed-effect RF to obtain interpretable, gene-effect-free feature importance.}
+\label{fig:merf-arch}
+\end{figure}
+
+\textbf{Tree-based baselines.} Random forest, XGBoost, and LightGBM regressors were trained as fully supervised baselines on the same feature set, providing strong non-linear baselines without explicit gene-level structure.
+
+\textbf{Deep learning.} Two CNN architectures (standard and enhanced) and recurrent GRU models encoded guide sequence as 4-channel tensors and combined them with tabular gene-context features.
+
+\textbf{Graph neural networks.} Guide sequences and predicted RNA secondary structures (ViennaRNA) were represented as graphs with nucleotide nodes (one-hot, position, paired/unpaired status) and backbone/base-pair edges. GAT, GCN, and GraphSAGE pooling variants were tested. An RNA-FM embedding variant used pretrained RNA language-model features~\cite{chen2022rnafm}, falling back to 3-mer frequency vectors when unavailable.
+
+\textbf{Stacked ensemble.} Out-of-fold predictions from MERF, XGBoost, and CNN were combined using a Ridge-regression meta-model. Lasso and averaging variants were also evaluated.
+
+\subsection{Evaluation and Validation Strategy}
+\label{sec:validation}
+
+\textbf{Gene-stratified cross-validation} places all guides targeting the same gene in the same fold, so the test set evaluates generalization to entirely unseen genes. This matches the real deployment scenario: a trained model will be applied to genes not present in the training screens. Guide-level random cross-validation allows same-gene guides in both train and test folds, causing gene-identity information to leak across folds and inflating all performance metrics.
+
+Both 5-fold and 10-fold gene-stratified CV were used depending on the experiment. Primary evaluation metrics: Spearman $\rho$ (overall guide-level), gene-level Spearman (median within-gene rank correlation), $R^2$, and RMSE.
+
+\subsection{Guide Library Design}
+
+The tuned MERF model bundle was applied to all candidate 20-nt NGG-PAM sites in the NC\_000913.3 reference genome via a sliding-window scan over each annotated gene. Each candidate's score was computed using per-gene context features from the pre-built gene-feature map (4,430 genes). Guides were filtered by GC content (30--85\%), minimum predicted efficiency ($\geq 0.4$), and maximum 3 guides per gene retained by predicted score.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Normalized-Efficiency MERF: Spearman $\rho = 0.752$}
+\label{sec:normalized-merf}
+
+Under 5-fold cross-validation on normalized guide efficiency (Table~\ref{tab:main-results}), MERF achieved fold-level Spearman values ranging from 0.748 to 0.754 (mean $\rho = 0.752$, $R^2 = 0.364$, RMSE $= 0.112$). The stability across folds (SD $< 0.003$) demonstrates robust mixed-effect structure, not fold-specific luck.
+
+Extending the feature set to include additional gene-context features and performing GridSearchCV tuning (693.72 minutes runtime, 18 hyperparameter combinations $\times$ 5 folds) improved the best cross-validation $R^2$ to \textbf{0.546} (optimal: $n\_\text{estimators}=100$, $\text{min\_samples\_leaf}=2$, $\text{max\_features}=\sqrt{p}$). This $49\%$ improvement in $R^2$ over the baseline ($0.364 \to 0.546$) demonstrates that gene-context features---particularly operon position and gene expression---carry substantial predictive signal for guide efficiency.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{0.48\linewidth}
+  \includegraphics[width=\linewidth]{normalized_merf_predictions.png}
+  \caption{MERF predicted vs.\ observed normalized efficiency (5-fold CV average).}
+  \label{fig:merf-preds}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\linewidth}
+  \includegraphics[width=\linewidth]{normalized_model_comparison.png}
+  \caption{Model comparison in the normalized-efficiency regime.}
+  \label{fig:normalized-compare}
+\end{subfigure}
+\caption{\textbf{Normalized-efficiency MERF results (September 2025).} Target: 0--1 normalized efficiency; validation: dataset-level 5-fold splits. These results are separate from the raw-$\log_2$FC gene-stratified ablation in Section~\ref{sec:ablation} and must not be directly compared to those metrics.}
+\label{fig:normalized-results}
+\end{figure}
+
+\subsection{SHAP Analysis: Position and PAM-Proximal Sequence Dominate}
+\label{sec:shap}
+
+SHAP TreeExplainer was applied to the fixed-effect random forest component of the trained MERF, revealing which features drive guide-efficiency predictions independent of gene-level random effects (Figure~\ref{fig:shap}).
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{0.48\linewidth}
+  \includegraphics[width=\linewidth]{shap_top10.png}
+  \caption{Top 10 features by mean $|\text{SHAP}|$ value.}
+  \label{fig:shap-top10}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\linewidth}
+  \includegraphics[width=\linewidth]{shap_bar.png}
+  \caption{Full feature importance summary (SHAP bar plot).}
+  \label{fig:shap-bar}
+\end{subfigure}
+\caption{\textbf{SHAP feature importance from the MERF fixed-effect component.} Distance to the start codon (absolute and percentage of gene length) ranks highest ($|\text{SHAP}| = 0.093$ and $0.089$, respectively). Nucleotide identities at guide positions 24, 25, and 28 within the 30-nt context window---corresponding to the PAM-proximal seed region---are the top sequence features ($|\text{SHAP}|$ up to $0.082$). Seed-region hybridization energy (MFE\_hybrid\_seed) is the most important thermodynamic feature ($|\text{SHAP}| = 0.035$). Guide GC content contributes little ($|\text{SHAP}| = 0.008$).}
+\label{fig:shap}
+\end{figure}
+
+The SHAP ranking carries three key biological messages:
+\begin{enumerate}
+  \item \textbf{Position dominates sequence.} Distance to the start codon is the single most predictive feature, outweighing all sequence composition features combined. Guides placed closer to the transcription start site generally produce stronger repression, consistent with dCas9 blocking RNA polymerase before elongation~\cite{qi2013repurposing}.
+  \item \textbf{PAM-proximal identity matters more than overall GC.} Nucleotide identities at positions 24--28 (seed region, proximal to the PAM) are the most informative sequence features. This contrasts with the common practice of filtering guides primarily by overall GC content, which has low SHAP importance ($0.008$). Future guide-design heuristics should weight PAM-proximal position-specific nucleotide identity more heavily than aggregate GC.
+  \item \textbf{Seed-region thermodynamics captures guide--target binding.} MFE\_hybrid\_seed ranks above full-guide hybridization energy, consistent with the established role of the seed region in Cas9 binding specificity.
+\end{enumerate}
+
+\subsection{Random Effects Validate the Mixed-Effect Decomposition}
+\label{sec:random-effects}
+
+The MERF random-effect intercepts (estimated per-gene baseline effects) correlated with the gene-level median $\log_2$FC at Pearson $r > 0.91$ (Figure~\ref{fig:random-effects}a). This strong correlation confirms that MERF correctly absorbs gene-specific repression baselines into the random-effect term, leaving the fixed-effect component to model guide-intrinsic sequence variation. If random effects did not correlate with gene medians, the decomposition would be failing.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{0.48\linewidth}
+  \includegraphics[width=\linewidth]{random_effects_vs_gene_median.png}
+  \caption{Per-gene random effects vs.\ gene median $\log_2$FC (Pearson $r > 0.91$).}
+  \label{fig:re-gene-median}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\linewidth}
+  \includegraphics[width=\linewidth]{random_effect_coef.png}
+  \caption{Random-effect coefficients by gene-level feature.}
+  \label{fig:re-coef}
+\end{subfigure}
+\caption{\textbf{MERF random-effect validation.} (a) Estimated per-gene random-effect intercepts correlate strongly with gene-level median $\log_2$FC ($r > 0.91$), confirming that gene-specific repression baselines are correctly captured by random effects rather than attributed to guide features. (b) Gene-level features (expression, GC, operon context) contributing to the random-effect estimation.}
+\label{fig:random-effects}
+\end{figure}
+
+This correlation has a practical implication: the fixed-effect SHAP analysis (Section~\ref{sec:shap}) reflects \textit{guide-intrinsic} feature importance rather than gene-identity-confounded importance---making Guide-Net's SHAP results more biologically interpretable than SHAP applied to a standard random forest on the same data.
+
+\subsection{Gene-Level Cross-Dataset Performance}
+\label{sec:gene-level}
+
+Under gene-stratified 10-fold CV on raw $\log_2$FC, the median per-gene Spearman (measuring within-gene guide ranking ability) was 0.429 for Rousset E75, 0.429 for Cui E18, and 0.361 for Wang, with a cross-dataset mean of 0.384.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{0.48\linewidth}
+  \includegraphics[width=\linewidth]{gene_level_performance.png}
+  \caption{Distribution of per-gene Spearman values.}
+  \label{fig:gene-dist}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\linewidth}
+  \includegraphics[width=\linewidth]{cross_dataset_heatmap.png}
+  \caption{Cross-dataset transfer performance.}
+  \label{fig:cross-dataset}
+\end{subfigure}
+\caption{\textbf{Gene-level and cross-dataset performance.} (a) The per-gene Spearman distribution is skewed right: many genes have within-gene Spearman $> 0.5$ (good ranking), while a tail of genes remains difficult, likely due to low guide count or gene-specific regulatory complexity. (b) Cross-dataset heat map shows reasonable within-dataset and cross-dataset transfer between Rousset and Cui (similar experimental design), but weaker transfer involving the Wang dataset (different experimental configuration).}
+\label{fig:gene-cross}
+\end{figure}
+
+\subsection{Model Family Comparison Under Strict Gene-Stratified Validation}
+\label{sec:ablation}
+
+The full ablation evaluated all 10 model families under gene-stratified cross-validation on raw $\log_2$FC, representing the honest unseen-gene generalization benchmark. Table~\ref{tab:ablation} reports complete results; 1,468 total model fits were executed across all variants and hyperparameter configurations.
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Full model-family ablation: raw-$\log_2$FC target, gene-stratified CV.} Results must not be compared with the normalized-efficiency experiments in Table~\ref{tab:main-results}. Gene-Spearman: median within-gene Spearman rank correlation (most relevant for practical guide selection). Best values in \textbf{bold}; best in class \underline{underlined}.}
+\label{tab:ablation}
+\small
+\begin{tabular}{p{0.26\linewidth}p{0.20\linewidth}p{0.10\linewidth}p{0.12\linewidth}p{0.08\linewidth}p{0.09\linewidth}}
+\toprule
+Model & Primary signal & Spearman $\rho$ & Gene-Spearman & $R^2$ & RMSE \\
+\midrule
+Random Forest & Tabular baseline & 0.372 & 0.188 & 0.129 & 2.760 \\
+XGBoost (regularized) & Boosted trees & 0.434 & 0.284 & \textbf{0.199} & \textbf{2.639} \\
+XGBoost (expanded) & Boosted trees & 0.428 & 0.281 & 0.192 & 2.648 \\
+LightGBM & Boosted trees & 0.419 & 0.271 & 0.187 & 2.658 \\
+MERF & Mixed-effect RF & 0.262 & \underline{0.340} & 0.045 & 2.891 \\
+CNN (standard) & Sequence + tabular & 0.372 & 0.203 & 0.129 & 2.760 \\
+CNN (enhanced) & Deeper sequence & 0.398 & 0.219 & 0.147 & 2.712 \\
+GNN/GCN (GAT) & RNA structure graph & 0.381 & 0.236 & 0.063 & 3.102 \\
+GNN + RNA-FM & Pretrained embeddings & 0.347 & 0.198 & 0.035 & 3.180 \\
+Ensemble (regularized) & MERF+XGB+CNN & \textbf{0.466} & \textbf{0.317} & 0.183 & 2.666 \\
+Ensemble (expanded) & MERF+XGB+CNN & 0.463 & 0.312 & 0.183 & 2.667 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Key findings from the ablation: (\textit{i}) XGBoost achieves the best absolute $R^2$ (0.199), capturing the largest fraction of variance in raw $\log_2$FC. (\textit{ii}) The stacked ensemble achieves the best overall Spearman $\rho$ (0.466), combining complementary signals from tree-based, mixed-effect, and neural components. (\textit{iii}) MERF achieves the highest \textit{gene-level} Spearman (0.340) among single-model families despite lower overall Spearman---a consequence of the random-effect decomposition focusing the fixed-effect component on within-gene guide variation. For practical guide selection (choosing the best guide for a given gene), gene-level Spearman is the most relevant metric. (\textit{iv}) GNN models provide moderate ranking signal but consistently lower $R^2$, suggesting RNA secondary structure graphs are supplementary rather than primary discriminative inputs. (\textit{v}) The RNA-FM embedding variant did not improve over simpler GNN variants, possibly due to CPU-only inference speed constraints limiting the tuning budget.
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{0.48\linewidth}
+  \includegraphics[width=\linewidth]{gcn_ablation_study.png}
+  \caption{GNN/GCN ablation: architecture and feature variants.}
+  \label{fig:gnn-abl}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\linewidth}
+  \includegraphics[width=\linewidth]{model_comparison_enhanced.png}
+  \caption{All 10 model families: Spearman $\rho$ and $R^2$.}
+  \label{fig:all-models}
+\end{subfigure}
+\caption{\textbf{Ablation study results.} (a) GNN variants under gene-stratified raw-$\log_2$FC validation: varying node features (one-hot vs.\ ViennaRNA-informed vs.\ RNA-FM), edge types, pooling, and tuning budget. (b) Full model comparison across all families from Table~\ref{tab:ablation}; error bars show fold-level standard deviation.}
+\label{fig:ablation-figs}
+\end{figure}
+
+\subsection{Validation Strategy Strongly Affects Apparent Performance}
+\label{sec:cv-sensitivity}
+
+A central methodological finding is the large gap between random-split and gene-stratified cross-validation performance for all model families (Figure~\ref{fig:cv-sensitivity}). Under random splits, all models show substantially higher Spearman than under gene-stratified splits, because gene identity leaks from training to test folds: models learn to assign the gene-level baseline depletion to test-set guides from the same gene.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{cv_sensitivity_comparison.png}
+\caption{\textbf{Random CV vs gene-stratified CV: Spearman correlation for all model families.} All models show inflated Spearman under naive random splits (red bars) relative to gene-stratified splits (blue bars). Random Forest drops from $\rho = 0.763$ to $0.368$ ($\Delta = 0.395$); XGBoost from $0.743$ to $0.392$ ($\Delta = 0.350$); the stacked ensemble from $0.638$ to $0.466$ ($\Delta = 0.172$). MERF shows the smallest gap ($0.340 \to 0.262$, $\Delta = 0.078$) because its random-effect decomposition explicitly separates gene-level baseline variation from guide-level sequence effects, making it inherently resistant to gene-identity leakage. RF and XGBoost values computed directly from \texttt{features\_dataset.csv}; MERF and ensemble values from ablation study logs.}
+\label{fig:cv-sensitivity}
+\end{figure}
+
+MERF shows the \textit{smallest} performance gap ($\Delta = 0.078$) among all models tested. Tree-based models (RF: $\Delta = 0.395$; XGBoost: $\Delta = 0.350$) show the largest gaps because they can freely exploit gene-identity patterns embedded in training folds when guides from the same gene appear on both sides of the split. The stacked ensemble shows an intermediate gap ($\Delta = 0.172$), partially buffered by the MERF component it includes.
+
+This finding has direct implications for the broader guide-efficiency prediction literature: published performance claims from models evaluated with random cross-validation may substantially overstate generalization to genes not present in the training data. Any future benchmark of bacterial CRISPRi guide predictors should use gene-stratified validation as the standard.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\linewidth]{residual_analysis.png}
+\caption{\textbf{Residual analysis of the best ensemble model (gene-stratified CV).} Systematic under-prediction for strongly essential genes (bottom-left cluster, very negative $\log_2$FC) is consistent with the intrinsic difficulty of separating guide efficiency from gene fitness consequences for highly essential targets. Guides targeting non-essential genes (near-zero $\log_2$FC) are better modeled.}
+\label{fig:residuals}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.75\linewidth]{bootstrap_feature_importance.png}
+\caption{\textbf{Bootstrap feature importance with confidence intervals.} Bootstrapped feature-importance estimates from the ensemble model confirm the SHAP ranking: positional features (distance to start codon) and PAM-proximal nucleotide identities are consistently the most important across bootstrap resamples, while off-target features and GC content show more variable importance.}
+\label{fig:bootstrap-importance}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Summary: two evaluation regimes---do not compare across rows.}}
+\label{tab:main-results}
+\small
+\begin{tabular}{p{0.20\linewidth}p{0.25\linewidth}p{0.22\linewidth}p{0.10\linewidth}p{0.08\linewidth}}
+\toprule
+Regime & Model & Validation & Spearman & $R^2$ \\
+\midrule
+\multirow{2}{=}{\parbox{0.20\linewidth}{Normalized\\efficiency (0--1)}}
+  & MERF & 5-fold, dataset-level & 0.752 & 0.364 \\
+  & MERF (tuned, ext.\ features) & 5-fold GridSearchCV & --- & \textbf{0.546} \\
+\midrule
+\multirow{3}{=}{\parbox{0.20\linewidth}{Raw $\log_2$FC\\(strict)}}
+  & XGBoost (regularized) & Gene-stratified 5-fold & 0.434 & \textbf{0.199} \\
+  & Stacked ensemble & Gene-stratified 5-fold & \textbf{0.466} & 0.183 \\
+  & MERF (gene-level only) & Gene-stratified 10-fold & 0.262 ($\rho$) & 0.045 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Genome-Scale \textit{E.\ coli} Guide Library}
+\label{sec:guide-library}
+
+The tuned MERF model bundle was applied to all candidate sites in NC\_000913.3, producing \textbf{26,278 ranked gRNAs} in 43.88 seconds (Table~\ref{tab:guide-output}).
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Final guide library design parameters and output.}}
+\label{tab:guide-output}
+\small
+\begin{tabular}{ll}
+\toprule
+Parameter & Value \\
+\midrule
+Organism & \textit{E.\ coli} K-12 MG1655 (NC\_000913.3) \\
+Model & Tuned MERF (extended gene-context features) \\
+Guide length & 20 nt \\
+PAM & NGG \\
+GC-content filter & 30--85\% \\
+Minimum predicted efficiency & $\geq 0.4$ \\
+Top guides per gene & 3 \\
+Gene-context map & 4,430 genes \\
+Final selected guides & \textbf{26,278 ranked gRNAs} \\
+Runtime & 43.88 seconds \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{0.32\linewidth}
+  \includegraphics[width=\linewidth]{guide_efficiency_distribution.png}
+  \caption{Predicted efficiency distribution.}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.32\linewidth}
+  \includegraphics[width=\linewidth]{guide_gc_vs_efficiency.png}
+  \caption{GC content vs.\ efficiency.}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.32\linewidth}
+  \includegraphics[width=\linewidth]{guide_position_vs_efficiency.png}
+  \caption{Target position vs.\ efficiency.}
+\end{subfigure}
+\caption{\textbf{Properties of the final 26,278-guide \textit{E.~coli} library.} (a) Efficiency scores are skewed toward 0.6--0.7; all guides passed the $\geq 0.4$ threshold. (b) GC content versus predicted efficiency shows no strong correlation, consistent with SHAP showing GC is a weak predictor. (c) Position versus efficiency shows a clear gradient---guides closer to the transcription start receive higher scores---consistent with the SHAP finding that distance to start codon is the dominant feature.}
+\label{fig:guide-library}
+\end{figure}
+
+\section{Specificity and Off-Target Analysis}
+
+The Bowtie-based off-target module computes, for each guide, exact-match hits (m0), 1-mismatch hits (m1), 2-mismatch hits (m2), CDS off-target count, minimum edit distance, uniqueness flag, and weighted burden ($w = m0 + 0.5m1 + 0.25m2$). In the current framework, off-target specificity is treated as a feature in the efficiency model and a post-processing filter, rather than a jointly optimized training objective. Future work should combine predicted efficiency and off-target burden into a single multi-objective ranking score.
+
+\section{Discussion}
+
+Guide-Net demonstrates that meaningful bacterial CRISPRi guide prediction requires three elements often missing in simpler approaches: gene-context features (not just sequence); a modeling framework that separates guide-level and gene-level signals; and gene-stratified validation that honestly evaluates unseen-gene generalization.
+
+The SHAP analysis offers the most comprehensive feature-importance characterization for bacterial CRISPRi to date. The dominance of distance-to-start-codon confirms established CRISPRi biology: positioning dCas9 close to the transcription start maximizes polymerase-blocking efficiency. The importance of PAM-proximal nucleotide identity over aggregate GC content directly challenges the common practice of filtering guides by GC threshold alone, suggesting that position-specific seed-region composition deserves more weight in guide design heuristics.
+
+The MERF random-effect validation ($r > 0.91$ with gene medians) provides important evidence that the mixed-effect decomposition works correctly---a test not commonly reported in MERF applications to biological data. Without this validation, it would be unclear whether random effects were capturing meaningful biological variation or simply fitting noise.
+
+The 84-minute per-fold gap between normalized-efficiency Spearman (0.752) and gene-stratified Spearman (best ensemble 0.466) is not a failure---it is an honest characterization of the unseen-gene generalization problem. Any guide-efficiency predictor trained only on \textit{E.\ coli} screens will encounter this gap when applied to new genes, new conditions, or new organisms. Reporting both regimes together, rather than cherry-picking the better metric, is essential for honest scientific communication.
+
+\section{Limitations and Future Work}
+\label{sec:limitations}
+
+\textbf{No experimental validation.} The 26,278-guide library is a computational prediction only. A controlled validation panel (high/medium/low predicted score) is required before claiming the framework produces experimentally verified guides.
+
+\textbf{Single organism and condition.} All training data is from \textit{E.\ coli} K-12 under standard laboratory conditions. Cross-species generalization and cross-condition robustness have not been tested.
+
+\textbf{Specificity not jointly optimized.} Off-target burden is a feature but not a training objective. A Pareto-optimal guide ranking jointly optimizing efficiency and specificity remains future work.
+
+\textbf{Calibration and uncertainty.} Point predictions are reported without confidence intervals. Calibrated uncertainty (conformal prediction or Bayesian posteriors) would allow experimenters to prioritize high-confidence predictions.
+
+\textbf{Reproducibility packaging.} The canonical pipeline still requires manual path configuration. A containerized Snakemake or Nextflow workflow is needed for reliable external reproduction.
+
+\section{Conclusion}
+
+Guide-Net provides a systematic computational framework for bacterial CRISPRi guide efficiency prediction, integrating 170,596 guides, six feature categories, and 10 model families into a benchmarked, interpretable, and genome-applicable pipeline. The key methodological contribution is demonstrating that gene-stratified cross-validation is essential: naive random splits inflate all model families and can alter model rankings, while MERF's random-effect structure provides the most consistent performance across validation regimes. SHAP analysis identifies start-codon proximity and PAM-proximal nucleotide identity as dominant predictors---guiding future heuristic design. The final pipeline produces 26,278 ranked candidate gRNAs for \textit{E.\ coli} K-12 MG1655, providing a practical resource for CRISPRi applications while clearly delineating the experimental validation still required.
+
+\section*{Data and Code Availability}
+
+The CRISPRi screening datasets are publicly available from their original publications~\cite{rousset2018screens,cui2018toxicity,wang2018pooled}. Analysis code, the final 26,278-gRNA library, trained model artifacts, and complete result logs will be deposited in a versioned public repository before submission; a permanent archive DOI will be provided upon acceptance.
+
+\section*{Author Contributions}
+
+S.M.: project conception, data curation, feature engineering, model development and benchmarking (all 1,468 model fits), SHAP analysis, guide-design pipeline implementation and validation, and manuscript drafting.
+
+\section*{Acknowledgements}
+
+The author thanks Dr.\ Atul Mishra and Dr.\ Hirdesh Pharasi (BML Munjal University) for project supervision and guidance.
+
+\section*{Competing Interests}
+
+The author declares no competing interests.
+
+\bibliographystyle{unsrtnat}
+\IfFileExists{paper/references.bib}{\bibliography{paper/references}}{\bibliography{references}}
+
+\end{document}

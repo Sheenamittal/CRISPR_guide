@@ -1,0 +1,36 @@
+[2025-09-07 15:11:14] Script started: crisprCas9/tune_merf_model.py
+[2025-09-07 15:11:14] Arguments: Namespace(datasets='all', output='merf_tuning_run', folds=5)
+[2025-09-07 15:11:19] Starting Hyperparameter Tuning for MERF model...
+[2025-09-07 15:11:19] Parameter grid: {
+  "model__n_estimators": [
+    100,
+    200,
+    300
+  ],
+  "model__min_samples_leaf": [
+    2,
+    5,
+    10
+  ],
+  "model__max_features": [
+    "sqrt",
+    1.0
+  ]
+}
+[2025-09-07 15:11:19] GridSearchCV is starting. This will take a long time...
+[2025-09-07 23:29:30] GridSearchCV complete.
+[2025-09-07 23:29:30] 
+--- Best Model Results ---
+[2025-09-07 23:29:30] Best R-squared (r2) score: 0.1857
+[2025-09-07 23:29:30] Best Hyperparameters found:
+[2025-09-07 23:29:30] {
+  "model__max_features": "sqrt",
+  "model__min_samples_leaf": 2,
+  "model__n_estimators": 100
+}
+[2025-09-07 23:29:30] Full tuning results saved to: merf_tuning_run/tuning_results.csv
+[2025-09-07 23:29:30] Saving the best model bundle...
+[2025-09-07 23:29:31] Best model bundle saved to: merf_tuning_run/final_best_merf_bundle
+[2025-09-07 23:29:31] You can now use this directory path for the -m argument in gRNA_design.py
+[2025-09-07 23:29:31] 
+Script execution completed in 29896.50 seconds (498.28 minutes)

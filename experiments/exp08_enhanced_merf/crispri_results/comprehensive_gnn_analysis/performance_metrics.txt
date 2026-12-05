@@ -1,0 +1,7 @@
+GNN-based CRISPRi Prediction - FIXED VERSION
+============================================================
+
+Overall Spearman: 0.3806 ± 0.0788
+Gene-level Spearman: 0.2355
+Pearson R: 0.1877
+R²: 0.0352

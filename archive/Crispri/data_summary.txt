@@ -1,0 +1,85 @@
+============================================================
+STEP 1: DATA LOADING AND CURATION SUMMARY
+============================================================
+
+Total samples: 170596
+Total features: 46
+
+Dataset distribution:
+  Rousset: 59246 (34.7%)
+  Cui: 59246 (34.7%)
+  Wang: 52104 (30.5%)
+
+Target statistics:
+  log2FC mean: -0.920
+  log2FC std: 1.688
+  log2FC min: -12.029
+  log2FC max: 2.445
+
+Expression data statistics:
+  gene_expression_min mean: 0.000
+  gene_expression_max mean: 1.000
+  gene_expression_mean mean: 24.903
+
+Missing data summary:
+  gene_expression_min_x: 3764 (2.21%)
+  gene_expression_max_x: 3764 (2.21%)
+  gene_expression_min_y: 3764 (2.21%)
+  gene_expression_max_y: 3764 (2.21%)
+  operon_name: 170596 (100.0%)
+  start: 2912 (1.71%)
+  end: 2912 (1.71%)
+  strand: 2912 (1.71%)
+
+Unique values:
+  Unique genes: 4430
+  Unique PAMs: 4
+  Unique operons: 0
+
+Column names:
+  1. No.
+  2. sequence
+  3. PAM
+  4. sequence_30nt
+  5. log2FC
+  6. geneid
+  7. genename
+  8. gene_5
+  9. gene_3
+  10. gene_strand
+  11. gene_length
+  12. gene_GC_content
+  13. gene_biotype
+  14. gene_essentiality
+  15. guide_GC_content
+  16. genome_pos_5_end
+  17. genome_pos_3_end
+  18. intergenic
+  19. distance_start_codon
+  20. distance_start_codon_perc
+  21. distance_operon
+  22. distance_operon_perc
+  23. operon_downstream_genes
+  24. ess_gene_operon
+  25. guide_strand
+  26. coding_strand
+  27. homopolymers
+  28. MFE_hybrid_full
+  29. MFE_hybrid_seed
+  30. MFE_homodimer_guide
+  31. MFE_monomer_guide
+  32. gene_expression_min_x
+  33. gene_expression_max_x
+  34. dataset
+  35. CRISPRoff_score
+  36. if_promoter
+  37. source
+  38. gene_expression_min_y
+  39. gene_expression_max_y
+  40. gene_expression_mean
+  41. gene_expression_min
+  42. gene_expression_max
+  43. operon_name
+  44. start
+  45. end
+  46. strand

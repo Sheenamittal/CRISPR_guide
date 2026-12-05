@@ -1,0 +1,318 @@
+2025-10-12 09:46:56,953 - INFO - ======================================================================
+2025-10-12 09:46:56,954 - INFO - Graph-CRISPR with RNA-FM Pre-trained Embeddings
+2025-10-12 09:46:56,954 - INFO - ======================================================================
+2025-10-12 09:46:56,954 - INFO - Arguments: {'datasets': ['/Users/sheenamittal/Desktop/work /MyProjects/Crispri/0_Datasets/E75_Rousset.csv', '/Users/sheenamittal/Desktop/work /MyProjects/Crispri/0_Datasets/E18_Cui.csv', '/Users/sheenamittal/Desktop/work /MyProjects/Crispri/0_Datasets/Wang_dataset.csv'], 'training': '0,1,2', 'output': 'results_larger_model', 'hidden_dim': 384, 'num_layers': 4, 'num_heads': 6, 'dropout': 0.2, 'lr': 0.0003, 'epochs': 200, 'batch_size': 48, 'patience': 20, 'weight_decay': 0.0001, 'folds': 5}
+2025-10-12 09:46:56,954 - INFO - Training on datasets: [0, 1, 2]
+2025-10-12 09:46:56,954 - INFO - Loading datasets...
+2025-10-12 09:46:57,322 - INFO - Total samples: 170596
+2025-10-12 09:46:57,330 - INFO - After filtering: 8101
+2025-10-12 09:46:57,568 - INFO - After guide count filter: 7400
+2025-10-12 09:46:57,574 - INFO - Final: 7400 samples, 301 genes
+2025-10-12 09:46:57,575 - INFO - Guide features (6): ['distance_start_codon', 'distance_start_codon_perc', 'MFE_hybrid_seed', 'MFE_homodimer_guide', 'MFE_hybrid_full', 'MFE_monomer_guide']
+2025-10-12 09:46:57,575 - INFO - Gene features (6): ['gene_GC_content', 'gene_length', 'gene_expression_min', 'gene_expression_max', 'distance_operon', 'distance_operon_perc']
+2025-10-12 09:46:57,581 - INFO - Data loading completed in 0.63s
+2025-10-12 09:46:57,581 - INFO - Initializing RNA-FM embedder on cpu...
+2025-10-12 09:46:58,313 - INFO - ✓ RNA-FM model loaded successfully
+2025-10-12 09:46:58,313 - INFO - 
+Starting cross-validation...
+2025-10-12 09:46:58,313 - INFO - Using device: cpu
+2025-10-12 09:46:58,313 - INFO - Running 5-fold cross-validation
+2025-10-12 09:46:58,313 - INFO - 
+======================================================================
+2025-10-12 09:46:58,313 - INFO - Fold 1/5
+2025-10-12 09:46:58,313 - INFO - ======================================================================
+2025-10-12 09:46:58,315 - INFO - Train samples: 5805 (240 genes)
+2025-10-12 09:46:58,315 - INFO - Val samples: 1595 (61 genes)
+2025-10-12 09:46:58,315 - INFO - Precomputing RNA-FM embeddings for 5805 sequences...
+2025-10-12 09:49:20,492 - INFO - ✓ Embeddings computed: shape (5805, 640)
+2025-10-12 09:49:20,496 - INFO - Dataset: 5805 samples, 240 genes
+2025-10-12 09:49:20,496 - INFO - Precomputing RNA-FM embeddings for 1595 sequences...
+2025-10-12 09:50:03,994 - INFO - ✓ Embeddings computed: shape (1595, 640)
+2025-10-12 09:50:03,996 - INFO - Dataset: 1595 samples, 61 genes
+2025-10-12 09:50:04,011 - INFO - Model parameters: 4,210,562
+2025-10-12 09:50:06,453 - INFO - Epoch   1/200 | Train Loss: 18.2475 | Val Loss: 9.6469 | Val Spearman: 0.2357 | Gene-Spearman: 0.1531 | LR: 0.000300
+2025-10-12 09:50:27,185 - INFO - Epoch  10/200 | Train Loss: 7.0077 | Val Loss: 9.5404 | Val Spearman: 0.2850 | Gene-Spearman: 0.1857 | LR: 0.000298
+2025-10-12 09:50:50,575 - INFO - Epoch  20/200 | Train Loss: 6.3001 | Val Loss: 9.1521 | Val Spearman: 0.2927 | Gene-Spearman: 0.2285 | LR: 0.000293
+2025-10-12 09:51:19,804 - INFO - Epoch  30/200 | Train Loss: 5.7532 | Val Loss: 9.3267 | Val Spearman: 0.3639 | Gene-Spearman: 0.2077 | LR: 0.000284
+2025-10-12 09:51:53,206 - INFO - Epoch  40/200 | Train Loss: 5.4177 | Val Loss: 9.4888 | Val Spearman: 0.3393 | Gene-Spearman: 0.2254 | LR: 0.000272
+2025-10-12 09:52:24,636 - INFO - Epoch  50/200 | Train Loss: 5.0398 | Val Loss: 9.2506 | Val Spearman: 0.3820 | Gene-Spearman: 0.2062 | LR: 0.000257
+2025-10-12 09:52:46,989 - INFO - Epoch  60/200 | Train Loss: 4.7034 | Val Loss: 9.2334 | Val Spearman: 0.3580 | Gene-Spearman: 0.2103 | LR: 0.000239
+2025-10-12 09:53:08,702 - INFO - Epoch  70/200 | Train Loss: 4.4962 | Val Loss: 9.6359 | Val Spearman: 0.3223 | Gene-Spearman: 0.1858 | LR: 0.000219
+2025-10-12 09:53:32,970 - INFO - Epoch  80/200 | Train Loss: 4.0037 | Val Loss: 9.7594 | Val Spearman: 0.3595 | Gene-Spearman: 0.2044 | LR: 0.000197
+2025-10-12 09:53:57,956 - INFO - Epoch  90/200 | Train Loss: 3.8269 | Val Loss: 9.8465 | Val Spearman: 0.3715 | Gene-Spearman: 0.1860 | LR: 0.000175
+2025-10-12 09:54:00,175 - INFO - Early stopping at epoch 91
+2025-10-12 09:54:00,697 - INFO - 
+======================================================================
+2025-10-12 09:54:00,697 - INFO - Fold 1 Final Results:
+2025-10-12 09:54:00,697 - INFO -   Spearman: 0.3938
+2025-10-12 09:54:00,697 - INFO -   Gene-Spearman (median): 0.1907
+2025-10-12 09:54:00,697 - INFO -   Gene-Spearman (mean): 0.2040
+2025-10-12 09:54:00,697 - INFO -   RMSE: 3.1313
+2025-10-12 09:54:00,697 - INFO -   R²: -0.1346
+2025-10-12 09:54:00,697 - INFO -   Genes evaluated: 61
+2025-10-12 09:54:00,697 - INFO - ======================================================================
+
+2025-10-12 09:54:01,221 - INFO - ✓ Results plot saved
+2025-10-12 09:54:01,409 - INFO - ✓ Gene-level plot saved
+2025-10-12 09:54:01,409 - INFO - 
+======================================================================
+2025-10-12 09:54:01,409 - INFO - Fold 2/5
+2025-10-12 09:54:01,409 - INFO - ======================================================================
+2025-10-12 09:54:01,410 - INFO - Train samples: 5801 (241 genes)
+2025-10-12 09:54:01,410 - INFO - Val samples: 1599 (60 genes)
+2025-10-12 09:54:01,411 - INFO - Precomputing RNA-FM embeddings for 5801 sequences...
+2025-10-12 09:56:30,467 - INFO - ✓ Embeddings computed: shape (5801, 640)
+2025-10-12 09:56:30,470 - INFO - Dataset: 5801 samples, 241 genes
+2025-10-12 09:56:30,470 - INFO - Precomputing RNA-FM embeddings for 1599 sequences...
+2025-10-12 09:57:13,167 - INFO - ✓ Embeddings computed: shape (1599, 640)
+2025-10-12 09:57:13,169 - INFO - Dataset: 1599 samples, 60 genes
+2025-10-12 09:57:13,188 - INFO - Model parameters: 4,210,562
+2025-10-12 09:57:15,847 - INFO - Epoch   1/200 | Train Loss: 18.2037 | Val Loss: 9.1881 | Val Spearman: 0.1025 | Gene-Spearman: 0.1082 | LR: 0.000300
+2025-10-12 09:57:35,697 - INFO - Epoch  10/200 | Train Loss: 7.2034 | Val Loss: 10.8239 | Val Spearman: 0.1324 | Gene-Spearman: 0.2332 | LR: 0.000298
+2025-10-12 09:57:56,819 - INFO - Epoch  20/200 | Train Loss: 6.3722 | Val Loss: 10.2353 | Val Spearman: 0.1590 | Gene-Spearman: 0.2098 | LR: 0.000293
+2025-10-12 09:58:36,962 - INFO - Epoch  30/200 | Train Loss: 5.8100 | Val Loss: 10.8556 | Val Spearman: 0.1836 | Gene-Spearman: 0.2633 | LR: 0.000284
+2025-10-12 09:59:31,048 - INFO - Epoch  40/200 | Train Loss: 5.4162 | Val Loss: 10.7010 | Val Spearman: 0.1860 | Gene-Spearman: 0.2472 | LR: 0.000272
+2025-10-12 10:00:20,236 - INFO - Epoch  50/200 | Train Loss: 5.0485 | Val Loss: 11.5008 | Val Spearman: 0.1494 | Gene-Spearman: 0.2595 | LR: 0.000257
+2025-10-12 10:00:25,106 - INFO - Early stopping at epoch 51
+2025-10-12 10:00:25,564 - INFO - 
+======================================================================
+2025-10-12 10:00:25,564 - INFO - Fold 2 Final Results:
+2025-10-12 10:00:25,564 - INFO -   Spearman: 0.2097
+2025-10-12 10:00:25,564 - INFO -   Gene-Spearman (median): 0.2378
+2025-10-12 10:00:25,564 - INFO -   Gene-Spearman (mean): 0.2639
+2025-10-12 10:00:25,564 - INFO -   RMSE: 3.1626
+2025-10-12 10:00:25,564 - INFO -   R²: -0.1834
+2025-10-12 10:00:25,564 - INFO -   Genes evaluated: 60
+2025-10-12 10:00:25,564 - INFO - ======================================================================
+
+2025-10-12 10:00:26,342 - INFO - ✓ Results plot saved
+2025-10-12 10:00:26,668 - INFO - ✓ Gene-level plot saved
+2025-10-12 10:00:26,668 - INFO - 
+======================================================================
+2025-10-12 10:00:26,668 - INFO - Fold 3/5
+2025-10-12 10:00:26,668 - INFO - ======================================================================
+2025-10-12 10:00:26,671 - INFO - Train samples: 5958 (241 genes)
+2025-10-12 10:00:26,671 - INFO - Val samples: 1442 (60 genes)
+2025-10-12 10:00:26,671 - INFO - Precomputing RNA-FM embeddings for 5958 sequences...
+2025-10-12 10:05:42,168 - INFO - ✓ Embeddings computed: shape (5958, 640)
+2025-10-12 10:05:42,172 - INFO - Dataset: 5958 samples, 241 genes
+2025-10-12 10:05:42,172 - INFO - Precomputing RNA-FM embeddings for 1442 sequences...
+2025-10-12 10:06:55,202 - INFO - ✓ Embeddings computed: shape (1442, 640)
+2025-10-12 10:06:55,204 - INFO - Dataset: 1442 samples, 60 genes
+2025-10-12 10:06:55,236 - INFO - Model parameters: 4,210,562
+2025-10-12 10:06:59,702 - INFO - Epoch   1/200 | Train Loss: 18.5463 | Val Loss: 18.0942 | Val Spearman: 0.3061 | Gene-Spearman: 0.0905 | LR: 0.000300
+2025-10-12 10:07:44,110 - INFO - Epoch  10/200 | Train Loss: 7.6621 | Val Loss: 8.5587 | Val Spearman: 0.4015 | Gene-Spearman: 0.1338 | LR: 0.000298
+2025-10-12 10:08:30,371 - INFO - Epoch  20/200 | Train Loss: 6.7346 | Val Loss: 7.7722 | Val Spearman: 0.4070 | Gene-Spearman: 0.1492 | LR: 0.000293
+2025-10-12 10:09:16,675 - INFO - Epoch  30/200 | Train Loss: 5.8876 | Val Loss: 7.9800 | Val Spearman: 0.3953 | Gene-Spearman: 0.1692 | LR: 0.000284
+2025-10-12 10:09:44,151 - INFO - Early stopping at epoch 36
+2025-10-12 10:09:44,607 - INFO - 
+======================================================================
+2025-10-12 10:09:44,607 - INFO - Fold 3 Final Results:
+2025-10-12 10:09:44,607 - INFO -   Spearman: 0.4267
+2025-10-12 10:09:44,607 - INFO -   Gene-Spearman (median): 0.1309
+2025-10-12 10:09:44,607 - INFO -   Gene-Spearman (mean): 0.0994
+2025-10-12 10:09:44,607 - INFO -   RMSE: 2.7548
+2025-10-12 10:09:44,607 - INFO -   R²: 0.1912
+2025-10-12 10:09:44,607 - INFO -   Genes evaluated: 60
+2025-10-12 10:09:44,607 - INFO - ======================================================================
+
+2025-10-12 10:09:45,501 - INFO - ✓ Results plot saved
+2025-10-12 10:09:45,825 - INFO - ✓ Gene-level plot saved
+2025-10-12 10:09:45,825 - INFO - 
+======================================================================
+2025-10-12 10:09:45,825 - INFO - Fold 4/5
+2025-10-12 10:09:45,825 - INFO - ======================================================================
+2025-10-12 10:09:45,827 - INFO - Train samples: 5979 (241 genes)
+2025-10-12 10:09:45,827 - INFO - Val samples: 1421 (60 genes)
+2025-10-12 10:09:45,827 - INFO - Precomputing RNA-FM embeddings for 5979 sequences...
+2025-10-12 10:14:46,878 - INFO - ✓ Embeddings computed: shape (5979, 640)
+2025-10-12 10:14:46,881 - INFO - Dataset: 5979 samples, 241 genes
+2025-10-12 10:14:46,881 - INFO - Precomputing RNA-FM embeddings for 1421 sequences...
+2025-10-12 10:15:58,646 - INFO - ✓ Embeddings computed: shape (1421, 640)
+2025-10-12 10:15:58,648 - INFO - Dataset: 1421 samples, 60 genes
+2025-10-12 10:15:58,684 - INFO - Model parameters: 4,210,562
+2025-10-12 10:16:03,354 - INFO - Epoch   1/200 | Train Loss: 18.0597 | Val Loss: 8.3260 | Val Spearman: 0.2791 | Gene-Spearman: 0.1162 | LR: 0.000300
+2025-10-12 10:16:46,359 - INFO - Epoch  10/200 | Train Loss: 7.0952 | Val Loss: 8.0723 | Val Spearman: 0.3151 | Gene-Spearman: 0.1159 | LR: 0.000298
+2025-10-12 10:17:34,009 - INFO - Epoch  20/200 | Train Loss: 6.1168 | Val Loss: 10.7195 | Val Spearman: 0.2818 | Gene-Spearman: 0.1147 | LR: 0.000293
+2025-10-12 10:18:21,996 - INFO - Epoch  30/200 | Train Loss: 5.5691 | Val Loss: 9.2306 | Val Spearman: 0.3151 | Gene-Spearman: 0.1048 | LR: 0.000284
+2025-10-12 10:19:09,424 - INFO - Epoch  40/200 | Train Loss: 5.2958 | Val Loss: 9.4740 | Val Spearman: 0.2986 | Gene-Spearman: 0.1171 | LR: 0.000272
+2025-10-12 10:19:28,740 - INFO - Early stopping at epoch 44
+2025-10-12 10:19:29,167 - INFO - 
+======================================================================
+2025-10-12 10:19:29,167 - INFO - Fold 4 Final Results:
+2025-10-12 10:19:29,167 - INFO -   Spearman: 0.3206
+2025-10-12 10:19:29,167 - INFO -   Gene-Spearman (median): 0.1375
+2025-10-12 10:19:29,167 - INFO -   Gene-Spearman (mean): 0.1049
+2025-10-12 10:19:29,168 - INFO -   RMSE: 2.9659
+2025-10-12 10:19:29,168 - INFO -   R²: 0.0042
+2025-10-12 10:19:29,168 - INFO -   Genes evaluated: 60
+2025-10-12 10:19:29,168 - INFO - ======================================================================
+
+2025-10-12 10:19:29,927 - INFO - ✓ Results plot saved
+2025-10-12 10:19:30,233 - INFO - ✓ Gene-level plot saved
+2025-10-12 10:19:30,233 - INFO - 
+======================================================================
+2025-10-12 10:19:30,233 - INFO - Fold 5/5
+2025-10-12 10:19:30,233 - INFO - ======================================================================
+2025-10-12 10:19:30,235 - INFO - Train samples: 6057 (241 genes)
+2025-10-12 10:19:30,235 - INFO - Val samples: 1343 (60 genes)
+2025-10-12 10:19:30,235 - INFO - Precomputing RNA-FM embeddings for 6057 sequences...
+2025-10-12 10:24:34,050 - INFO - ✓ Embeddings computed: shape (6057, 640)
+2025-10-12 10:24:34,053 - INFO - Dataset: 6057 samples, 241 genes
+2025-10-12 10:24:34,053 - INFO - Precomputing RNA-FM embeddings for 1343 sequences...
+2025-10-12 10:25:41,304 - INFO - ✓ Embeddings computed: shape (1343, 640)
+2025-10-12 10:25:41,307 - INFO - Dataset: 1343 samples, 60 genes
+2025-10-12 10:25:41,344 - INFO - Model parameters: 4,210,562
+2025-10-12 10:25:46,115 - INFO - Epoch   1/200 | Train Loss: 17.9511 | Val Loss: 8.5092 | Val Spearman: 0.3268 | Gene-Spearman: 0.1183 | LR: 0.000300
+2025-10-12 10:26:30,907 - INFO - Epoch  10/200 | Train Loss: 7.3091 | Val Loss: 8.7923 | Val Spearman: 0.3043 | Gene-Spearman: 0.1966 | LR: 0.000298
+2025-10-12 10:27:20,252 - INFO - Epoch  20/200 | Train Loss: 6.3601 | Val Loss: 8.8428 | Val Spearman: 0.3474 | Gene-Spearman: 0.2050 | LR: 0.000293
+2025-10-12 10:28:09,833 - INFO - Epoch  30/200 | Train Loss: 5.7924 | Val Loss: 8.9344 | Val Spearman: 0.3291 | Gene-Spearman: 0.2034 | LR: 0.000284
+2025-10-12 10:29:00,019 - INFO - Epoch  40/200 | Train Loss: 5.4522 | Val Loss: 9.5243 | Val Spearman: 0.3413 | Gene-Spearman: 0.1659 | LR: 0.000272
+2025-10-12 10:29:00,020 - INFO - Early stopping at epoch 40
+2025-10-12 10:29:00,453 - INFO - 
+======================================================================
+2025-10-12 10:29:00,453 - INFO - Fold 5 Final Results:
+2025-10-12 10:29:00,453 - INFO -   Spearman: 0.3474
+2025-10-12 10:29:00,453 - INFO -   Gene-Spearman (median): 0.2050
+2025-10-12 10:29:00,453 - INFO -   Gene-Spearman (mean): 0.2185
+2025-10-12 10:29:00,453 - INFO -   RMSE: 2.9737
+2025-10-12 10:29:00,453 - INFO -   R²: 0.0547
+2025-10-12 10:29:00,453 - INFO -   Genes evaluated: 60
+2025-10-12 10:29:00,453 - INFO - ======================================================================
+
+2025-10-12 10:29:01,295 - INFO - ✓ Results plot saved
+2025-10-12 10:29:01,741 - INFO - ✓ Gene-level plot saved
+2025-10-12 10:29:01,757 - INFO - 
+======================================================================
+2025-10-12 10:29:01,757 - INFO - GENERATING ADVANCED RESEARCH VISUALIZATIONS
+2025-10-12 10:29:01,757 - INFO - ======================================================================
+2025-10-12 10:29:01,985 - INFO - ✓ Learning curves with variance saved
+2025-10-12 10:29:02,662 - INFO - ✓ Residual analysis plots saved
+2025-10-12 10:29:02,662 - INFO - 
+======================================================================
+2025-10-12 10:29:02,662 - INFO - ABLATION STUDY
+2025-10-12 10:29:02,662 - INFO - ======================================================================
+2025-10-12 10:29:02,662 - INFO - Training full model...
+2025-10-12 10:31:13,091 - INFO - Full Model Spearman: 0.3256
+2025-10-12 10:31:13,092 - INFO - 
+Ablating RNA-FM embeddings...
+2025-10-12 10:32:55,004 - INFO - w/o RNA-FM Spearman: 0.3287 (drop: -0.0031)
+2025-10-12 10:32:55,005 - INFO - 
+Ablating guide features...
+2025-10-12 10:34:35,676 - INFO - w/o Guide Features Spearman: 0.3162 (drop: 0.0094)
+2025-10-12 10:34:35,798 - INFO - ✓ Ablation study completed and saved
+2025-10-12 10:34:35,798 - INFO - ======================================================================
+
+2025-10-12 10:34:35,801 - INFO - 
+======================================================================
+2025-10-12 10:34:35,801 - INFO - CROSS-DATASET GENERALIZATION ANALYSIS
+2025-10-12 10:34:35,801 - INFO - ======================================================================
+2025-10-12 10:34:35,801 - INFO - Training on E75 Rousset, Testing on E75 Rousset
+2025-10-12 10:34:35,802 - INFO - Precomputing RNA-FM embeddings for 1618 sequences...
+2025-10-12 10:35:58,103 - INFO - ✓ Embeddings computed: shape (1618, 640)
+2025-10-12 10:35:58,107 - INFO - Dataset: 1618 samples, 171 genes
+2025-10-12 10:35:58,107 - INFO - Precomputing RNA-FM embeddings for 1618 sequences...
+2025-10-12 10:37:20,125 - INFO - ✓ Embeddings computed: shape (1618, 640)
+2025-10-12 10:37:20,128 - INFO - Dataset: 1618 samples, 171 genes
+2025-10-12 10:37:48,343 - INFO -   → Spearman: 0.6479
+2025-10-12 10:37:48,344 - INFO - Training on E75 Rousset, Testing on E18 Cui
+2025-10-12 10:37:48,345 - INFO - Precomputing RNA-FM embeddings for 1618 sequences...
+2025-10-12 10:39:10,181 - INFO - ✓ Embeddings computed: shape (1618, 640)
+2025-10-12 10:39:10,183 - INFO - Dataset: 1618 samples, 171 genes
+2025-10-12 10:39:10,184 - INFO - Precomputing RNA-FM embeddings for 1618 sequences...
+2025-10-12 10:40:31,625 - INFO - ✓ Embeddings computed: shape (1618, 640)
+2025-10-12 10:40:31,628 - INFO - Dataset: 1618 samples, 171 genes
+2025-10-12 10:40:58,535 - INFO -   → Spearman: 0.6270
+2025-10-12 10:40:58,536 - INFO - Training on E75 Rousset, Testing on Wang
+2025-10-12 10:40:58,538 - INFO - Precomputing RNA-FM embeddings for 1618 sequences...
+2025-10-12 10:42:20,091 - INFO - ✓ Embeddings computed: shape (1618, 640)
+2025-10-12 10:42:20,094 - INFO - Dataset: 1618 samples, 171 genes
+2025-10-12 10:42:20,094 - INFO - Precomputing RNA-FM embeddings for 4164 sequences...
+2025-10-12 10:45:51,214 - INFO - ✓ Embeddings computed: shape (4164, 640)
+2025-10-12 10:45:51,217 - INFO - Dataset: 4164 samples, 300 genes
+2025-10-12 10:46:21,454 - INFO -   → Spearman: 0.2894
+2025-10-12 10:46:21,455 - INFO - Training on E18 Cui, Testing on E75 Rousset
+2025-10-12 10:46:21,456 - INFO - Precomputing RNA-FM embeddings for 1618 sequences...
+2025-10-12 10:47:43,915 - INFO - ✓ Embeddings computed: shape (1618, 640)
+2025-10-12 10:47:43,918 - INFO - Dataset: 1618 samples, 171 genes
+2025-10-12 10:47:43,918 - INFO - Precomputing RNA-FM embeddings for 1618 sequences...
+2025-10-12 10:49:06,647 - INFO - ✓ Embeddings computed: shape (1618, 640)
+2025-10-12 10:49:06,650 - INFO - Dataset: 1618 samples, 171 genes
+2025-10-12 10:49:39,562 - INFO -   → Spearman: 0.6249
+2025-10-12 10:49:39,562 - INFO - Training on E18 Cui, Testing on E18 Cui
+2025-10-12 10:49:39,563 - INFO - Precomputing RNA-FM embeddings for 1618 sequences...
+2025-10-12 10:51:01,789 - INFO - ✓ Embeddings computed: shape (1618, 640)
+2025-10-12 10:51:01,792 - INFO - Dataset: 1618 samples, 171 genes
+2025-10-12 10:51:01,792 - INFO - Precomputing RNA-FM embeddings for 1618 sequences...
+2025-10-12 10:52:24,256 - INFO - ✓ Embeddings computed: shape (1618, 640)
+2025-10-12 10:52:24,258 - INFO - Dataset: 1618 samples, 171 genes
+2025-10-12 10:52:52,338 - INFO -   → Spearman: 0.6458
+2025-10-12 10:52:52,339 - INFO - Training on E18 Cui, Testing on Wang
+2025-10-12 10:52:52,340 - INFO - Precomputing RNA-FM embeddings for 1618 sequences...
+2025-10-12 10:54:14,746 - INFO - ✓ Embeddings computed: shape (1618, 640)
+2025-10-12 10:54:14,748 - INFO - Dataset: 1618 samples, 171 genes
+2025-10-12 10:54:14,748 - INFO - Precomputing RNA-FM embeddings for 4164 sequences...
+2025-10-12 10:57:46,463 - INFO - ✓ Embeddings computed: shape (4164, 640)
+2025-10-12 10:57:46,467 - INFO - Dataset: 4164 samples, 300 genes
+2025-10-12 10:58:15,024 - INFO -   → Spearman: 0.3177
+2025-10-12 10:58:15,024 - INFO - Training on Wang, Testing on E75 Rousset
+2025-10-12 10:58:15,026 - INFO - Precomputing RNA-FM embeddings for 4164 sequences...
+2025-10-12 11:01:51,460 - INFO - ✓ Embeddings computed: shape (4164, 640)
+2025-10-12 11:01:51,463 - INFO - Dataset: 4164 samples, 300 genes
+2025-10-12 11:01:51,464 - INFO - Precomputing RNA-FM embeddings for 1618 sequences...
+2025-10-12 11:03:15,027 - INFO - ✓ Embeddings computed: shape (1618, 640)
+2025-10-12 11:03:15,030 - INFO - Dataset: 1618 samples, 171 genes
+2025-10-12 11:04:36,101 - INFO -   → Spearman: 0.2842
+2025-10-12 11:04:36,101 - INFO - Training on Wang, Testing on E18 Cui
+2025-10-12 11:04:36,104 - INFO - Precomputing RNA-FM embeddings for 4164 sequences...
+2025-10-12 11:08:13,803 - INFO - ✓ Embeddings computed: shape (4164, 640)
+2025-10-12 11:08:13,807 - INFO - Dataset: 4164 samples, 300 genes
+2025-10-12 11:08:13,807 - INFO - Precomputing RNA-FM embeddings for 1618 sequences...
+2025-10-12 11:09:37,427 - INFO - ✓ Embeddings computed: shape (1618, 640)
+2025-10-12 11:09:37,429 - INFO - Dataset: 1618 samples, 171 genes
+2025-10-12 11:10:54,819 - INFO -   → Spearman: 0.2878
+2025-10-12 11:10:54,819 - INFO - Training on Wang, Testing on Wang
+2025-10-12 11:10:54,821 - INFO - Precomputing RNA-FM embeddings for 4164 sequences...
+2025-10-12 11:14:30,778 - INFO - ✓ Embeddings computed: shape (4164, 640)
+2025-10-12 11:14:30,780 - INFO - Dataset: 4164 samples, 300 genes
+2025-10-12 11:14:30,781 - INFO - Precomputing RNA-FM embeddings for 4164 sequences...
+2025-10-12 11:18:06,230 - INFO - ✓ Embeddings computed: shape (4164, 640)
+2025-10-12 11:18:06,233 - INFO - Dataset: 4164 samples, 300 genes
+2025-10-12 11:19:17,650 - INFO -   → Spearman: 0.6040
+2025-10-12 11:19:17,871 - INFO - ✓ Cross-dataset heatmap saved
+2025-10-12 11:19:17,871 - INFO - ======================================================================
+
+2025-10-12 11:19:17,937 - INFO - 
+======================================================================
+2025-10-12 11:19:17,937 - INFO - SEQUENCE SIMILARITY ANALYSIS
+2025-10-12 11:19:17,937 - INFO - ======================================================================
+2025-10-12 11:19:17,939 - INFO - Computing Levenshtein distances for 500 test sequences...
+2025-10-12 11:19:18,188 - INFO - Sequence Similarity Statistics:
+2025-10-12 11:19:18,188 - INFO -   Mean distance: 12.25
+2025-10-12 11:19:18,188 - INFO -   Median distance: 12.00
+2025-10-12 11:19:18,188 - INFO -   % with distance > 5: 100.0%
+2025-10-12 11:19:18,188 - INFO - ✓ Sequence similarity histogram saved
+2025-10-12 11:19:18,188 - INFO - ======================================================================
+
+2025-10-12 11:19:18,709 - INFO - ✓ Feature importance analysis saved
+2025-10-12 11:19:19,569 - INFO - ✓ Error distribution by gene characteristics saved
+2025-10-12 11:19:19,876 - INFO - ✓ Prediction confidence intervals saved (coverage: 10.0%)
+2025-10-12 11:19:19,877 - INFO - ======================================================================
+
+2025-10-12 11:19:19,890 - INFO - 
+======================================================================
+2025-10-12 11:19:19,891 - INFO - CROSS-VALIDATION SUMMARY
+2025-10-12 11:19:19,891 - INFO - ======================================================================
+2025-10-12 11:19:19,891 - INFO - test_spearman                 : 0.3396 ± 0.0746
+2025-10-12 11:19:19,891 - INFO - test_gene_spearman_median     : 0.1804 ± 0.0407
+2025-10-12 11:19:19,891 - INFO - test_gene_spearman_mean       : 0.1782 ± 0.0651
+2025-10-12 11:19:19,891 - INFO - test_rmse                     : 2.9977 ± 0.1453
+2025-10-12 11:19:19,891 - INFO - test_r2                       : -0.0136 ± 0.1344
+2025-10-12 11:19:19,891 - INFO - ======================================================================
+2025-10-12 11:19:19,891 - INFO - Total execution time: 5542.94s
+2025-10-12 11:19:19,891 - INFO - Cross-validation time: 5541.58s
+2025-10-12 11:19:19,891 - INFO - Results saved to: results_larger_model/
+2025-10-12 11:19:19,891 - INFO - ======================================================================
+2025-10-12 11:19:20,458 - INFO - ✓ CV summary plot saved
+2025-10-12 11:19:20,458 - INFO - 
+✓ Analysis complete!

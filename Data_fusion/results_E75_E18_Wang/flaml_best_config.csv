@@ -1,2 +1,0 @@
-n_estimators,max_depth,min_child_weight,learning_rate,subsample,colsample_bylevel,colsample_bytree,reg_alpha,reg_lambda
-6448,8,0.45763163837626114,0.005986797089334766,0.8884849587514884,0.8863179287770824,1.0,0.029087635700318037,0.023193245453447277

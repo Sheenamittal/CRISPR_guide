@@ -1,5 +1,0 @@
-2025-04-04 21:24:21,959 - Python script: CRISPRi_design_MERF.py
-
-2025-04-04 21:24:21,960 - Parsed arguments: Namespace(PAM='NGG', biotype='all', fasta='NC_000913.3.fasta', gff=None, if_promoter=None, length=20, maxgc=85, mingc=30, output='fasta_output_folder', shap='no', targeting_genes=None)
-
-2025-04-04 23:48:13,207 - The number of gRNAs for gi|556503834|ref|NC_000913.3|: 265297

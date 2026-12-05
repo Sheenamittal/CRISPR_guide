@@ -1,0 +1,492 @@
+2025-09-27 13:49:39,827 - Training dataset: all 3 datasets
+2025-09-27 13:49:39,827 - Loading and processing datasets...
+2025-09-27 13:49:40,503 - Number of guides for essential genes: 8099
+2025-09-27 13:49:40,879 - Number of guides after filtering: 7400
+2025-09-27 13:49:41,679 - Number of Guide features: 129
+2025-09-27 13:49:41,679 - Number of Gene features: 11
+2025-09-27 13:49:41,698 - Starting enhanced gene-level cross-validation...
+2025-09-27 13:49:41,699 - Processing fold 1/10
+2025-09-27 13:49:57,941 - Training GLL is 1179.5993553926262 at iteration 1.
+2025-09-27 13:49:58,018 - Validation MSE Loss is 8.386866390422817 at iteration 1.
+2025-09-27 13:50:13,736 - Training GLL is 530.3763082561185 at iteration 2.
+2025-09-27 13:50:13,812 - Validation MSE Loss is 8.344821824694616 at iteration 2.
+2025-09-27 13:50:29,719 - Training GLL is 78.74350337614716 at iteration 3.
+2025-09-27 13:50:29,833 - Validation MSE Loss is 8.358504764930807 at iteration 3.
+2025-09-27 13:50:49,280 - Training GLL is -341.8208946245302 at iteration 4.
+2025-09-27 13:50:49,363 - Validation MSE Loss is 8.41472233025794 at iteration 4.
+2025-09-27 13:51:05,661 - Training GLL is -738.9794990705949 at iteration 5.
+2025-09-27 13:51:05,736 - Validation MSE Loss is 8.41822024320376 at iteration 5.
+2025-09-27 13:51:21,804 - Training GLL is -1088.4043280648586 at iteration 6.
+2025-09-27 13:51:21,879 - Validation MSE Loss is 8.39996680733961 at iteration 6.
+2025-09-27 13:51:37,836 - Training GLL is -1449.9609568450935 at iteration 7.
+2025-09-27 13:51:37,910 - Validation MSE Loss is 8.374728456407375 at iteration 7.
+2025-09-27 13:51:53,721 - Training GLL is -1788.6340037481075 at iteration 8.
+2025-09-27 13:51:53,795 - Validation MSE Loss is 8.360520211827527 at iteration 8.
+2025-09-27 13:52:09,731 - Training GLL is -2119.5509770719555 at iteration 9.
+2025-09-27 13:52:09,809 - Validation MSE Loss is 8.401942365334541 at iteration 9.
+2025-09-27 13:52:26,002 - Training GLL is -2425.0633118930914 at iteration 10.
+2025-09-27 13:52:26,077 - Validation MSE Loss is 8.43049046620367 at iteration 10.
+2025-09-27 13:52:42,128 - Training GLL is -2740.2682438841575 at iteration 11.
+2025-09-27 13:52:42,203 - Validation MSE Loss is 8.40692299911279 at iteration 11.
+2025-09-27 13:52:58,008 - Training GLL is -3028.946853652497 at iteration 12.
+2025-09-27 13:52:58,085 - Validation MSE Loss is 8.419929735783546 at iteration 12.
+2025-09-27 13:53:14,187 - Training GLL is -3295.4329641857444 at iteration 13.
+2025-09-27 13:53:14,264 - Validation MSE Loss is 8.430074765484878 at iteration 13.
+2025-09-27 13:53:30,561 - Training GLL is -3566.252219253075 at iteration 14.
+2025-09-27 13:53:30,651 - Validation MSE Loss is 8.401629293991968 at iteration 14.
+2025-09-27 13:53:47,333 - Training GLL is -3828.17861327257 at iteration 15.
+2025-09-27 13:53:47,409 - Validation MSE Loss is 8.396949655607369 at iteration 15.
+2025-09-27 13:53:47,777 - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2025-09-27 13:53:47,780 - Using categorical units to plot a list of strings that are all parsable as floats or dates. If these strings should be plotted as numbers, cast to the appropriate data type before plotting.
+2025-09-27 13:53:48,134 - Generating learning curves...
+2025-09-27 13:59:17,133 - Fold 1: R² = 0.082, Spearman = 0.304, RMSE = 2.954
+2025-09-27 13:59:17,134 - Processing fold 2/10
+2025-09-27 13:59:33,704 - Training GLL is 1307.317255845397 at iteration 1.
+2025-09-27 13:59:33,780 - Validation MSE Loss is 8.116763117137157 at iteration 1.
+2025-09-27 13:59:49,637 - Training GLL is 704.4360244502592 at iteration 2.
+2025-09-27 13:59:49,712 - Validation MSE Loss is 8.05890496888498 at iteration 2.
+2025-09-27 14:00:05,360 - Training GLL is 233.47548676012198 at iteration 3.
+2025-09-27 14:00:05,436 - Validation MSE Loss is 7.886410404354688 at iteration 3.
+2025-09-27 14:00:21,010 - Training GLL is -169.11116737036232 at iteration 4.
+2025-09-27 14:00:21,088 - Validation MSE Loss is 7.839852992517006 at iteration 4.
+2025-09-27 14:00:36,477 - Training GLL is -550.8755566702165 at iteration 5.
+2025-09-27 14:00:36,550 - Validation MSE Loss is 7.885644565372666 at iteration 5.
+2025-09-27 14:00:52,140 - Training GLL is -909.9102815051981 at iteration 6.
+2025-09-27 14:00:52,214 - Validation MSE Loss is 7.852111333166361 at iteration 6.
+2025-09-27 14:01:07,807 - Training GLL is -1271.7434275568014 at iteration 7.
+2025-09-27 14:01:07,884 - Validation MSE Loss is 7.850378375735354 at iteration 7.
+2025-09-27 14:01:23,561 - Training GLL is -1590.84220564095 at iteration 8.
+2025-09-27 14:01:23,636 - Validation MSE Loss is 7.837345681296609 at iteration 8.
+2025-09-27 14:01:39,250 - Training GLL is -1907.0280005558288 at iteration 9.
+2025-09-27 14:01:39,324 - Validation MSE Loss is 7.895953653542323 at iteration 9.
+2025-09-27 14:01:55,013 - Training GLL is -2230.3348806866657 at iteration 10.
+2025-09-27 14:01:55,089 - Validation MSE Loss is 7.882427698472444 at iteration 10.
+2025-09-27 14:02:10,741 - Training GLL is -2519.2494577631355 at iteration 11.
+2025-09-27 14:02:10,818 - Validation MSE Loss is 7.894207067247219 at iteration 11.
+2025-09-27 14:02:26,470 - Training GLL is -2817.5308253548824 at iteration 12.
+2025-09-27 14:02:26,544 - Validation MSE Loss is 7.862239363747069 at iteration 12.
+2025-09-27 14:02:42,294 - Training GLL is -3091.944377481875 at iteration 13.
+2025-09-27 14:02:42,371 - Validation MSE Loss is 7.83768043489803 at iteration 13.
+2025-09-27 14:02:58,080 - Training GLL is -3370.983687720173 at iteration 14.
+2025-09-27 14:02:58,155 - Validation MSE Loss is 7.835760789240795 at iteration 14.
+2025-09-27 14:03:14,030 - Training GLL is -3642.7101066149476 at iteration 15.
+2025-09-27 14:03:14,159 - Validation MSE Loss is 7.861234200599705 at iteration 15.
+2025-09-27 14:03:14,230 - Fold 2: R² = 0.025, Spearman = 0.188, RMSE = 2.985
+2025-09-27 14:03:14,231 - Processing fold 3/10
+2025-09-27 14:03:30,326 - Training GLL is 1344.305949882055 at iteration 1.
+2025-09-27 14:03:30,402 - Validation MSE Loss is 9.671762423148733 at iteration 1.
+2025-09-27 14:03:46,165 - Training GLL is 709.7369278975749 at iteration 2.
+2025-09-27 14:03:46,240 - Validation MSE Loss is 9.666852839998333 at iteration 2.
+2025-09-27 14:04:01,890 - Training GLL is 226.359830538019 at iteration 3.
+2025-09-27 14:04:01,962 - Validation MSE Loss is 9.550966193286795 at iteration 3.
+2025-09-27 14:04:17,755 - Training GLL is -203.44176245530986 at iteration 4.
+2025-09-27 14:04:17,827 - Validation MSE Loss is 9.476779713713409 at iteration 4.
+2025-09-27 14:04:33,493 - Training GLL is -606.0725731435433 at iteration 5.
+2025-09-27 14:04:33,567 - Validation MSE Loss is 9.434933791406682 at iteration 5.
+2025-09-27 14:04:49,526 - Training GLL is -994.9671056809526 at iteration 6.
+2025-09-27 14:04:49,601 - Validation MSE Loss is 9.42218748248915 at iteration 6.
+2025-09-27 14:05:05,464 - Training GLL is -1359.1013127036072 at iteration 7.
+2025-09-27 14:05:05,537 - Validation MSE Loss is 9.373563210411643 at iteration 7.
+2025-09-27 14:05:21,449 - Training GLL is -1696.1296915800413 at iteration 8.
+2025-09-27 14:05:21,521 - Validation MSE Loss is 9.409645582407604 at iteration 8.
+2025-09-27 14:05:37,497 - Training GLL is -2006.1610601956597 at iteration 9.
+2025-09-27 14:05:37,570 - Validation MSE Loss is 9.386178308353767 at iteration 9.
+2025-09-27 14:05:53,494 - Training GLL is -2320.182579930821 at iteration 10.
+2025-09-27 14:05:53,567 - Validation MSE Loss is 9.35798313421932 at iteration 10.
+2025-09-27 14:06:11,026 - Training GLL is -2615.693453312718 at iteration 11.
+2025-09-27 14:06:11,115 - Validation MSE Loss is 9.370887942983652 at iteration 11.
+2025-09-27 14:06:31,787 - Training GLL is -2925.3153034593806 at iteration 12.
+2025-09-27 14:06:31,864 - Validation MSE Loss is 9.364192936731564 at iteration 12.
+2025-09-27 14:06:52,190 - Training GLL is -3206.513972175103 at iteration 13.
+2025-09-27 14:06:52,262 - Validation MSE Loss is 9.368498999373921 at iteration 13.
+2025-09-27 14:07:11,761 - Training GLL is -3469.213687778034 at iteration 14.
+2025-09-27 14:07:11,836 - Validation MSE Loss is 9.388265191069907 at iteration 14.
+2025-09-27 14:07:32,955 - Training GLL is -3739.176243795847 at iteration 15.
+2025-09-27 14:07:33,035 - Validation MSE Loss is 9.391172191161791 at iteration 15.
+2025-09-27 14:07:33,087 - Fold 3: R² = 0.037, Spearman = 0.234, RMSE = 2.831
+2025-09-27 14:07:33,088 - Processing fold 4/10
+2025-09-27 14:07:54,294 - Training GLL is 1502.0983360634175 at iteration 1.
+2025-09-27 14:07:54,380 - Validation MSE Loss is 8.439691051378292 at iteration 1.
+2025-09-27 14:08:14,977 - Training GLL is 864.5202260082283 at iteration 2.
+2025-09-27 14:08:15,049 - Validation MSE Loss is 8.338125919446389 at iteration 2.
+2025-09-27 14:08:31,938 - Training GLL is 396.8277770920648 at iteration 3.
+2025-09-27 14:08:32,010 - Validation MSE Loss is 8.346395463900372 at iteration 3.
+2025-09-27 14:08:49,882 - Training GLL is -49.7165091851754 at iteration 4.
+2025-09-27 14:08:49,958 - Validation MSE Loss is 8.354937228062123 at iteration 4.
+2025-09-27 14:09:07,022 - Training GLL is -426.5211384457055 at iteration 5.
+2025-09-27 14:09:07,097 - Validation MSE Loss is 8.41137298851784 at iteration 5.
+2025-09-27 14:09:24,576 - Training GLL is -811.4064898931637 at iteration 6.
+2025-09-27 14:09:24,684 - Validation MSE Loss is 8.419732184963074 at iteration 6.
+2025-09-27 14:09:44,316 - Training GLL is -1190.8391905809424 at iteration 7.
+2025-09-27 14:09:44,431 - Validation MSE Loss is 8.404362282573873 at iteration 7.
+2025-09-27 14:10:03,092 - Training GLL is -1531.8535846831808 at iteration 8.
+2025-09-27 14:10:03,163 - Validation MSE Loss is 8.45160243495621 at iteration 8.
+2025-09-27 14:10:20,366 - Training GLL is -1854.3059477515485 at iteration 9.
+2025-09-27 14:10:20,444 - Validation MSE Loss is 8.49338015120025 at iteration 9.
+2025-09-27 14:10:37,825 - Training GLL is -2177.9563164531414 at iteration 10.
+2025-09-27 14:10:37,900 - Validation MSE Loss is 8.48026106756902 at iteration 10.
+2025-09-27 14:10:56,764 - Training GLL is -2467.0373049387154 at iteration 11.
+2025-09-27 14:10:56,863 - Validation MSE Loss is 8.50026398670052 at iteration 11.
+2025-09-27 14:11:17,538 - Training GLL is -2773.3813840913626 at iteration 12.
+2025-09-27 14:11:17,657 - Validation MSE Loss is 8.492178639340226 at iteration 12.
+2025-09-27 14:11:37,444 - Training GLL is -3050.0715173278145 at iteration 13.
+2025-09-27 14:11:37,518 - Validation MSE Loss is 8.525286163487197 at iteration 13.
+2025-09-27 14:11:58,104 - Training GLL is -3326.746970259661 at iteration 14.
+2025-09-27 14:11:58,200 - Validation MSE Loss is 8.532665700260411 at iteration 14.
+2025-09-27 14:12:19,232 - Training GLL is -3597.7621007017215 at iteration 15.
+2025-09-27 14:12:19,331 - Validation MSE Loss is 8.544275645806398 at iteration 15.
+2025-09-27 14:12:19,380 - Fold 4: R² = 0.072, Spearman = 0.253, RMSE = 2.969
+2025-09-27 14:12:19,380 - Processing fold 5/10
+2025-09-27 14:12:39,616 - Training GLL is 1350.365017719472 at iteration 1.
+2025-09-27 14:12:39,699 - Validation MSE Loss is 8.888972416309873 at iteration 1.
+2025-09-27 14:12:59,888 - Training GLL is 732.4923746716153 at iteration 2.
+2025-09-27 14:12:59,982 - Validation MSE Loss is 8.877658920410944 at iteration 2.
+2025-09-27 14:13:20,204 - Training GLL is 276.415315194084 at iteration 3.
+2025-09-27 14:13:20,306 - Validation MSE Loss is 8.80999058378523 at iteration 3.
+2025-09-27 14:13:39,692 - Training GLL is -152.67551762136227 at iteration 4.
+2025-09-27 14:13:39,771 - Validation MSE Loss is 8.83936950766242 at iteration 4.
+2025-09-27 14:13:58,223 - Training GLL is -560.8164883535572 at iteration 5.
+2025-09-27 14:13:58,342 - Validation MSE Loss is 8.792749826270953 at iteration 5.
+2025-09-27 14:14:20,127 - Training GLL is -933.8288857497408 at iteration 6.
+2025-09-27 14:14:20,250 - Validation MSE Loss is 8.782980888796274 at iteration 6.
+2025-09-27 14:14:40,987 - Training GLL is -1283.5442717782123 at iteration 7.
+2025-09-27 14:14:41,080 - Validation MSE Loss is 8.766863393209178 at iteration 7.
+2025-09-27 14:15:01,883 - Training GLL is -1630.9100484766607 at iteration 8.
+2025-09-27 14:15:02,002 - Validation MSE Loss is 8.807579858553108 at iteration 8.
+2025-09-27 14:15:22,188 - Training GLL is -1952.5118548743708 at iteration 9.
+2025-09-27 14:15:22,309 - Validation MSE Loss is 8.718051512423582 at iteration 9.
+2025-09-27 14:15:40,351 - Training GLL is -2277.1391839392 at iteration 10.
+2025-09-27 14:15:40,426 - Validation MSE Loss is 8.735007909926585 at iteration 10.
+2025-09-27 14:15:58,075 - Training GLL is -2570.590317427476 at iteration 11.
+2025-09-27 14:15:58,176 - Validation MSE Loss is 8.794904598088122 at iteration 11.
+2025-09-27 14:16:18,380 - Training GLL is -2877.4845451675515 at iteration 12.
+2025-09-27 14:16:18,455 - Validation MSE Loss is 8.790167086082215 at iteration 12.
+2025-09-27 14:16:37,981 - Training GLL is -3158.7653425253307 at iteration 13.
+2025-09-27 14:16:38,088 - Validation MSE Loss is 8.788857969889143 at iteration 13.
+2025-09-27 14:16:59,156 - Training GLL is -3453.0860703121707 at iteration 14.
+2025-09-27 14:16:59,243 - Validation MSE Loss is 8.787107514203242 at iteration 14.
+2025-09-27 14:17:20,152 - Training GLL is -3747.206005875571 at iteration 15.
+2025-09-27 14:17:20,229 - Validation MSE Loss is 8.846693044552474 at iteration 15.
+2025-09-27 14:17:20,278 - Fold 5: R² = 0.038, Spearman = 0.229, RMSE = 2.898
+2025-09-27 14:17:20,278 - Processing fold 6/10
+2025-09-27 14:17:40,534 - Training GLL is 1459.6556637795234 at iteration 1.
+2025-09-27 14:17:40,656 - Validation MSE Loss is 9.936043298672649 at iteration 1.
+2025-09-27 14:18:00,561 - Training GLL is 855.0098680092948 at iteration 2.
+2025-09-27 14:18:00,641 - Validation MSE Loss is 9.81991594387305 at iteration 2.
+2025-09-27 14:18:20,162 - Training GLL is 372.6221356115949 at iteration 3.
+2025-09-27 14:18:20,237 - Validation MSE Loss is 9.801609444933145 at iteration 3.
+2025-09-27 14:18:41,366 - Training GLL is -19.146646658361842 at iteration 4.
+2025-09-27 14:18:41,444 - Validation MSE Loss is 9.770907771260672 at iteration 4.
+2025-09-27 14:19:01,778 - Training GLL is -431.35334390828694 at iteration 5.
+2025-09-27 14:19:01,854 - Validation MSE Loss is 9.720017568900964 at iteration 5.
+2025-09-27 14:19:21,615 - Training GLL is -806.7527451811443 at iteration 6.
+2025-09-27 14:19:21,736 - Validation MSE Loss is 9.688141558989367 at iteration 6.
+2025-09-27 14:19:38,630 - Training GLL is -1154.8243854567445 at iteration 7.
+2025-09-27 14:19:38,729 - Validation MSE Loss is 9.703994340858774 at iteration 7.
+2025-09-27 14:19:54,924 - Training GLL is -1495.8472935476348 at iteration 8.
+2025-09-27 14:19:55,000 - Validation MSE Loss is 9.661926731452755 at iteration 8.
+2025-09-27 14:20:16,614 - Training GLL is -1814.2464313079481 at iteration 9.
+2025-09-27 14:20:16,763 - Validation MSE Loss is 9.664704396566513 at iteration 9.
+2025-09-27 14:20:37,521 - Training GLL is -2128.850894438016 at iteration 10.
+2025-09-27 14:20:37,634 - Validation MSE Loss is 9.606778801100253 at iteration 10.
+2025-09-27 14:20:57,617 - Training GLL is -2409.3970252665063 at iteration 11.
+2025-09-27 14:20:57,739 - Validation MSE Loss is 9.617040567819434 at iteration 11.
+2025-09-27 14:21:17,640 - Training GLL is -2713.1152498402703 at iteration 12.
+2025-09-27 14:21:17,726 - Validation MSE Loss is 9.586258836096945 at iteration 12.
+2025-09-27 14:21:37,664 - Training GLL is -2991.9867000302806 at iteration 13.
+2025-09-27 14:21:37,745 - Validation MSE Loss is 9.560669410524353 at iteration 13.
+2025-09-27 14:21:57,593 - Training GLL is -3278.5524377512397 at iteration 14.
+2025-09-27 14:21:57,705 - Validation MSE Loss is 9.530043982921951 at iteration 14.
+2025-09-27 14:22:17,828 - Training GLL is -3553.801944438569 at iteration 15.
+2025-09-27 14:22:17,947 - Validation MSE Loss is 9.545087419187505 at iteration 15.
+2025-09-27 14:22:18,011 - Fold 6: R² = -0.002, Spearman = 0.214, RMSE = 2.739
+2025-09-27 14:22:18,012 - Processing fold 7/10
+2025-09-27 14:22:38,982 - Training GLL is 1348.930491474757 at iteration 1.
+2025-09-27 14:22:39,090 - Validation MSE Loss is 9.092223183258676 at iteration 1.
+2025-09-27 14:23:00,738 - Training GLL is 705.7897087805344 at iteration 2.
+2025-09-27 14:23:00,844 - Validation MSE Loss is 9.0603364712055 at iteration 2.
+2025-09-27 14:23:21,119 - Training GLL is 248.38019798396135 at iteration 3.
+2025-09-27 14:23:21,197 - Validation MSE Loss is 8.987314039585772 at iteration 3.
+2025-09-27 14:23:44,060 - Training GLL is -181.8351330032883 at iteration 4.
+2025-09-27 14:23:44,384 - Validation MSE Loss is 8.934836248793848 at iteration 4.
+2025-09-27 14:24:01,501 - Training GLL is -603.3524634839815 at iteration 5.
+2025-09-27 14:24:01,594 - Validation MSE Loss is 8.912791171545196 at iteration 5.
+2025-09-27 14:24:18,325 - Training GLL is -1000.5821405804203 at iteration 6.
+2025-09-27 14:24:18,404 - Validation MSE Loss is 8.938867180118448 at iteration 6.
+2025-09-27 14:24:37,278 - Training GLL is -1366.3130929218253 at iteration 7.
+2025-09-27 14:24:37,357 - Validation MSE Loss is 8.908839344089598 at iteration 7.
+2025-09-27 14:24:57,997 - Training GLL is -1712.3410889594506 at iteration 8.
+2025-09-27 14:24:58,076 - Validation MSE Loss is 8.878217274086483 at iteration 8.
+2025-09-27 14:25:18,905 - Training GLL is -2041.6018797635809 at iteration 9.
+2025-09-27 14:25:19,106 - Validation MSE Loss is 8.933142463295415 at iteration 9.
+2025-09-27 14:25:38,049 - Training GLL is -2351.555024336036 at iteration 10.
+2025-09-27 14:25:38,153 - Validation MSE Loss is 8.898841122291707 at iteration 10.
+2025-09-27 14:25:56,464 - Training GLL is -2659.1400868362934 at iteration 11.
+2025-09-27 14:25:56,544 - Validation MSE Loss is 8.858514349351612 at iteration 11.
+2025-09-27 14:26:13,491 - Training GLL is -2954.0380044246344 at iteration 12.
+2025-09-27 14:26:13,571 - Validation MSE Loss is 8.868365398810294 at iteration 12.
+2025-09-27 14:26:31,596 - Training GLL is -3243.941708546806 at iteration 13.
+2025-09-27 14:26:31,740 - Validation MSE Loss is 8.832590345593237 at iteration 13.
+2025-09-27 14:26:52,209 - Training GLL is -3517.928304773592 at iteration 14.
+2025-09-27 14:26:52,288 - Validation MSE Loss is 8.793451632156573 at iteration 14.
+2025-09-27 14:27:15,631 - Training GLL is -3799.9114358978727 at iteration 15.
+2025-09-27 14:27:15,790 - Validation MSE Loss is 8.76619536456535 at iteration 15.
+2025-09-27 14:27:15,865 - Fold 7: R² = 0.046, Spearman = 0.212, RMSE = 3.094
+2025-09-27 14:27:15,866 - Processing fold 8/10
+2025-09-27 14:27:37,225 - Training GLL is 1451.891032516308 at iteration 1.
+2025-09-27 14:27:37,346 - Validation MSE Loss is 8.941872590325953 at iteration 1.
+2025-09-27 14:27:59,087 - Training GLL is 838.3544873000941 at iteration 2.
+2025-09-27 14:27:59,175 - Validation MSE Loss is 8.969992022842497 at iteration 2.
+2025-09-27 14:28:17,633 - Training GLL is 340.5226937764816 at iteration 3.
+2025-09-27 14:28:17,710 - Validation MSE Loss is 8.962073106245647 at iteration 3.
+2025-09-27 14:28:34,801 - Training GLL is -80.67719364082897 at iteration 4.
+2025-09-27 14:28:34,878 - Validation MSE Loss is 8.94947609125467 at iteration 4.
+2025-09-27 14:28:52,160 - Training GLL is -460.6255487840071 at iteration 5.
+2025-09-27 14:28:52,238 - Validation MSE Loss is 8.944342486696527 at iteration 5.
+2025-09-27 14:29:14,381 - Training GLL is -853.4263491613453 at iteration 6.
+2025-09-27 14:29:14,474 - Validation MSE Loss is 8.909743972045932 at iteration 6.
+2025-09-27 14:29:38,638 - Training GLL is -1222.1926765785597 at iteration 7.
+2025-09-27 14:29:38,713 - Validation MSE Loss is 8.875880115503577 at iteration 7.
+2025-09-27 14:30:00,671 - Training GLL is -1567.5146734543418 at iteration 8.
+2025-09-27 14:30:00,778 - Validation MSE Loss is 8.876588715563829 at iteration 8.
+2025-09-27 14:30:21,719 - Training GLL is -1891.67699987445 at iteration 9.
+2025-09-27 14:30:21,837 - Validation MSE Loss is 8.911492077185487 at iteration 9.
+2025-09-27 14:30:42,381 - Training GLL is -2214.2412587028357 at iteration 10.
+2025-09-27 14:30:42,490 - Validation MSE Loss is 8.906148642443172 at iteration 10.
+2025-09-27 14:31:05,790 - Training GLL is -2520.359026644727 at iteration 11.
+2025-09-27 14:31:05,893 - Validation MSE Loss is 8.843418291890302 at iteration 11.
+2025-09-27 14:31:26,689 - Training GLL is -2795.3691684798537 at iteration 12.
+2025-09-27 14:31:26,766 - Validation MSE Loss is 8.913039639638466 at iteration 12.
+2025-09-27 14:31:52,178 - Training GLL is -3088.628722406008 at iteration 13.
+2025-09-27 14:31:52,282 - Validation MSE Loss is 8.88335830673443 at iteration 13.
+2025-09-27 14:32:14,136 - Training GLL is -3360.3519574995184 at iteration 14.
+2025-09-27 14:32:14,237 - Validation MSE Loss is 8.89393631196193 at iteration 14.
+2025-09-27 14:32:32,145 - Training GLL is -3652.672221541467 at iteration 15.
+2025-09-27 14:32:32,220 - Validation MSE Loss is 8.88145670232855 at iteration 15.
+2025-09-27 14:32:32,262 - Fold 8: R² = 0.059, Spearman = 0.314, RMSE = 2.890
+2025-09-27 14:32:32,262 - Processing fold 9/10
+2025-09-27 14:32:52,756 - Training GLL is 1384.2890493904865 at iteration 1.
+2025-09-27 14:32:52,881 - Validation MSE Loss is 8.190626946087713 at iteration 1.
+2025-09-27 14:33:12,697 - Training GLL is 760.894496469858 at iteration 2.
+2025-09-27 14:33:12,793 - Validation MSE Loss is 8.131298111507869 at iteration 2.
+2025-09-27 14:33:32,256 - Training GLL is 309.5090804482355 at iteration 3.
+2025-09-27 14:33:32,332 - Validation MSE Loss is 8.137599319124709 at iteration 3.
+2025-09-27 14:33:54,149 - Training GLL is -96.03093556203441 at iteration 4.
+2025-09-27 14:33:54,244 - Validation MSE Loss is 8.172556853296339 at iteration 4.
+2025-09-27 14:34:14,370 - Training GLL is -512.2562147155858 at iteration 5.
+2025-09-27 14:34:14,449 - Validation MSE Loss is 8.13754014438617 at iteration 5.
+2025-09-27 14:34:35,066 - Training GLL is -869.845459452834 at iteration 6.
+2025-09-27 14:34:35,174 - Validation MSE Loss is 8.172216566806787 at iteration 6.
+2025-09-27 14:34:55,886 - Training GLL is -1223.0531067802444 at iteration 7.
+2025-09-27 14:34:56,021 - Validation MSE Loss is 8.14945747343459 at iteration 7.
+2025-09-27 14:35:16,643 - Training GLL is -1552.7405134621526 at iteration 8.
+2025-09-27 14:35:16,742 - Validation MSE Loss is 8.176656142248103 at iteration 8.
+2025-09-27 14:35:37,198 - Training GLL is -1874.3575798967902 at iteration 9.
+2025-09-27 14:35:37,291 - Validation MSE Loss is 8.155689601084067 at iteration 9.
+2025-09-27 14:35:57,752 - Training GLL is -2164.903318637597 at iteration 10.
+2025-09-27 14:35:57,866 - Validation MSE Loss is 8.188208634538773 at iteration 10.
+2025-09-27 14:36:17,508 - Training GLL is -2447.66791259989 at iteration 11.
+2025-09-27 14:36:17,591 - Validation MSE Loss is 8.139759783743717 at iteration 11.
+2025-09-27 14:36:37,798 - Training GLL is -2750.9928986173004 at iteration 12.
+2025-09-27 14:36:37,875 - Validation MSE Loss is 8.144661201186386 at iteration 12.
+2025-09-27 14:36:57,552 - Training GLL is -3038.49936661586 at iteration 13.
+2025-09-27 14:36:57,630 - Validation MSE Loss is 8.137457898891771 at iteration 13.
+2025-09-27 14:37:18,588 - Training GLL is -3301.7236506789545 at iteration 14.
+2025-09-27 14:37:18,688 - Validation MSE Loss is 8.180309415038685 at iteration 14.
+2025-09-27 14:37:40,037 - Training GLL is -3585.9772598353284 at iteration 15.
+2025-09-27 14:37:40,118 - Validation MSE Loss is 8.18568402612244 at iteration 15.
+2025-09-27 14:37:40,161 - Fold 9: R² = -0.005, Spearman = 0.290, RMSE = 2.584
+2025-09-27 14:37:40,161 - Processing fold 10/10
+2025-09-27 14:38:00,931 - Training GLL is 1399.5020845056263 at iteration 1.
+2025-09-27 14:38:01,005 - Validation MSE Loss is 10.279234350004153 at iteration 1.
+2025-09-27 14:38:20,559 - Training GLL is 755.2840576699815 at iteration 2.
+2025-09-27 14:38:20,632 - Validation MSE Loss is 10.221280252289482 at iteration 2.
+2025-09-27 14:38:41,448 - Training GLL is 267.92804776317536 at iteration 3.
+2025-09-27 14:38:41,524 - Validation MSE Loss is 10.224269567890342 at iteration 3.
+2025-09-27 14:39:03,523 - Training GLL is -153.69411212175484 at iteration 4.
+2025-09-27 14:39:03,664 - Validation MSE Loss is 10.174355587272284 at iteration 4.
+2025-09-27 14:39:24,112 - Training GLL is -569.1522634879686 at iteration 5.
+2025-09-27 14:39:24,185 - Validation MSE Loss is 10.195814081388784 at iteration 5.
+2025-09-27 14:39:43,419 - Training GLL is -979.2194656758335 at iteration 6.
+2025-09-27 14:39:43,492 - Validation MSE Loss is 10.234228605050117 at iteration 6.
+2025-09-27 14:40:03,399 - Training GLL is -1321.4076513837406 at iteration 7.
+2025-09-27 14:40:03,476 - Validation MSE Loss is 10.199692640195899 at iteration 7.
+2025-09-27 14:40:23,091 - Training GLL is -1676.233295056453 at iteration 8.
+2025-09-27 14:40:23,168 - Validation MSE Loss is 10.219268612760724 at iteration 8.
+2025-09-27 14:40:42,101 - Training GLL is -1998.0576251356008 at iteration 9.
+2025-09-27 14:40:42,176 - Validation MSE Loss is 10.156746775206493 at iteration 9.
+2025-09-27 14:41:01,403 - Training GLL is -2302.6304313444807 at iteration 10.
+2025-09-27 14:41:01,481 - Validation MSE Loss is 10.141860001092539 at iteration 10.
+2025-09-27 14:41:21,242 - Training GLL is -2605.9487830272033 at iteration 11.
+2025-09-27 14:41:21,316 - Validation MSE Loss is 10.143529754147925 at iteration 11.
+2025-09-27 14:41:41,876 - Training GLL is -2892.6544417391538 at iteration 12.
+2025-09-27 14:41:41,961 - Validation MSE Loss is 10.123340684454353 at iteration 12.
+2025-09-27 14:42:02,140 - Training GLL is -3194.340788477368 at iteration 13.
+2025-09-27 14:42:02,262 - Validation MSE Loss is 10.12359802278824 at iteration 13.
+2025-09-27 14:42:24,746 - Training GLL is -3466.958378761843 at iteration 14.
+2025-09-27 14:42:24,829 - Validation MSE Loss is 10.14574835045889 at iteration 14.
+2025-09-27 14:42:43,949 - Training GLL is -3736.21691615254 at iteration 15.
+2025-09-27 14:42:44,022 - Validation MSE Loss is 10.140528714965479 at iteration 15.
+2025-09-27 14:42:44,067 - Fold 10: R² = 0.051, Spearman = 0.266, RMSE = 3.059
+2025-09-27 14:42:44,088 - 
+=== PERFORMANCE SUMMARY WITH CONFIDENCE INTERVALS ===
+2025-09-27 14:42:44,090 - SPEARMAN_R:
+2025-09-27 14:42:44,090 -   Mean ± SD: 0.2505 ± 0.0400
+2025-09-27 14:42:44,090 -   95% CI: [0.2257, 0.2753]
+2025-09-27 14:42:44,090 - 
+2025-09-27 14:42:44,090 - PEARSON_R:
+2025-09-27 14:42:44,090 -   Mean ± SD: 0.2644 ± 0.0439
+2025-09-27 14:42:44,090 -   95% CI: [0.2372, 0.2916]
+2025-09-27 14:42:44,090 - 
+2025-09-27 14:42:44,091 - R2:
+2025-09-27 14:42:44,091 -   Mean ± SD: 0.0403 ± 0.0272
+2025-09-27 14:42:44,091 -   95% CI: [0.0235, 0.0572]
+2025-09-27 14:42:44,091 - 
+2025-09-27 14:42:44,091 - RMSE:
+2025-09-27 14:42:44,091 -   Mean ± SD: 2.9002 ± 0.1443
+2025-09-27 14:42:44,091 -   95% CI: [2.8108, 2.9896]
+2025-09-27 14:42:44,091 - 
+2025-09-27 14:42:44,091 - Performing enhanced feature importance analysis...
+2025-09-27 14:42:44,108 - Calculating bootstrap feature importance...
+2025-09-27 15:03:36,617 - Performing cross-dataset validation...
+2025-09-27 15:03:43,064 - Training GLL is 56.31882853686901 at iteration 1.
+2025-09-27 15:03:43,106 - Validation MSE Loss is 0.5048355546673247 at iteration 1.
+2025-09-27 15:03:49,334 - Training GLL is -246.9615489505697 at iteration 2.
+2025-09-27 15:03:49,375 - Validation MSE Loss is 0.5049232723009394 at iteration 2.
+2025-09-27 15:03:55,682 - Training GLL is -518.4593357545965 at iteration 3.
+2025-09-27 15:03:55,725 - Validation MSE Loss is 0.48285995642587104 at iteration 3.
+2025-09-27 15:04:02,105 - Training GLL is -770.6970893315789 at iteration 4.
+2025-09-27 15:04:02,147 - Validation MSE Loss is 0.48652160481063406 at iteration 4.
+2025-09-27 15:04:08,704 - Training GLL is -1016.958586532213 at iteration 5.
+2025-09-27 15:04:08,740 - Validation MSE Loss is 0.474004040359062 at iteration 5.
+2025-09-27 15:04:15,504 - Training GLL is -1256.1471444420301 at iteration 6.
+2025-09-27 15:04:15,541 - Validation MSE Loss is 0.47069299874452186 at iteration 6.
+2025-09-27 15:04:22,194 - Training GLL is -1483.1136687226522 at iteration 7.
+2025-09-27 15:04:22,250 - Validation MSE Loss is 0.4734432414292219 at iteration 7.
+2025-09-27 15:04:28,946 - Training GLL is -1702.0233906012531 at iteration 8.
+2025-09-27 15:04:28,989 - Validation MSE Loss is 0.46843033272248563 at iteration 8.
+2025-09-27 15:04:35,062 - Training GLL is -1908.6053731172349 at iteration 9.
+2025-09-27 15:04:35,101 - Validation MSE Loss is 0.48121374218276597 at iteration 9.
+2025-09-27 15:04:40,798 - Training GLL is -2124.7350228047558 at iteration 10.
+2025-09-27 15:04:40,840 - Validation MSE Loss is 0.47978351792581164 at iteration 10.
+2025-09-27 15:04:47,213 - Training GLL is 56.31882853686901 at iteration 1.
+2025-09-27 15:04:47,264 - Validation MSE Loss is 0.5048355546673247 at iteration 1.
+2025-09-27 15:04:53,188 - Training GLL is -246.9615489505697 at iteration 2.
+2025-09-27 15:04:53,220 - Validation MSE Loss is 0.5049232723009394 at iteration 2.
+2025-09-27 15:04:58,973 - Training GLL is -518.4593357545965 at iteration 3.
+2025-09-27 15:04:59,019 - Validation MSE Loss is 0.48285995642587104 at iteration 3.
+2025-09-27 15:05:04,556 - Training GLL is -770.6970893315789 at iteration 4.
+2025-09-27 15:05:04,609 - Validation MSE Loss is 0.48652160481063406 at iteration 4.
+2025-09-27 15:05:09,971 - Training GLL is -1016.958586532213 at iteration 5.
+2025-09-27 15:05:10,014 - Validation MSE Loss is 0.474004040359062 at iteration 5.
+2025-09-27 15:05:15,120 - Training GLL is -1256.1471444420301 at iteration 6.
+2025-09-27 15:05:15,152 - Validation MSE Loss is 0.47069299874452186 at iteration 6.
+2025-09-27 15:05:20,909 - Training GLL is -1483.1136687226522 at iteration 7.
+2025-09-27 15:05:20,960 - Validation MSE Loss is 0.4734432414292219 at iteration 7.
+2025-09-27 15:05:26,816 - Training GLL is -1702.0233906012531 at iteration 8.
+2025-09-27 15:05:26,867 - Validation MSE Loss is 0.46843033272248563 at iteration 8.
+2025-09-27 15:05:32,521 - Training GLL is -1908.6053731172349 at iteration 9.
+2025-09-27 15:05:32,553 - Validation MSE Loss is 0.48121374218276597 at iteration 9.
+2025-09-27 15:05:38,474 - Training GLL is -2124.7350228047558 at iteration 10.
+2025-09-27 15:05:38,507 - Validation MSE Loss is 0.47978351792581164 at iteration 10.
+2025-09-27 15:05:43,812 - Training GLL is -115.89545026767784 at iteration 1.
+2025-09-27 15:05:43,842 - Validation MSE Loss is 0.3865208490556731 at iteration 1.
+2025-09-27 15:05:48,879 - Training GLL is -445.50523247002616 at iteration 2.
+2025-09-27 15:05:48,912 - Validation MSE Loss is 0.39237859130073593 at iteration 2.
+2025-09-27 15:05:54,231 - Training GLL is -719.0084466669115 at iteration 3.
+2025-09-27 15:05:54,262 - Validation MSE Loss is 0.3849477311698785 at iteration 3.
+2025-09-27 15:06:00,244 - Training GLL is -971.6153577202823 at iteration 4.
+2025-09-27 15:06:00,278 - Validation MSE Loss is 0.37369219719317764 at iteration 4.
+2025-09-27 15:06:06,256 - Training GLL is -1241.8429065951973 at iteration 5.
+2025-09-27 15:06:06,292 - Validation MSE Loss is 0.361130504861821 at iteration 5.
+2025-09-27 15:06:11,589 - Training GLL is -1460.7115639960416 at iteration 6.
+2025-09-27 15:06:11,625 - Validation MSE Loss is 0.3597389799416921 at iteration 6.
+2025-09-27 15:06:17,162 - Training GLL is -1677.2253922141679 at iteration 7.
+2025-09-27 15:06:17,193 - Validation MSE Loss is 0.371284608721615 at iteration 7.
+2025-09-27 15:06:24,696 - Training GLL is -1888.8930357371426 at iteration 8.
+2025-09-27 15:06:24,745 - Validation MSE Loss is 0.3750542109490447 at iteration 8.
+2025-09-27 15:06:32,145 - Training GLL is -2111.853532401499 at iteration 9.
+2025-09-27 15:06:32,192 - Validation MSE Loss is 0.37002609735089464 at iteration 9.
+2025-09-27 15:06:39,067 - Training GLL is -2313.714777210884 at iteration 10.
+2025-09-27 15:06:39,134 - Validation MSE Loss is 0.37053118184039646 at iteration 10.
+2025-09-27 15:06:47,350 - Training GLL is -115.89545026767784 at iteration 1.
+2025-09-27 15:06:47,401 - Validation MSE Loss is 0.3865208490556731 at iteration 1.
+2025-09-27 15:06:54,716 - Training GLL is -445.50523247002616 at iteration 2.
+2025-09-27 15:06:54,764 - Validation MSE Loss is 0.39237859130073593 at iteration 2.
+2025-09-27 15:07:00,497 - Training GLL is -719.0084466669115 at iteration 3.
+2025-09-27 15:07:00,528 - Validation MSE Loss is 0.3849477311698785 at iteration 3.
+2025-09-27 15:07:09,659 - Training GLL is -971.6153577202823 at iteration 4.
+2025-09-27 15:07:09,742 - Validation MSE Loss is 0.37369219719317764 at iteration 4.
+2025-09-27 15:07:16,306 - Training GLL is -1241.8429065951973 at iteration 5.
+2025-09-27 15:07:16,352 - Validation MSE Loss is 0.361130504861821 at iteration 5.
+2025-09-27 15:07:23,581 - Training GLL is -1460.7115639960416 at iteration 6.
+2025-09-27 15:07:23,628 - Validation MSE Loss is 0.3597389799416921 at iteration 6.
+2025-09-27 15:07:31,674 - Training GLL is -1677.2253922141679 at iteration 7.
+2025-09-27 15:07:31,716 - Validation MSE Loss is 0.371284608721615 at iteration 7.
+2025-09-27 15:07:39,822 - Training GLL is -1888.8930357371426 at iteration 8.
+2025-09-27 15:07:39,879 - Validation MSE Loss is 0.3750542109490447 at iteration 8.
+2025-09-27 15:07:47,733 - Training GLL is -2111.853532401499 at iteration 9.
+2025-09-27 15:07:47,788 - Validation MSE Loss is 0.37002609735089464 at iteration 9.
+2025-09-27 15:07:55,869 - Training GLL is -2313.714777210884 at iteration 10.
+2025-09-27 15:07:55,950 - Validation MSE Loss is 0.37053118184039646 at iteration 10.
+2025-09-27 15:08:24,655 - Training GLL is 815.4067127965147 at iteration 1.
+2025-09-27 15:08:24,820 - Validation MSE Loss is 0.5193863498968994 at iteration 1.
+2025-09-27 15:08:49,342 - Training GLL is 283.09546900821306 at iteration 2.
+2025-09-27 15:08:49,413 - Validation MSE Loss is 0.5142258453007211 at iteration 2.
+2025-09-27 15:09:10,521 - Training GLL is -242.6616472395718 at iteration 3.
+2025-09-27 15:09:10,605 - Validation MSE Loss is 0.5057922057565765 at iteration 3.
+2025-09-27 15:09:34,182 - Training GLL is -668.3269739908841 at iteration 4.
+2025-09-27 15:09:34,399 - Validation MSE Loss is 0.4988422893074525 at iteration 4.
+2025-09-27 15:09:54,387 - Training GLL is -1106.8627320486066 at iteration 5.
+2025-09-27 15:09:54,453 - Validation MSE Loss is 0.4942823286185175 at iteration 5.
+2025-09-27 15:10:09,668 - Training GLL is -1496.7186528969144 at iteration 6.
+2025-09-27 15:10:09,767 - Validation MSE Loss is 0.4966299864386384 at iteration 6.
+2025-09-27 15:10:24,146 - Training GLL is -1879.4172937076073 at iteration 7.
+2025-09-27 15:10:24,288 - Validation MSE Loss is 0.49600679005654863 at iteration 7.
+2025-09-27 15:10:37,854 - Training GLL is -2240.944856073544 at iteration 8.
+2025-09-27 15:10:37,921 - Validation MSE Loss is 0.5008783252471668 at iteration 8.
+2025-09-27 15:10:53,419 - Training GLL is -2588.5787601246084 at iteration 9.
+2025-09-27 15:10:53,504 - Validation MSE Loss is 0.5038104109791302 at iteration 9.
+2025-09-27 15:11:10,615 - Training GLL is -2998.976280430397 at iteration 10.
+2025-09-27 15:11:10,697 - Validation MSE Loss is 0.49352927036606375 at iteration 10.
+2025-09-27 15:11:28,453 - Training GLL is 815.4067127965147 at iteration 1.
+2025-09-27 15:11:28,543 - Validation MSE Loss is 0.5193863498968994 at iteration 1.
+2025-09-27 15:11:46,459 - Training GLL is 283.09546900821306 at iteration 2.
+2025-09-27 15:11:46,552 - Validation MSE Loss is 0.5142258453007211 at iteration 2.
+2025-09-27 15:12:03,886 - Training GLL is -242.6616472395718 at iteration 3.
+2025-09-27 15:12:03,984 - Validation MSE Loss is 0.5057922057565765 at iteration 3.
+2025-09-27 15:12:20,171 - Training GLL is -668.3269739908841 at iteration 4.
+2025-09-27 15:12:20,239 - Validation MSE Loss is 0.4988422893074525 at iteration 4.
+2025-09-27 15:12:35,082 - Training GLL is -1106.8627320486066 at iteration 5.
+2025-09-27 15:12:35,209 - Validation MSE Loss is 0.4942823286185175 at iteration 5.
+2025-09-27 15:12:50,437 - Training GLL is -1496.7186528969144 at iteration 6.
+2025-09-27 15:12:50,506 - Validation MSE Loss is 0.4966299864386384 at iteration 6.
+2025-09-27 15:13:04,525 - Training GLL is -1879.4172937076073 at iteration 7.
+2025-09-27 15:13:04,595 - Validation MSE Loss is 0.49600679005654863 at iteration 7.
+2025-09-27 15:13:18,534 - Training GLL is -2240.944856073544 at iteration 8.
+2025-09-27 15:13:18,603 - Validation MSE Loss is 0.5008783252471668 at iteration 8.
+2025-09-27 15:13:31,753 - Training GLL is -2588.5787601246084 at iteration 9.
+2025-09-27 15:13:31,820 - Validation MSE Loss is 0.5038104109791302 at iteration 9.
+2025-09-27 15:13:45,040 - Training GLL is -2998.976280430397 at iteration 10.
+2025-09-27 15:13:45,109 - Validation MSE Loss is 0.49352927036606375 at iteration 10.
+2025-09-27 15:13:45,706 - Analyzing gene-level performance...
+2025-09-27 15:13:45,874 - Comparing with baseline models...
+2025-09-27 15:13:46,184 - 
+=== FINAL COMPREHENSIVE REPORT ===
+2025-09-27 15:13:46,185 - Total processing time: 5046.36 seconds
+2025-09-27 15:13:46,185 - Output directory: results_enhanced
+2025-09-27 15:13:46,185 - Enhanced validation: Enabled
+2025-09-27 15:13:46,185 - 
+MEAN PERFORMANCE ACROSS 10 FOLDS:
+2025-09-27 15:13:46,185 - R² Score: 0.0403 ± 0.0287
+2025-09-27 15:13:46,185 - Spearman R: 0.2505 ± 0.0422
+2025-09-27 15:13:46,185 - Pearson R: 0.2644 ± 0.0463
+2025-09-27 15:13:46,185 - RMSE: 2.9002 ± 0.1521
+2025-09-27 15:13:46,185 - 
+GENE-LEVEL PERFORMANCE:
+2025-09-27 15:13:46,185 - Genes analyzed: 301
+2025-09-27 15:13:46,185 - Median gene-level Spearman R: 0.3275
+2025-09-27 15:13:46,186 - Genes with Spearman R > 0.5: 70/301 (23.3%)
+2025-09-27 15:13:46,204 - 
+All results saved to: results_enhanced/
+2025-09-27 15:13:46,204 - Enhanced validation complete!

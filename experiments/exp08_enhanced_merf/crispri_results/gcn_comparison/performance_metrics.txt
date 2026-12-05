@@ -1,0 +1,33 @@
+============================================================
+GNN-based CRISPRi Guide Efficiency Prediction
+============================================================
+
+Model Configuration:
+  GNN Type: GCN
+  Hidden Dimension: 128
+  Number of Layers: 4
+  Attention Heads: 4
+  Dropout: 0.3
+  Structure Context: 30 nt
+  Data Augmentation: True
+  Multi-task Learning: False
+
+Cross-Validation Results (10-fold):
+  Overall Spearman: 0.3748 ± 0.0798
+  Gene-level Spearman (median): 0.2368
+  Pearson R: 0.2841
+  R²: 0.0807
+  MSE: 9.0233
+  MAE: 2.4744
+
+Per-fold Results:
+  Fold 1: Spearman=0.2743, Gene-Spearman=0.2606
+  Fold 2: Spearman=0.3617, Gene-Spearman=0.2209
+  Fold 3: Spearman=0.4258, Gene-Spearman=0.2128
+  Fold 4: Spearman=0.4431, Gene-Spearman=0.2273
+  Fold 5: Spearman=0.5267, Gene-Spearman=0.2584
+  Fold 6: Spearman=0.4050, Gene-Spearman=0.3059
+  Fold 7: Spearman=0.3859, Gene-Spearman=0.2714
+  Fold 8: Spearman=0.3227, Gene-Spearman=0.2174
+  Fold 9: Spearman=0.2358, Gene-Spearman=0.1956
+  Fold 10: Spearman=0.3669, Gene-Spearman=0.1979

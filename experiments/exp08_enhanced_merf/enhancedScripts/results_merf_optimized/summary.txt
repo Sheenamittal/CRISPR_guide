@@ -1,0 +1,22 @@
+Enhanced MERF CRISPRi Predictor - Results Summary
+============================================================
+
+Training sets: E75 Rousset, E18 Cui, Wang
+Sequence encoding: kmer
+Model: Stacked Ensemble
+Total samples: 7400
+Number of genes: 301
+
+Cross-Validation Results (10 folds):
+  Overall Spearman: 0.1654 ± 0.0391
+  Overall R²: -0.0420
+  Gene-level Spearman: 0.1114
+  MSE: 9.2284
+  MAE: 2.5652
+
+Per-dataset performance:
+  E75 Rousset: Spearman=0.1387, R²=-0.0714
+  E18 Cui: Spearman=0.1565, R²=-0.0613
+  Wang: Spearman=0.1674, R²=-0.0112
+
+Total execution time: 1188.18 seconds

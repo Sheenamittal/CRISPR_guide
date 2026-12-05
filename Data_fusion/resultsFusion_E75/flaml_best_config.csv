@@ -1,2 +1,0 @@
-n_estimators,max_leaves,min_child_weight,learning_rate,subsample,colsample_bylevel,colsample_bytree,reg_alpha,reg_lambda,model_name
-1557,29,2.0595228660165783,0.0159823321401366,0.9579356890758971,0.9493964751424726,0.8859349387010153,0.004168178257009859,0.002698533561913329,XGBoostSklearnEstimator

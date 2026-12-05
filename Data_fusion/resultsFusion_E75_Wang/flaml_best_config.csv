@@ -1,2 +1,0 @@
-n_estimators,num_leaves,min_child_samples,learning_rate,log_max_bin,colsample_bytree,reg_alpha,reg_lambda,model_name
-4890,29,5,0.015030606686445432,10,0.44868362813287316,0.006175128513739824,0.26616797143792115,LGBMEstimator

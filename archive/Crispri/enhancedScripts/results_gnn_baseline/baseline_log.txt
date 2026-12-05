@@ -1,0 +1,202 @@
+2025-10-11 19:52:01,208 - INFO - ============================================================
+2025-10-11 19:52:01,208 - INFO - Enhanced GNN CRISPRi Predictor
+2025-10-11 19:52:01,208 - INFO - ============================================================
+2025-10-11 19:52:01,208 - INFO - Transformer available: True
+2025-10-11 19:52:01,208 - INFO - CUDA available: False
+2025-10-11 19:52:01,209 - ERROR - Fatal error: [Errno 2] No such file or directory: '/Users/sheenamittal/Desktop/work\\ /MyProjects/Crispri/0_Datasets/E75_Rousset.csv'
+Traceback (most recent call last):
+  File "/Users/sheenamittal/Desktop/work /MyProjects/Crispri/enhancedScripts/crispri_gnn_predictor.py", line 1378, in <module>
+    main()
+  File "/Users/sheenamittal/Desktop/work /MyProjects/Crispri/enhancedScripts/crispri_gnn_predictor.py", line 1228, in main
+    df, guide_features, gene_features, labels = load_and_prepare_data_enhanced(
+                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sheenamittal/Desktop/work /MyProjects/Crispri/enhancedScripts/crispri_gnn_predictor.py", line 1095, in load_and_prepare_data_enhanced
+    rousset = pd.read_csv(dataset_paths[0], sep="\t")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sheenamittal/miniforge3/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1026, in read_csv
+    return _read(filepath_or_buffer, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sheenamittal/miniforge3/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 620, in _read
+    parser = TextFileReader(filepath_or_buffer, **kwds)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sheenamittal/miniforge3/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1620, in __init__
+    self._engine = self._make_engine(f, self.engine)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sheenamittal/miniforge3/lib/python3.12/site-packages/pandas/io/parsers/readers.py", line 1880, in _make_engine
+    self.handles = get_handle(
+                   ^^^^^^^^^^^
+  File "/Users/sheenamittal/miniforge3/lib/python3.12/site-packages/pandas/io/common.py", line 873, in get_handle
+    handle = open(
+             ^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/sheenamittal/Desktop/work\\ /MyProjects/Crispri/0_Datasets/E75_Rousset.csv'
+2025-10-11 19:53:54,219 - INFO - ============================================================
+2025-10-11 19:53:54,219 - INFO - Enhanced GNN CRISPRi Predictor
+2025-10-11 19:53:54,219 - INFO - ============================================================
+2025-10-11 19:53:54,219 - INFO - Transformer available: True
+2025-10-11 19:53:54,219 - INFO - CUDA available: False
+2025-10-11 19:53:55,386 - INFO - Total samples: 7400
+2025-10-11 19:53:55,386 - INFO - Guide features: ['distance_start_codon', 'MFE_hybrid_seed', 'MFE_homodimer_guide', 'MFE_hybrid_full', 'MFE_monomer_guide']
+2025-10-11 19:53:55,386 - INFO - Gene features: ['gene_GC_content', 'gene_length', 'gene_expression_min', 'gene_expression_max']
+2025-10-11 19:53:55,402 - INFO - 
+============================================================
+2025-10-11 19:53:55,402 - INFO - Fold 1/10
+2025-10-11 19:53:55,402 - INFO - ============================================================
+2025-10-11 19:53:55,405 - INFO - Loading Nucleotide Transformer: InstaDeepAI/nucleotide-transformer-v2-50m-multi-species
+2025-10-11 19:55:52,552 - INFO - ============================================================
+2025-10-11 19:55:52,552 - INFO - Enhanced GNN CRISPRi Predictor
+2025-10-11 19:55:52,552 - INFO - ============================================================
+2025-10-11 19:55:52,552 - INFO - Transformer available: True
+2025-10-11 19:55:52,552 - INFO - CUDA available: False
+2025-10-11 19:55:53,689 - INFO - Total samples: 7400
+2025-10-11 19:55:53,689 - INFO - Guide features: ['distance_start_codon', 'MFE_hybrid_seed', 'MFE_homodimer_guide', 'MFE_hybrid_full', 'MFE_monomer_guide']
+2025-10-11 19:55:53,689 - INFO - Gene features: ['gene_GC_content', 'gene_length', 'gene_expression_min', 'gene_expression_max']
+2025-10-11 19:55:53,703 - INFO - 
+============================================================
+2025-10-11 19:55:53,703 - INFO - Fold 1/10
+2025-10-11 19:55:53,703 - INFO - ============================================================
+2025-10-11 19:55:53,705 - INFO - Loading Nucleotide Transformer: InstaDeepAI/nucleotide-transformer-v2-50m-multi-species
+2025-10-11 20:31:33,614 - INFO - ============================================================
+2025-10-11 20:31:33,615 - INFO - Enhanced GNN CRISPRi Predictor
+2025-10-11 20:31:33,615 - INFO - ============================================================
+2025-10-11 20:31:33,615 - INFO - Transformer available: True
+2025-10-11 20:31:33,615 - INFO - CUDA available: False
+2025-10-11 20:31:34,775 - INFO - Total samples: 7400
+2025-10-11 20:31:34,776 - INFO - Guide features: ['distance_start_codon', 'MFE_hybrid_seed', 'MFE_homodimer_guide', 'MFE_hybrid_full', 'MFE_monomer_guide']
+2025-10-11 20:31:34,776 - INFO - Gene features: ['gene_GC_content', 'gene_length', 'gene_expression_min', 'gene_expression_max']
+2025-10-11 20:31:34,790 - INFO - 
+============================================================
+2025-10-11 20:31:34,791 - INFO - Fold 1/10
+2025-10-11 20:31:34,791 - INFO - ============================================================
+2025-10-11 20:31:34,793 - INFO - Loading Nucleotide Transformer: InstaDeepAI/nucleotide-transformer-v2-50m-multi-species
+2025-10-11 21:49:27,198 - INFO - ============================================================
+2025-10-11 21:49:27,199 - INFO - Enhanced GNN CRISPRi Predictor
+2025-10-11 21:49:27,199 - INFO - ============================================================
+2025-10-11 21:49:27,199 - INFO - Transformer available: True
+2025-10-11 21:49:27,199 - INFO - CUDA available: False
+2025-10-11 21:49:28,351 - INFO - Total samples: 7400
+2025-10-11 21:49:28,351 - INFO - Guide features: ['distance_start_codon', 'MFE_hybrid_seed', 'MFE_homodimer_guide', 'MFE_hybrid_full', 'MFE_monomer_guide']
+2025-10-11 21:49:28,351 - INFO - Gene features: ['gene_GC_content', 'gene_length', 'gene_expression_min', 'gene_expression_max']
+2025-10-11 21:49:28,369 - INFO - 
+============================================================
+2025-10-11 21:49:28,370 - INFO - Fold 1/10
+2025-10-11 21:49:28,370 - INFO - ============================================================
+2025-10-11 21:51:55,897 - INFO - Epoch 10/150 | Train Loss: 9.1956 | Val Spearman: 0.0318 | Val R²: 0.0203 | Gene-Spearman: -0.0079
+2025-10-11 21:54:10,740 - INFO - Epoch 20/150 | Train Loss: 8.7691 | Val Spearman: 0.3028 | Val R²: 0.1010 | Gene-Spearman: 0.2500
+2025-10-11 21:56:25,039 - INFO - Epoch 30/150 | Train Loss: 8.5358 | Val Spearman: 0.3565 | Val R²: 0.1212 | Gene-Spearman: 0.3246
+2025-10-11 21:58:40,799 - INFO - Epoch 40/150 | Train Loss: 8.6285 | Val Spearman: 0.3450 | Val R²: 0.1365 | Gene-Spearman: 0.3073
+2025-10-11 22:01:04,990 - INFO - Epoch 50/150 | Train Loss: 8.3061 | Val Spearman: 0.3626 | Val R²: 0.1389 | Gene-Spearman: 0.2894
+2025-10-11 22:03:34,600 - INFO - Epoch 60/150 | Train Loss: 8.0217 | Val Spearman: 0.3770 | Val R²: 0.1430 | Gene-Spearman: 0.3317
+2025-10-11 22:05:54,833 - INFO - Epoch 70/150 | Train Loss: 8.0029 | Val Spearman: 0.3701 | Val R²: 0.1389 | Gene-Spearman: 0.3124
+2025-10-11 22:07:22,358 - INFO - Early stopping at epoch 76
+2025-10-11 22:07:22,870 - INFO - Fold 1 - Spearman: 0.3857, R²: 0.1539, Gene-Spearman: 0.3139
+2025-10-11 22:07:22,870 - INFO - 
+============================================================
+2025-10-11 22:07:22,870 - INFO - Fold 2/10
+2025-10-11 22:07:22,870 - INFO - ============================================================
+2025-10-11 22:09:53,142 - INFO - Epoch 10/150 | Train Loss: 9.0203 | Val Spearman: -0.1387 | Val R²: 0.0106 | Gene-Spearman: -0.1247
+2025-10-11 22:12:18,161 - INFO - Epoch 20/150 | Train Loss: 8.6197 | Val Spearman: 0.2026 | Val R²: 0.0426 | Gene-Spearman: 0.1697
+2025-10-11 22:14:39,644 - INFO - Epoch 30/150 | Train Loss: 8.3243 | Val Spearman: 0.2499 | Val R²: 0.0527 | Gene-Spearman: 0.2294
+2025-10-11 22:17:29,016 - INFO - Epoch 40/150 | Train Loss: 8.3270 | Val Spearman: 0.2524 | Val R²: 0.0676 | Gene-Spearman: 0.1653
+2025-10-11 22:20:15,605 - INFO - Epoch 50/150 | Train Loss: 8.0662 | Val Spearman: 0.2461 | Val R²: 0.0601 | Gene-Spearman: 0.1985
+2025-10-11 22:23:00,938 - INFO - Epoch 60/150 | Train Loss: 7.8283 | Val Spearman: 0.2619 | Val R²: 0.0600 | Gene-Spearman: 0.1819
+2025-10-11 22:23:33,313 - INFO - Early stopping at epoch 62
+2025-10-11 22:23:33,753 - INFO - Fold 2 - Spearman: 0.2820, R²: 0.0843, Gene-Spearman: 0.2437
+2025-10-11 22:23:33,753 - INFO - 
+============================================================
+2025-10-11 22:23:33,753 - INFO - Fold 3/10
+2025-10-11 22:23:33,753 - INFO - ============================================================
+2025-10-11 22:26:25,298 - INFO - Epoch 10/150 | Train Loss: 9.1778 | Val Spearman: 0.1102 | Val R²: 0.0510 | Gene-Spearman: -0.0867
+2025-10-11 22:29:24,481 - INFO - Epoch 20/150 | Train Loss: 8.7239 | Val Spearman: 0.4086 | Val R²: 0.1626 | Gene-Spearman: 0.1954
+2025-10-11 22:32:06,451 - INFO - Epoch 30/150 | Train Loss: 8.4153 | Val Spearman: 0.4391 | Val R²: 0.1808 | Gene-Spearman: 0.2491
+2025-10-11 22:35:14,206 - INFO - Epoch 40/150 | Train Loss: 8.4468 | Val Spearman: 0.3802 | Val R²: 0.1351 | Gene-Spearman: 0.1414
+2025-10-11 22:36:06,496 - INFO - Early stopping at epoch 43
+2025-10-11 22:36:07,066 - INFO - Fold 3 - Spearman: 0.4493, R²: 0.1711, Gene-Spearman: 0.2273
+2025-10-11 22:36:07,066 - INFO - 
+============================================================
+2025-10-11 22:36:07,066 - INFO - Fold 4/10
+2025-10-11 22:36:07,066 - INFO - ============================================================
+2025-10-11 22:39:05,712 - INFO - Epoch 10/150 | Train Loss: 9.0743 | Val Spearman: 0.0427 | Val R²: 0.0203 | Gene-Spearman: -0.0167
+2025-10-11 22:41:44,790 - INFO - Epoch 20/150 | Train Loss: 8.9739 | Val Spearman: 0.2803 | Val R²: 0.0734 | Gene-Spearman: 0.1603
+2025-10-11 22:44:57,401 - INFO - Epoch 30/150 | Train Loss: 8.6059 | Val Spearman: 0.3160 | Val R²: 0.1024 | Gene-Spearman: 0.1870
+2025-10-11 22:48:04,888 - INFO - Epoch 40/150 | Train Loss: 8.5535 | Val Spearman: 0.2995 | Val R²: 0.1017 | Gene-Spearman: 0.1888
+2025-10-11 22:50:54,068 - INFO - Epoch 50/150 | Train Loss: 8.2998 | Val Spearman: 0.3209 | Val R²: 0.1155 | Gene-Spearman: 0.2427
+2025-10-11 22:53:51,045 - INFO - Epoch 60/150 | Train Loss: 8.1045 | Val Spearman: 0.3147 | Val R²: 0.1031 | Gene-Spearman: 0.2075
+2025-10-11 22:57:37,479 - INFO - Epoch 70/150 | Train Loss: 8.0282 | Val Spearman: 0.3215 | Val R²: 0.1147 | Gene-Spearman: 0.2280
+2025-10-11 22:58:21,416 - INFO - Early stopping at epoch 72
+2025-10-11 22:58:22,046 - INFO - Fold 4 - Spearman: 0.3582, R²: 0.1429, Gene-Spearman: 0.2722
+2025-10-11 22:58:22,046 - INFO - 
+============================================================
+2025-10-11 22:58:22,046 - INFO - Fold 5/10
+2025-10-11 22:58:22,046 - INFO - ============================================================
+2025-10-11 23:02:29,216 - INFO - Epoch 10/150 | Train Loss: 9.1123 | Val Spearman: -0.0777 | Val R²: 0.0000 | Gene-Spearman: -0.1725
+2025-10-11 23:05:12,984 - INFO - Epoch 20/150 | Train Loss: 8.6753 | Val Spearman: 0.3599 | Val R²: 0.1315 | Gene-Spearman: 0.2657
+2025-10-11 23:07:57,961 - INFO - Epoch 30/150 | Train Loss: 8.3617 | Val Spearman: 0.3602 | Val R²: 0.1331 | Gene-Spearman: 0.2493
+2025-10-11 23:08:14,281 - INFO - Early stopping at epoch 31
+2025-10-11 23:08:14,771 - INFO - Fold 5 - Spearman: 0.3803, R²: 0.1504, Gene-Spearman: 0.2766
+2025-10-11 23:08:14,771 - INFO - 
+============================================================
+2025-10-11 23:08:14,771 - INFO - Fold 6/10
+2025-10-11 23:08:14,771 - INFO - ============================================================
+2025-10-11 23:11:09,851 - INFO - Epoch 10/150 | Train Loss: 9.0580 | Val Spearman: -0.0704 | Val R²: 0.0065 | Gene-Spearman: -0.1071
+2025-10-11 23:13:58,590 - INFO - Epoch 20/150 | Train Loss: 8.6490 | Val Spearman: 0.1135 | Val R²: 0.0348 | Gene-Spearman: 0.1664
+2025-10-11 23:16:52,143 - INFO - Epoch 30/150 | Train Loss: 8.4631 | Val Spearman: 0.1801 | Val R²: 0.0451 | Gene-Spearman: 0.1940
+2025-10-11 23:19:43,738 - INFO - Epoch 40/150 | Train Loss: 8.3215 | Val Spearman: 0.2251 | Val R²: 0.0691 | Gene-Spearman: 0.3146
+2025-10-11 23:20:17,330 - INFO - Early stopping at epoch 42
+2025-10-11 23:20:17,847 - INFO - Fold 6 - Spearman: 0.2971, R²: 0.0743, Gene-Spearman: 0.3174
+2025-10-11 23:20:17,847 - INFO - 
+============================================================
+2025-10-11 23:20:17,847 - INFO - Fold 7/10
+2025-10-11 23:20:17,847 - INFO - ============================================================
+2025-10-11 23:23:18,856 - INFO - Epoch 10/150 | Train Loss: 9.0145 | Val Spearman: -0.1695 | Val R²: 0.0019 | Gene-Spearman: -0.1104
+2025-10-11 23:26:10,680 - INFO - Epoch 20/150 | Train Loss: 8.8558 | Val Spearman: 0.2846 | Val R²: 0.0860 | Gene-Spearman: 0.1499
+2025-10-11 23:29:34,003 - INFO - Epoch 30/150 | Train Loss: 8.4413 | Val Spearman: 0.3805 | Val R²: 0.0995 | Gene-Spearman: 0.2287
+2025-10-11 23:32:30,101 - INFO - Epoch 40/150 | Train Loss: 8.5280 | Val Spearman: 0.3888 | Val R²: 0.1600 | Gene-Spearman: 0.2210
+2025-10-11 23:35:36,749 - INFO - Epoch 50/150 | Train Loss: 8.3069 | Val Spearman: 0.3944 | Val R²: 0.1668 | Gene-Spearman: 0.2437
+2025-10-11 23:38:42,424 - INFO - Epoch 60/150 | Train Loss: 8.0026 | Val Spearman: 0.4063 | Val R²: 0.1809 | Gene-Spearman: 0.2293
+2025-10-11 23:38:42,425 - INFO - Early stopping at epoch 60
+2025-10-11 23:38:43,111 - INFO - Fold 7 - Spearman: 0.4341, R²: 0.1510, Gene-Spearman: 0.2661
+2025-10-11 23:38:43,111 - INFO - 
+============================================================
+2025-10-11 23:38:43,111 - INFO - Fold 8/10
+2025-10-11 23:38:43,111 - INFO - ============================================================
+2025-10-11 23:42:01,731 - INFO - Epoch 10/150 | Train Loss: 9.3461 | Val Spearman: 0.0388 | Val R²: 0.0276 | Gene-Spearman: -0.0284
+2025-10-11 23:45:35,596 - INFO - Epoch 20/150 | Train Loss: 8.9274 | Val Spearman: 0.3004 | Val R²: 0.0890 | Gene-Spearman: 0.2232
+2025-10-11 23:48:46,687 - INFO - Epoch 30/150 | Train Loss: 8.6809 | Val Spearman: 0.3347 | Val R²: 0.0992 | Gene-Spearman: 0.2417
+2025-10-11 23:51:09,224 - INFO - Epoch 40/150 | Train Loss: 8.6169 | Val Spearman: 0.3195 | Val R²: 0.1052 | Gene-Spearman: 0.2218
+2025-10-11 23:52:56,922 - INFO - Epoch 50/150 | Train Loss: 8.2250 | Val Spearman: 0.3263 | Val R²: 0.1091 | Gene-Spearman: 0.2832
+2025-10-11 23:55:03,268 - INFO - Epoch 60/150 | Train Loss: 8.1094 | Val Spearman: 0.3173 | Val R²: 0.1062 | Gene-Spearman: 0.2656
+2025-10-11 23:55:49,804 - INFO - Early stopping at epoch 64
+2025-10-11 23:55:50,324 - INFO - Fold 8 - Spearman: 0.3443, R²: 0.1229, Gene-Spearman: 0.2333
+2025-10-11 23:55:50,324 - INFO - 
+============================================================
+2025-10-11 23:55:50,324 - INFO - Fold 9/10
+2025-10-11 23:55:50,324 - INFO - ============================================================
+2025-10-11 23:57:43,904 - INFO - Epoch 10/150 | Train Loss: 9.0646 | Val Spearman: 0.0363 | Val R²: 0.0110 | Gene-Spearman: -0.0370
+2025-10-11 23:59:22,709 - INFO - Epoch 20/150 | Train Loss: 8.6075 | Val Spearman: 0.1520 | Val R²: 0.0336 | Gene-Spearman: 0.1613
+2025-10-12 00:00:58,271 - INFO - Epoch 30/150 | Train Loss: 8.3761 | Val Spearman: 0.1596 | Val R²: 0.0357 | Gene-Spearman: 0.1351
+2025-10-12 00:02:47,136 - INFO - Epoch 40/150 | Train Loss: 8.3007 | Val Spearman: 0.1640 | Val R²: 0.0257 | Gene-Spearman: 0.1421
+2025-10-12 00:04:31,390 - INFO - Epoch 50/150 | Train Loss: 7.9160 | Val Spearman: 0.1551 | Val R²: 0.0242 | Gene-Spearman: 0.1747
+2025-10-12 00:06:25,919 - INFO - Epoch 60/150 | Train Loss: 7.7734 | Val Spearman: 0.1675 | Val R²: 0.0278 | Gene-Spearman: 0.1721
+2025-10-12 00:08:25,377 - INFO - Epoch 70/150 | Train Loss: 7.8051 | Val Spearman: 0.1707 | Val R²: 0.0314 | Gene-Spearman: 0.1705
+2025-10-12 00:10:25,329 - INFO - Epoch 80/150 | Train Loss: 8.0234 | Val Spearman: 0.1799 | Val R²: 0.0319 | Gene-Spearman: 0.1251
+2025-10-12 00:10:39,744 - INFO - Early stopping at epoch 81
+2025-10-12 00:10:40,170 - INFO - Fold 9 - Spearman: 0.1873, R²: 0.0374, Gene-Spearman: 0.2014
+2025-10-12 00:10:40,170 - INFO - 
+============================================================
+2025-10-12 00:10:40,170 - INFO - Fold 10/10
+2025-10-12 00:10:40,170 - INFO - ============================================================
+2025-10-12 00:12:53,144 - INFO - Epoch 10/150 | Train Loss: 9.0560 | Val Spearman: 0.0017 | Val R²: 0.0089 | Gene-Spearman: -0.0937
+2025-10-12 00:14:58,999 - INFO - Epoch 20/150 | Train Loss: 8.7789 | Val Spearman: 0.2283 | Val R²: 0.0888 | Gene-Spearman: 0.1673
+2025-10-12 00:16:59,765 - INFO - Epoch 30/150 | Train Loss: 8.4269 | Val Spearman: 0.3328 | Val R²: 0.1173 | Gene-Spearman: 0.2140
+2025-10-12 00:19:02,556 - INFO - Epoch 40/150 | Train Loss: 8.4911 | Val Spearman: 0.2974 | Val R²: 0.0865 | Gene-Spearman: 0.1888
+2025-10-12 00:19:52,086 - INFO - Early stopping at epoch 44
+2025-10-12 00:19:52,512 - INFO - Fold 10 - Spearman: 0.3512, R²: 0.1377, Gene-Spearman: 0.2069
+2025-10-12 00:19:52,514 - INFO - 
+============================================================
+2025-10-12 00:19:52,514 - INFO - Cross-Validation Results
+2025-10-12 00:19:52,514 - INFO - ============================================================
+2025-10-12 00:19:52,515 - INFO - Spearman: 0.3470 ± 0.0728
+2025-10-12 00:19:52,515 - INFO - R²: 0.1226
+2025-10-12 00:19:52,515 - INFO - Gene-level Spearman: 0.2559
+2025-10-12 00:19:52,516 - INFO - 
+Results saved to: results_gnn_baseline

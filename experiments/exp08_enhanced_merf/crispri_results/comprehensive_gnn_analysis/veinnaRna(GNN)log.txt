@@ -1,0 +1,185 @@
+2025-10-11 17:26:43,649 - INFO - ============================================================
+2025-10-11 17:26:43,649 - INFO - GNN-based CRISPRi Prediction - FIXED VERSION
+2025-10-11 17:26:43,649 - INFO - ============================================================
+2025-10-11 17:26:43,649 - INFO - ViennaRNA available: True
+2025-10-11 17:26:43,649 - INFO - CUDA available: False
+2025-10-11 17:26:43,649 - INFO - Training sets: [0, 1, 2]
+2025-10-11 17:26:43,649 - INFO - 
+Loading data...
+2025-10-11 17:26:44,314 - INFO - Total samples: 7400
+2025-10-11 17:26:44,315 - INFO - Guide features: ['distance_start_codon', 'distance_start_codon_perc', 'MFE_hybrid_seed', 'MFE_homodimer_guide', 'MFE_hybrid_full', 'MFE_monomer_guide']
+2025-10-11 17:26:44,315 - INFO - Gene features: ['gene_GC_content', 'gene_length', 'gene_expression_min', 'gene_expression_max', 'distance_operon', 'distance_operon_perc', 'operon_downstream_genes']
+2025-10-11 17:26:44,315 - INFO - Filtered to training sets [0, 1, 2]: 7400 samples
+2025-10-11 17:26:44,325 - INFO - 
+Starting cross-validation...
+2025-10-11 17:26:44,325 - INFO - Using device: cpu
+2025-10-11 17:26:44,325 - INFO - 
+============================================================
+2025-10-11 17:26:44,326 - INFO - Fold 1/5
+2025-10-11 17:26:44,326 - INFO - ============================================================
+2025-10-11 17:26:44,327 - INFO - Train: 5884 samples, 240 genes
+2025-10-11 17:26:44,327 - INFO - Val: 1516 samples, 61 genes
+2025-10-11 17:26:49,521 - ERROR - Fatal error: ReduceLROnPlateau.__init__() got an unexpected keyword argument 'verbose'
+Traceback (most recent call last):
+  File "/Users/sheenamittal/Desktop/work /MyProjects/Crispri/gnn_script.py", line 1471, in <module>
+    main()
+  File "/Users/sheenamittal/Desktop/work /MyProjects/Crispri/gnn_script.py", line 1407, in main
+    cv_results, all_predictions, all_actuals, all_datasets = run_cross_validation(
+                                                             ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sheenamittal/Desktop/work /MyProjects/Crispri/gnn_script.py", line 1232, in run_cross_validation
+    scheduler = ReduceLROnPlateau(optimizer, mode='max', factor=0.5, patience=10, verbose=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ReduceLROnPlateau.__init__() got an unexpected keyword argument 'verbose'
+2025-10-11 18:22:10,703 - INFO - ============================================================
+2025-10-11 18:22:10,703 - INFO - GNN-based CRISPRi Prediction - FIXED VERSION
+2025-10-11 18:22:10,703 - INFO - ============================================================
+2025-10-11 18:22:10,703 - INFO - ViennaRNA available: True
+2025-10-11 18:22:10,703 - INFO - CUDA available: False
+2025-10-11 18:22:10,703 - INFO - Training sets: [0, 1, 2]
+2025-10-11 18:22:10,703 - INFO - 
+Loading data...
+2025-10-11 18:22:11,362 - INFO - Total samples: 7400
+2025-10-11 18:22:11,362 - INFO - Guide features: ['distance_start_codon', 'distance_start_codon_perc', 'MFE_hybrid_seed', 'MFE_homodimer_guide', 'MFE_hybrid_full', 'MFE_monomer_guide']
+2025-10-11 18:22:11,362 - INFO - Gene features: ['gene_GC_content', 'gene_length', 'gene_expression_min', 'gene_expression_max', 'distance_operon', 'distance_operon_perc', 'operon_downstream_genes']
+2025-10-11 18:22:11,363 - INFO - Filtered to training sets [0, 1, 2]: 7400 samples
+2025-10-11 18:22:11,373 - INFO - 
+Starting cross-validation...
+2025-10-11 18:22:11,374 - INFO - Using device: cpu
+2025-10-11 18:22:11,375 - INFO - 
+============================================================
+2025-10-11 18:22:11,375 - INFO - Fold 1/5
+2025-10-11 18:22:11,375 - INFO - ============================================================
+2025-10-11 18:22:11,376 - INFO - Train: 5884 samples, 240 genes
+2025-10-11 18:22:11,376 - INFO - Val: 1516 samples, 61 genes
+2025-10-11 18:22:16,426 - ERROR - Fatal error: ReduceLROnPlateau.__init__() got an unexpected keyword argument 'verbose'
+Traceback (most recent call last):
+  File "/Users/sheenamittal/Desktop/work /MyProjects/Crispri/gnn_script.py", line 1471, in <module>
+    main()
+  File "/Users/sheenamittal/Desktop/work /MyProjects/Crispri/gnn_script.py", line 1407, in main
+    cv_results, all_predictions, all_actuals, all_datasets = run_cross_validation(
+                                                             ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/sheenamittal/Desktop/work /MyProjects/Crispri/gnn_script.py", line 1232, in run_cross_validation
+    scheduler = ReduceLROnPlateau(optimizer, mode='max', factor=0.5, patience=10, verbose=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: ReduceLROnPlateau.__init__() got an unexpected keyword argument 'verbose'
+2025-10-11 18:23:29,275 - INFO - ============================================================
+2025-10-11 18:23:29,277 - INFO - GNN-based CRISPRi Prediction - FIXED VERSION
+2025-10-11 18:23:29,277 - INFO - ============================================================
+2025-10-11 18:23:29,277 - INFO - ViennaRNA available: True
+2025-10-11 18:23:29,277 - INFO - CUDA available: False
+2025-10-11 18:23:29,277 - INFO - Training sets: [0, 1, 2]
+2025-10-11 18:23:29,277 - INFO - 
+Loading data...
+2025-10-11 18:23:29,970 - INFO - Total samples: 7400
+2025-10-11 18:23:29,970 - INFO - Guide features: ['distance_start_codon', 'distance_start_codon_perc', 'MFE_hybrid_seed', 'MFE_homodimer_guide', 'MFE_hybrid_full', 'MFE_monomer_guide']
+2025-10-11 18:23:29,970 - INFO - Gene features: ['gene_GC_content', 'gene_length', 'gene_expression_min', 'gene_expression_max', 'distance_operon', 'distance_operon_perc', 'operon_downstream_genes']
+2025-10-11 18:23:29,971 - INFO - Filtered to training sets [0, 1, 2]: 7400 samples
+2025-10-11 18:23:29,979 - INFO - 
+Starting cross-validation...
+2025-10-11 18:23:29,980 - INFO - Using device: cpu
+2025-10-11 18:23:29,980 - INFO - 
+============================================================
+2025-10-11 18:23:29,980 - INFO - Fold 1/5
+2025-10-11 18:23:29,981 - INFO - ============================================================
+2025-10-11 18:23:29,982 - INFO - Train: 5884 samples, 240 genes
+2025-10-11 18:23:29,982 - INFO - Val: 1516 samples, 61 genes
+2025-10-11 18:24:24,365 - INFO - Epoch 10/200 | Train Loss: 7.8181 | Val Loss: 14.9759 | Val Spearman: 0.2246 | Val Gene-Spearman: 0.2051
+2025-10-11 18:25:14,608 - INFO - Epoch 20/200 | Train Loss: 7.5480 | Val Loss: 11.5920 | Val Spearman: 0.2482 | Val Gene-Spearman: 0.1607
+2025-10-11 18:26:06,484 - INFO - Epoch 30/200 | Train Loss: 7.3338 | Val Loss: 9.6253 | Val Spearman: 0.2528 | Val Gene-Spearman: 0.2460
+2025-10-11 18:26:29,329 - INFO - Early stopping at epoch 34
+2025-10-11 18:26:29,711 - INFO - Fold 1 Best Spearman: 0.2889
+2025-10-11 18:26:29,712 - INFO - Fold 1 Gene-level Spearman: 0.2198
+2025-10-11 18:26:29,712 - INFO - 
+============================================================
+2025-10-11 18:26:29,712 - INFO - Fold 2/5
+2025-10-11 18:26:29,712 - INFO - ============================================================
+2025-10-11 18:26:29,716 - INFO - Train: 5812 samples, 241 genes
+2025-10-11 18:26:29,716 - INFO - Val: 1588 samples, 60 genes
+2025-10-11 18:27:34,850 - INFO - Epoch 10/200 | Train Loss: 8.3226 | Val Loss: 15.9236 | Val Spearman: 0.4275 | Val Gene-Spearman: 0.1558
+2025-10-11 18:28:37,640 - INFO - Epoch 20/200 | Train Loss: 8.1568 | Val Loss: 9.8775 | Val Spearman: 0.4019 | Val Gene-Spearman: 0.1767
+2025-10-11 18:29:44,182 - INFO - Epoch 30/200 | Train Loss: 7.8840 | Val Loss: 9.3873 | Val Spearman: 0.4318 | Val Gene-Spearman: 0.1566
+2025-10-11 18:30:13,113 - INFO - Early stopping at epoch 35
+2025-10-11 18:30:13,467 - INFO - Fold 2 Best Spearman: 0.4615
+2025-10-11 18:30:13,467 - INFO - Fold 2 Gene-level Spearman: 0.1923
+2025-10-11 18:30:13,467 - INFO - 
+============================================================
+2025-10-11 18:30:13,467 - INFO - Fold 3/5
+2025-10-11 18:30:13,467 - INFO - ============================================================
+2025-10-11 18:30:13,470 - INFO - Train: 5979 samples, 241 genes
+2025-10-11 18:30:13,470 - INFO - Val: 1421 samples, 60 genes
+2025-10-11 18:31:18,815 - INFO - Epoch 10/200 | Train Loss: 8.2262 | Val Loss: 13.0846 | Val Spearman: 0.3658 | Val Gene-Spearman: 0.2089
+2025-10-11 18:32:17,030 - INFO - Epoch 20/200 | Train Loss: 7.7852 | Val Loss: 11.2756 | Val Spearman: 0.3857 | Val Gene-Spearman: 0.2204
+2025-10-11 18:33:13,725 - INFO - Epoch 30/200 | Train Loss: 7.4933 | Val Loss: 8.4738 | Val Spearman: 0.3627 | Val Gene-Spearman: 0.2409
+2025-10-11 18:34:09,966 - INFO - Epoch 40/200 | Train Loss: 7.3275 | Val Loss: 7.9118 | Val Spearman: 0.4335 | Val Gene-Spearman: 0.2663
+2025-10-11 18:34:15,681 - INFO - Early stopping at epoch 41
+2025-10-11 18:34:16,003 - INFO - Fold 3 Best Spearman: 0.4741
+2025-10-11 18:34:16,003 - INFO - Fold 3 Gene-level Spearman: 0.2577
+2025-10-11 18:34:16,003 - INFO - 
+============================================================
+2025-10-11 18:34:16,003 - INFO - Fold 4/5
+2025-10-11 18:34:16,003 - INFO - ============================================================
+2025-10-11 18:34:16,007 - INFO - Train: 5830 samples, 241 genes
+2025-10-11 18:34:16,007 - INFO - Val: 1570 samples, 60 genes
+2025-10-11 18:35:19,789 - INFO - Epoch 10/200 | Train Loss: 8.2122 | Val Loss: 8.9862 | Val Spearman: 0.3301 | Val Gene-Spearman: 0.2359
+2025-10-11 18:36:20,019 - INFO - Epoch 20/200 | Train Loss: 7.9715 | Val Loss: 8.7938 | Val Spearman: 0.2725 | Val Gene-Spearman: 0.1762
+2025-10-11 18:37:29,362 - INFO - Epoch 30/200 | Train Loss: 7.6136 | Val Loss: 8.0231 | Val Spearman: 0.3271 | Val Gene-Spearman: 0.2737
+2025-10-11 18:38:43,374 - INFO - Epoch 40/200 | Train Loss: 7.4077 | Val Loss: 7.7363 | Val Spearman: 0.3597 | Val Gene-Spearman: 0.3071
+2025-10-11 18:39:58,569 - INFO - Epoch 50/200 | Train Loss: 7.4333 | Val Loss: 7.5211 | Val Spearman: 0.3560 | Val Gene-Spearman: 0.2729
+2025-10-11 18:41:02,502 - INFO - Epoch 60/200 | Train Loss: 7.2474 | Val Loss: 7.5581 | Val Spearman: 0.3481 | Val Gene-Spearman: 0.2571
+2025-10-11 18:41:38,687 - INFO - Early stopping at epoch 66
+2025-10-11 18:41:39,116 - INFO - Fold 4 Best Spearman: 0.3833
+2025-10-11 18:41:39,116 - INFO - Fold 4 Gene-level Spearman: 0.2748
+2025-10-11 18:41:39,116 - INFO - 
+============================================================
+2025-10-11 18:41:39,116 - INFO - Fold 5/5
+2025-10-11 18:41:39,116 - INFO - ============================================================
+2025-10-11 18:41:39,119 - INFO - Train: 6095 samples, 241 genes
+2025-10-11 18:41:39,119 - INFO - Val: 1305 samples, 60 genes
+2025-10-11 18:42:45,145 - INFO - Epoch 10/200 | Train Loss: 8.0431 | Val Loss: 16.1931 | Val Spearman: 0.2729 | Val Gene-Spearman: 0.2204
+2025-10-11 18:43:49,230 - INFO - Epoch 20/200 | Train Loss: 7.5655 | Val Loss: 12.4296 | Val Spearman: 0.2715 | Val Gene-Spearman: 0.1572
+2025-10-11 18:44:13,488 - INFO - Early stopping at epoch 24
+2025-10-11 18:44:13,890 - INFO - Fold 5 Best Spearman: 0.2951
+2025-10-11 18:44:13,890 - INFO - Fold 5 Gene-level Spearman: 0.2327
+2025-10-11 18:44:13,890 - INFO - 
+============================================================
+2025-10-11 18:44:13,890 - INFO - Cross-Validation Results
+2025-10-11 18:44:13,890 - INFO - ============================================================
+2025-10-11 18:44:13,890 - INFO - Average Spearman: 0.3806 ± 0.0788
+2025-10-11 18:44:13,890 - INFO - Average Gene-level Spearman: 0.2355
+2025-10-11 18:44:13,890 - INFO - Average MSE: 12.8061
+2025-10-11 18:44:13,890 - INFO - Average MAE: 2.8114
+2025-10-11 18:44:13,944 - INFO - 
+Generating visualizations...
+2025-10-11 18:44:14,696 - INFO - 
+Visualizing sample RNA structures...
+2025-10-11 18:44:14,916 - INFO - Visualized structure for sample 0
+2025-10-11 18:44:14,984 - INFO - Visualized structure for sample 2
+2025-10-11 18:44:15,060 - INFO - Visualized structure for sample 5
+2025-10-11 18:44:15,060 - INFO - 
+Running ablation study...
+2025-10-11 18:44:15,060 - INFO - 
+============================================================
+2025-10-11 18:44:15,060 - INFO - Running Ablation Study
+2025-10-11 18:44:15,060 - INFO - ============================================================
+2025-10-11 18:44:15,062 - INFO - 
+Training: Full Model
+2025-10-11 18:44:42,519 - INFO - Full Model - Initial Spearman: 0.2192
+2025-10-11 18:46:15,147 - INFO - Full Model - Final Spearman: 0.2538, Gene-level: 0.2331
+2025-10-11 18:46:15,149 - INFO - 
+Training: GNN Only
+2025-10-11 18:46:40,331 - INFO - GNN Only - Initial Spearman: 0.0968
+2025-10-11 18:48:07,179 - INFO - GNN Only - Final Spearman: 0.1208, Gene-level: 0.1959
+2025-10-11 18:48:07,180 - INFO - 
+Training: Features Only
+2025-10-11 18:48:32,735 - INFO - Features Only - Initial Spearman: 0.2357
+2025-10-11 18:50:05,120 - INFO - Features Only - Final Spearman: 0.2998, Gene-level: 0.2168
+2025-10-11 18:50:05,120 - INFO - 
+Training: GNN + Thermo
+2025-10-11 18:50:30,310 - INFO - GNN + Thermo - Initial Spearman: 0.1808
+2025-10-11 18:51:50,741 - INFO - GNN + Thermo - Final Spearman: 0.0905, Gene-level: 0.1929
+2025-10-11 18:51:50,857 - INFO - Ablation study plot saved
+2025-10-11 18:51:50,857 - INFO - 
+============================================================
+2025-10-11 18:51:50,857 - INFO - Training complete!
+2025-10-11 18:51:50,857 - INFO - Results saved to: results/comprehensive_gnn_analysis
+2025-10-11 18:51:50,857 - INFO - ============================================================
